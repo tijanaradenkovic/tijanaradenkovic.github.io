@@ -1,0 +1,1135 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,longtable,array}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{graphicx}
+\allowdisplaybreaks
+\usepackage{graphicx}\begin{document}
+\section*{Hamiltonian Analysis}
+\noindent\textbf{DoF: 0}\par
+verified  /  regular sector  /  secondary bracket and identity audit\par
+\section*{Symbolic tensor presentation}
+\textit{The component calculations and their proof scopes follow below.}
+$\mu $,$\nu $,$\rho $,$\sigma $ = 0,1,2,3; i,j,k = 1,2,3. Internal $\alpha $,$\beta $,$\gamma $ belong to g; a,b,c to h; A,B to l. Repeated indices are summed; antisymmetrization is normalized. B, C and D use dual internal indices. $\epsilon ^{0123}$ = +1. Internal dimensions and structure tensors are those of the selected validated module; all original component rows remain available.
+\subsection*{Action}
+\noindent S\_3BF = integral over M4 of L d4x\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {S}_{3BF}={\int }_{M4}\mathcal{L}{d}^{4}x$}\]
+\noindent L = epsilon (B F / 4 + C G / 6 + D H / 24)\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle \mathcal{L}={\epsilon }^{\mu \nu \rho \sigma }(\frac{1}{4}{B}_{\alpha \mu \nu }{\mathcal{F}}_{\rho \sigma }^{\alpha }+\frac{1}{6}{C}_{a\mu }{\mathcal{G}}_{\nu \rho \sigma }^{a}+\frac{1}{24}{D}_{A}{\mathcal{H}}_{\mu \nu \rho \sigma }^{A})$}\]
+\subsection*{Definitions}
+\noindent F: curvature of alpha with the boundary beta term\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\mathcal{F}}_{\mu \nu }^{\alpha }={\partial }_{\mu }{\alpha }_{\nu }^{\alpha }-{\partial }_{\nu }{\alpha }_{\mu }^{\alpha }+{f}_{\beta \gamma }^{\alpha }{\alpha }_{\mu }^{\beta }{\alpha }_{\nu }^{\gamma }-{\partial }_{a}^{\alpha }{\beta }_{\mu \nu }^{a}$}\]
+\noindent G: curvature of beta with the boundary gamma term\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\mathcal{G}}_{\mu \nu \rho }^{a}=3{\partial }_{[\mu }{\beta }_{\nu \rho ]}^{a}+3{\alpha }_{[\mu }^{\alpha }{\triangleright }_{\alpha b}^{a}{\beta }_{\nu \rho ]}^{b}-{\delta }_{A}^{a}{\gamma }_{\mu \nu \rho }^{A}$}\]
+\noindent H: curvature of gamma including the Peiffer term\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\mathcal{H}}_{\mu \nu \rho \sigma }^{A}=4{\partial }_{[\mu }{\gamma }_{\nu \rho \sigma ]}^{A}+4{\alpha }_{[\mu }^{\alpha }{\triangleright }_{\alpha B}^{A}{\gamma }_{\nu \rho \sigma ]}^{B}+6{\beta }_{[\mu \nu }^{a}{\beta }_{\rho \sigma ]}^{b}{X}_{ab}^{A}$}\]
+\noindent Covariant derivative of dual B\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\nabla }_{i}{B}_{\alpha jk}={\partial }_{i}{B}_{\alpha jk}-{f}_{\beta \alpha }^{\gamma }{\alpha }_{i}^{\beta }{B}_{\gamma jk}$}\]
+\noindent Covariant derivative of dual C\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\nabla }_{i}{C}_{ak}={\partial }_{i}{C}_{ak}-{\triangleright }_{\alpha a}^{b}{\alpha }_{i}^{\alpha }{C}_{bk}$}\]
+\noindent Covariant derivative of dual D\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\nabla }_{i}{D}_{A}={\partial }_{i}{D}_{A}-{\triangleright }_{\alpha A}^{B}{\alpha }_{i}^{\alpha }{D}_{B}$}\]
+\subsection*{Time and spatial decomposition}
+\noindent Exact ordinary-velocity decomposition of the computed density\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle \mathcal{L}={\mathcal{L}}_{velocity}+{\mathcal{L}}_{0}$}\]
+\noindent Zero ordinary velocities; spatial jets and temporal connection terms remain\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\mathcal{L}}_{0}={\mathcal{L}|}_{{\partial }_{0}{q}^{A}=0}$}\]
+\noindent $\mu $=(0,i); spatial coordinates are those of the declaration\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\partial }_{\mu }=({\partial }_{0},{\partial }_{i})$}\]
+\subsection*{First variation}
+\noindent First variation after integration by parts; Theta is the boundary term\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle \delta \mathcal{L}={\epsilon }^{\mu \nu \rho \sigma }[\begin{aligned}\frac{1}{4}\delta {B}_{\alpha \mu \nu }{\mathcal{F}}_{\rho \sigma }^{\alpha }+\frac{1}{6}\delta {C}_{a\mu }{\mathcal{G}}_{\nu \rho \sigma }^{a}+\frac{1}{24}\delta {D}_{A}{\mathcal{H}}_{\mu \nu \rho \sigma }^{A}\\+\frac{1}{6}\delta {\alpha }_{\mu }^{\alpha }{E(\alpha )}_{\alpha \nu \rho \sigma }+\frac{1}{4}\delta {\beta }_{\mu \nu }^{a}{E(\beta )}_{a\rho \sigma }\\+\frac{1}{6}\delta {\gamma }_{\mu \nu \rho }^{A}{E(\gamma )}_{A\sigma }\end{aligned}]+{\partial }_{\mu }{\Theta }^{\mu }$}\]
+\noindent Euler variation of alpha\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {E(\alpha )}_{\alpha \nu \rho \sigma }=3{\nabla }_{[\nu }{B}_{\alpha \rho \sigma ]}-3{C}_{a[\nu }{\triangleright }_{\alpha b}^{a}{\beta }_{\rho \sigma ]}^{b}+{D}_{A}{\triangleright }_{\alpha B}^{A}{\gamma }_{\nu \rho \sigma }^{B}$}\]
+\noindent Euler variation of beta\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {E(\beta )}_{a\rho \sigma }=2{\nabla }_{[\rho }{C}_{a\sigma ]}-{\partial }_{a}^{\alpha }{B}_{\alpha \rho \sigma }+2{D}_{A}{X}_{(ab)}^{A}{\beta }_{\rho \sigma }^{b}$}\]
+\noindent Euler variation of gamma\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {E(\gamma )}_{A\sigma }={\nabla }_{\sigma }{D}_{A}+{C}_{a\sigma }{\delta }_{A}^{a}$}\]
+\subsection*{Canonical momenta}
+\noindent $\pi $(B) is the derivative of L with respect to its time derivative\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\pi (B)}_{\alpha }^{\mu \nu }=\frac{\partial \mathcal{L}}{\partial ({\partial }_{0}{B}_{\mu \nu }^{\alpha })}$}\]
+\noindent $\pi $(B): tensor momentum family\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\pi (B)}_{\alpha }^{\mu \nu }=0$}\]
+\noindent $\pi $($\alpha $) is the derivative of L with respect to its time derivative\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\pi (\alpha )}_{\alpha }^{\mu }=\frac{\partial \mathcal{L}}{\partial ({\partial }_{0}{\alpha }_{\mu }^{\alpha })}$}\]
+\noindent $\pi $($\alpha $): tensor momentum family\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\pi (\alpha )}_{\alpha }^{\mu }=\frac{1}{2}{\epsilon }^{0\mu \nu \rho }{B}_{\alpha \nu \rho }$}\]
+\noindent $\pi $(C) is the derivative of L with respect to its time derivative\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\pi (C)}_{a}^{\mu }=\frac{\partial \mathcal{L}}{\partial ({\partial }_{0}{C}_{\mu }^{a})}$}\]
+\noindent $\pi $(C): tensor momentum family\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\pi (C)}_{a}^{\mu }=0$}\]
+\noindent $\pi $($\beta $) is the derivative of L with respect to its time derivative\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\pi (\beta )}_{a}^{\mu \nu }=\frac{\partial \mathcal{L}}{\partial ({\partial }_{0}{\beta }_{\mu \nu }^{a})}$}\]
+\noindent $\pi $($\beta $): tensor momentum family\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\pi (\beta )}_{a}^{\mu \nu }=-{\epsilon }^{0\mu \nu \rho }{C}_{a\rho }$}\]
+\noindent $\pi $(D) is the derivative of L with respect to its time derivative\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\pi (D)}_{A}=\frac{\partial \mathcal{L}}{\partial ({\partial }_{0}{D}^{A})}$}\]
+\noindent $\pi $(D): tensor momentum family\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\pi (D)}_{A}=0$}\]
+\noindent $\pi $($\gamma $) is the derivative of L with respect to its time derivative\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\pi (\gamma )}_{A}^{\mu \nu \rho }=\frac{\partial \mathcal{L}}{\partial ({\partial }_{0}{\gamma }_{\mu \nu \rho }^{A})}$}\]
+\noindent $\pi $($\gamma $): tensor momentum family\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\pi (\gamma )}_{A}^{\mu \nu \rho }={\epsilon }^{0\mu \nu \rho }{D}_{A}$}\]
+\subsection*{Primary constraints}
+\noindent P(B): primary tensor family\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {P(B)}_{\alpha }^{\mu \nu }={\pi (B)}_{\alpha }^{\mu \nu }\approx 0$}\]
+\noindent P($\alpha $): primary tensor family\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {P(\alpha )}_{\alpha }^{\mu }={\pi (\alpha )}_{\alpha }^{\mu }-(\frac{1}{2}{\epsilon }^{0\mu \nu \rho }{B}_{\alpha \nu \rho })\approx 0$}\]
+\noindent P(C): primary tensor family\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {P(C)}_{a}^{\mu }={\pi (C)}_{a}^{\mu }\approx 0$}\]
+\noindent P($\beta $): primary tensor family\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {P(\beta )}_{a}^{\mu \nu }={\pi (\beta )}_{a}^{\mu \nu }-(-{\epsilon }^{0\mu \nu \rho }{C}_{a\rho })\approx 0$}\]
+\noindent P(D): primary tensor family\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {P(D)}_{A}={\pi (D)}_{A}\approx 0$}\]
+\noindent P($\gamma $): primary tensor family\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {P(\gamma )}_{A}^{\mu \nu \rho }={\pi (\gamma )}_{A}^{\mu \nu \rho }-({\epsilon }^{0\mu \nu \rho }{D}_{A})\approx 0$}\]
+\subsection*{Later constraint families}
+\noindent S($\mathcal{F}$): secondary tensor family\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {S(\mathcal{F})}_{\alpha }^{i}=\frac{1}{2}{\epsilon }^{0ijk}{\mathcal{F}}_{\alpha jk}\approx 0$}\]
+\noindent S($\nabla $B): secondary tensor family\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {S(\nabla B)}_{\alpha }=\frac{1}{2}{\epsilon }^{0ijk}({\nabla }_{i}{B}_{\alpha jk}-{C}_{ai}{\triangleright }_{\alpha b}^{a}{\beta }_{jk}^{b}+\frac{1}{3}{D}_{A}{\triangleright }_{\alpha B}^{A}{\gamma }_{ijk}^{B})\approx 0$}\]
+\noindent S($\mathcal{G}$): secondary tensor family\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {S(\mathcal{G})}_{a}=\frac{1}{6}{\epsilon }^{0ijk}{\mathcal{G}}_{aijk}\approx 0$}\]
+\noindent S($\nabla $C): secondary tensor family\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {S(\nabla C)}_{a}^{i}={\epsilon }^{0ijk}({\nabla }_{j}{C}_{ak}-\frac{1}{2}{\partial }_{a}^{\alpha }{B}_{\alpha jk}+{\beta }_{jk}^{b}{D}_{A}{X}_{(ab)}^{A})\approx 0$}\]
+\noindent S($\nabla $D): secondary tensor family\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {S(\nabla D)}_{A}^{ij}={\epsilon }^{0ijk}({\nabla }_{k}{D}_{A}+{C}_{ak}{\delta }_{A}^{a})\approx 0$}\]
+\subsection*{Hamiltonians}
+\noindent H\_c is the spatial integral of its density\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {H}_{c}={\int }_{\Sigma 3}{d}^{3}x{\mathcal{H}}_{c}$}\]
+\noindent Canonical Hamiltonian density in tensor notation\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\mathcal{H}}_{c}=-{\epsilon }^{0ijk}[\begin{aligned}\frac{1}{2}{B}_{\alpha 0i}{\mathcal{F}}_{jk}^{\alpha }+\frac{1}{6}{C}_{a0}{\mathcal{G}}_{ijk}^{a}\\+{\beta }_{0i}^{a}({\nabla }_{j}{C}_{ak}-\frac{1}{2}{\partial }_{a}^{\alpha }{B}_{\alpha jk}+{\beta }_{jk}^{b}{D}_{A}{X}_{(ab)}^{A})\\+\frac{1}{2}{\alpha }_{0}^{\alpha }({\nabla }_{i}{B}_{\alpha jk}-{C}_{ai}{\triangleright }_{\alpha b}^{a}{\beta }_{jk}^{b}+\frac{1}{3}{D}_{A}{\triangleright }_{\alpha B}^{A}{\gamma }_{ijk}^{B})\\+\frac{1}{2}{\gamma }_{0ij}^{A}({\nabla }_{k}{D}_{A}+{C}_{ak}{\delta }_{A}^{a})\end{aligned}]$}\]
+\noindent Total Hamiltonian with all six primary multiplier families\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {H}_{T}={H}_{c}+{\int }_{\Sigma 3}{d}^{3}x[\begin{aligned}\frac{1}{2}{\lambda (B)}_{\mu \nu }^{\alpha }{P(B)}_{\alpha }^{\mu \nu }+{\lambda (\alpha )}_{\mu }^{\alpha }{P(\alpha )}_{\alpha }^{\mu }\\+{\lambda (C)}_{\mu }^{a}{P(C)}_{a}^{\mu }+\frac{1}{2}{\lambda (\beta )}_{\mu \nu }^{a}{P(\beta )}_{a}^{\mu \nu }\\+{\lambda (D)}^{A}{P(D)}_{A}+\frac{1}{6}{\lambda (\gamma )}_{\mu \nu \rho }^{A}{P(\gamma )}_{A}^{\mu \nu \rho }\end{aligned}]$}\]
+\subsection*{Geometric identities}
+\noindent Recorded differential-identity operator lookup; I=1,...,7. S\_A and R\_I\textasciicircum{}A are defined by the component audit; identity count is not independent reducibility rank.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {R}_{I}^{A}{S}_{A}=0$}\]
+\clearpage\section*{Component calculation and recorded proofs}
+\section*{Validated 3BF: SU(2) with trivial higher actions}
+Each stage reports its own certified scope. Intermediate row counts are
+not asserted to be independent constraints. A partial checkpoint does not
+certify full Dirac closure or first/second-class classification.
+\subsection*{Geometry}
+Geometry-supported 3BF continuation: exact known identities and explicit computed Poisson matrices; no identity discovery search is required.\par
+Count scope: 3BF geometric regular generic local bulk; nonzero spatial momentum. Boundary and global zero modes are excluded; no arbitrary-action completeness is asserted.\par
+\begin{align*}
+\mathcal L &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{01 1}{\left(x,y,z \right)} \alpha_{2 2}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{01 1}{\left(x,y,z \right)} \alpha_{2 3}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{01 1}{\left(x,y,z \right)} \frac{\partial}{\partial z} \alpha_{2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{01 1}{\left(x,y,z \right)} \frac{\partial}{\partial y} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{01 2}{\left(x,y,z \right)} \alpha_{2 1}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{01 2}{\left(x,y,z \right)} \alpha_{2 3}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{01 2}{\left(x,y,z \right)} \frac{\partial}{\partial z} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{01 2}{\left(x,y,z \right)} \frac{\partial}{\partial y} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{01 3}{\left(x,y,z \right)} \alpha_{2 1}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{01 3}{\left(x,y,z \right)} \alpha_{2 2}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{01 3}{\left(x,y,z \right)} \frac{\partial}{\partial z} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{01 3}{\left(x,y,z \right)} \frac{\partial}{\partial y} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{02 1}{\left(x,y,z \right)} \alpha_{1 2}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{02 1}{\left(x,y,z \right)} \alpha_{1 3}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{02 1}{\left(x,y,z \right)} \frac{\partial}{\partial z} \alpha_{1 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{02 1}{\left(x,y,z \right)} \frac{\partial}{\partial x} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{02 2}{\left(x,y,z \right)} \alpha_{1 1}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{02 2}{\left(x,y,z \right)} \alpha_{1 3}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{02 2}{\left(x,y,z \right)} \frac{\partial}{\partial z} \alpha_{1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{02 2}{\left(x,y,z \right)} \frac{\partial}{\partial x} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{02 3}{\left(x,y,z \right)} \alpha_{1 1}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{02 3}{\left(x,y,z \right)} \alpha_{1 2}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{02 3}{\left(x,y,z \right)} \frac{\partial}{\partial z} \alpha_{1 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{02 3}{\left(x,y,z \right)} \frac{\partial}{\partial x} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{03 1}{\left(x,y,z \right)} \alpha_{1 2}{\left(x,y,z \right)} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{03 1}{\left(x,y,z \right)} \alpha_{1 3}{\left(x,y,z \right)} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{03 1}{\left(x,y,z \right)} \frac{\partial}{\partial y} \alpha_{1 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{03 1}{\left(x,y,z \right)} \frac{\partial}{\partial x} \alpha_{2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{03 2}{\left(x,y,z \right)} \alpha_{1 1}{\left(x,y,z \right)} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{03 2}{\left(x,y,z \right)} \alpha_{1 3}{\left(x,y,z \right)} \alpha_{2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{03 2}{\left(x,y,z \right)} \frac{\partial}{\partial y} \alpha_{1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{03 2}{\left(x,y,z \right)} \frac{\partial}{\partial x} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{03 3}{\left(x,y,z \right)} \alpha_{1 1}{\left(x,y,z \right)} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{03 3}{\left(x,y,z \right)} \alpha_{1 2}{\left(x,y,z \right)} \alpha_{2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{03 3}{\left(x,y,z \right)} \frac{\partial}{\partial y} \alpha_{1 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{03 3}{\left(x,y,z \right)} \frac{\partial}{\partial x} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{12 1}{\left(x,y,z \right)} \alpha_{0 2}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{12 1}{\left(x,y,z \right)} \alpha_{0 3}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{12 1}{\left(x,y,z \right)} \operatorname{valpha}_{3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{12 1}{\left(x,y,z \right)} \frac{\partial}{\partial z} \alpha_{0 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{12 2}{\left(x,y,z \right)} \alpha_{0 1}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{12 2}{\left(x,y,z \right)} \alpha_{0 3}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{12 2}{\left(x,y,z \right)} \operatorname{valpha}_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{12 2}{\left(x,y,z \right)} \frac{\partial}{\partial z} \alpha_{0 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{12 3}{\left(x,y,z \right)} \alpha_{0 1}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{12 3}{\left(x,y,z \right)} \alpha_{0 2}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{12 3}{\left(x,y,z \right)} \operatorname{valpha}_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{12 3}{\left(x,y,z \right)} \frac{\partial}{\partial z} \alpha_{0 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{13 1}{\left(x,y,z \right)} \alpha_{0 2}{\left(x,y,z \right)} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{13 1}{\left(x,y,z \right)} \alpha_{0 3}{\left(x,y,z \right)} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{13 1}{\left(x,y,z \right)} \operatorname{valpha}_{2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{13 1}{\left(x,y,z \right)} \frac{\partial}{\partial y} \alpha_{0 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{13 2}{\left(x,y,z \right)} \alpha_{0 1}{\left(x,y,z \right)} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{13 2}{\left(x,y,z \right)} \alpha_{0 3}{\left(x,y,z \right)} \alpha_{2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{13 2}{\left(x,y,z \right)} \operatorname{valpha}_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{13 2}{\left(x,y,z \right)} \frac{\partial}{\partial y} \alpha_{0 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{13 3}{\left(x,y,z \right)} \alpha_{0 1}{\left(x,y,z \right)} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{13 3}{\left(x,y,z \right)} \alpha_{0 2}{\left(x,y,z \right)} \alpha_{2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{13 3}{\left(x,y,z \right)} \operatorname{valpha}_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{13 3}{\left(x,y,z \right)} \frac{\partial}{\partial y} \alpha_{0 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{23 1}{\left(x,y,z \right)} \alpha_{0 2}{\left(x,y,z \right)} \alpha_{1 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{23 1}{\left(x,y,z \right)} \alpha_{0 3}{\left(x,y,z \right)} \alpha_{1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{23 1}{\left(x,y,z \right)} \operatorname{valpha}_{1 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{23 1}{\left(x,y,z \right)} \frac{\partial}{\partial x} \alpha_{0 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{23 2}{\left(x,y,z \right)} \alpha_{0 1}{\left(x,y,z \right)} \alpha_{1 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{23 2}{\left(x,y,z \right)} \alpha_{0 3}{\left(x,y,z \right)} \alpha_{1 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{23 2}{\left(x,y,z \right)} \operatorname{valpha}_{1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{23 2}{\left(x,y,z \right)} \frac{\partial}{\partial x} \alpha_{0 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{23 3}{\left(x,y,z \right)} \alpha_{0 1}{\left(x,y,z \right)} \alpha_{1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{23 3}{\left(x,y,z \right)} \alpha_{0 2}{\left(x,y,z \right)} \alpha_{1 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{23 3}{\left(x,y,z \right)} \operatorname{valpha}_{1 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{23 3}{\left(x,y,z \right)} \frac{\partial}{\partial x} \alpha_{0 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(C_{0}{\left(x,y,z \right)} \frac{\partial}{\partial z} \beta_{12}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- C_{0}{\left(x,y,z \right)} \frac{\partial}{\partial y} \beta_{13}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(C_{0}{\left(x,y,z \right)} \frac{\partial}{\partial x} \beta_{23}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- C_{1}{\left(x,y,z \right)} \operatorname{vbeta}_{23}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- C_{1}{\left(x,y,z \right)} \frac{\partial}{\partial z} \beta_{02}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(C_{1}{\left(x,y,z \right)} \frac{\partial}{\partial y} \beta_{03}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(C_{2}{\left(x,y,z \right)} \operatorname{vbeta}_{13}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(C_{2}{\left(x,y,z \right)} \frac{\partial}{\partial z} \beta_{01}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- C_{2}{\left(x,y,z \right)} \frac{\partial}{\partial x} \beta_{03}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- C_{3}{\left(x,y,z \right)} \operatorname{vbeta}_{12}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- C_{3}{\left(x,y,z \right)} \frac{\partial}{\partial y} \beta_{01}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(C_{3}{\left(x,y,z \right)} \frac{\partial}{\partial x} \beta_{02}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(D{\left(x,y,z \right)} \operatorname{vgamma}_{123}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- D{\left(x,y,z \right)} \frac{\partial}{\partial z} \gamma_{012}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(D{\left(x,y,z \right)} \frac{\partial}{\partial y} \gamma_{013}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- D{\left(x,y,z \right)} \frac{\partial}{\partial x} \gamma_{023}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+Canonical momenta obtained by differentiating the action with respect to velocities:\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{0} = \alpha_{0 1}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{valpha}_{0 1}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{1} = \alpha_{1 1}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{valpha}_{1 1}{\left(x,y,z \right)}} = B_{23 1}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{2} = \alpha_{2 1}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{valpha}_{2 1}{\left(x,y,z \right)}} = - B_{13 1}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{3} = \alpha_{3 1}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{valpha}_{3 1}{\left(x,y,z \right)}} = B_{12 1}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{4} = \alpha_{0 2}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{valpha}_{0 2}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{5} = \alpha_{1 2}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{valpha}_{1 2}{\left(x,y,z \right)}} = B_{23 2}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{6} = \alpha_{2 2}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{valpha}_{2 2}{\left(x,y,z \right)}} = - B_{13 2}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{7} = \alpha_{3 2}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{valpha}_{3 2}{\left(x,y,z \right)}} = B_{12 2}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{8} = \alpha_{0 3}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{valpha}_{0 3}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{9} = \alpha_{1 3}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{valpha}_{1 3}{\left(x,y,z \right)}} = B_{23 3}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{10} = \alpha_{2 3}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{valpha}_{2 3}{\left(x,y,z \right)}} = - B_{13 3}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{11} = \alpha_{3 3}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{valpha}_{3 3}{\left(x,y,z \right)}} = B_{12 3}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{12} = \beta_{01}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vbeta}_{01}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{13} = \beta_{02}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vbeta}_{02}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{14} = \beta_{03}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vbeta}_{03}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{15} = \beta_{12}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vbeta}_{12}{\left(x,y,z \right)}} = - C_{3}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{16} = \beta_{13}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vbeta}_{13}{\left(x,y,z \right)}} = C_{2}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{17} = \beta_{23}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vbeta}_{23}{\left(x,y,z \right)}} = - C_{1}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{18} = \gamma_{012}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vgamma}_{012}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{19} = \gamma_{013}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vgamma}_{013}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{20} = \gamma_{023}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vgamma}_{023}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{21} = \gamma_{123}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vgamma}_{123}{\left(x,y,z \right)}} = D{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{22} = B_{01 1}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vB}_{01 1}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{23} = B_{02 1}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vB}_{02 1}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{24} = B_{03 1}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vB}_{03 1}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{25} = B_{12 1}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vB}_{12 1}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{26} = B_{13 1}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vB}_{13 1}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{27} = B_{23 1}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vB}_{23 1}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{28} = B_{01 2}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vB}_{01 2}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{29} = B_{02 2}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vB}_{02 2}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{30} = B_{03 2}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vB}_{03 2}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{31} = B_{12 2}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vB}_{12 2}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{32} = B_{13 2}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vB}_{13 2}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{33} = B_{23 2}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vB}_{23 2}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{34} = B_{01 3}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vB}_{01 3}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{35} = B_{02 3}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vB}_{02 3}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{36} = B_{03 3}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vB}_{03 3}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{37} = B_{12 3}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vB}_{12 3}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{38} = B_{13 3}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vB}_{13 3}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{39} = B_{23 3}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vB}_{23 3}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{40} = C_{0}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vC}_{0}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{41} = C_{1}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vC}_{1}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{42} = C_{2}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vC}_{2}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{43} = C_{3}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vC}_{3}{\left(x,y,z \right)}} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{44} = D{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial\mathcal L}{\partial \operatorname{vD}{\left(x,y,z \right)}} = 0$}\]
+All original primary constraints:\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{0} = \pi_{alpha0 1}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{1} = - B_{23 1}{\left(x,y,z \right)} + \pi_{alpha1 1}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{2} = B_{13 1}{\left(x,y,z \right)} + \pi_{alpha2 1}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{3} = - B_{12 1}{\left(x,y,z \right)} + \pi_{alpha3 1}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{4} = \pi_{alpha0 2}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{5} = - B_{23 2}{\left(x,y,z \right)} + \pi_{alpha1 2}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{6} = B_{13 2}{\left(x,y,z \right)} + \pi_{alpha2 2}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{7} = - B_{12 2}{\left(x,y,z \right)} + \pi_{alpha3 2}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{8} = \pi_{alpha0 3}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{9} = - B_{23 3}{\left(x,y,z \right)} + \pi_{alpha1 3}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{10} = B_{13 3}{\left(x,y,z \right)} + \pi_{alpha2 3}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{11} = - B_{12 3}{\left(x,y,z \right)} + \pi_{alpha3 3}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{12} = \pi_{beta01}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{13} = \pi_{beta02}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{14} = \pi_{beta03}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{15} = C_{3}{\left(x,y,z \right)} + \pi_{beta12}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{16} = - C_{2}{\left(x,y,z \right)} + \pi_{beta13}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{17} = C_{1}{\left(x,y,z \right)} + \pi_{beta23}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{18} = \pi_{gamma012}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{19} = \pi_{gamma013}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{20} = \pi_{gamma023}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{21} = - D{\left(x,y,z \right)} + \pi_{gamma123}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{22} = \pi_{B01 1}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{23} = \pi_{B02 1}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{24} = \pi_{B03 1}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{25} = \pi_{B12 1}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{26} = \pi_{B13 1}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{27} = \pi_{B23 1}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{28} = \pi_{B01 2}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{29} = \pi_{B02 2}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{30} = \pi_{B03 2}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{31} = \pi_{B12 2}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{32} = \pi_{B13 2}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{33} = \pi_{B23 2}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{34} = \pi_{B01 3}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{35} = \pi_{B02 3}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{36} = \pi_{B03 3}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{37} = \pi_{B12 3}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{38} = \pi_{B13 3}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{39} = \pi_{B23 3}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{40} = \pi_{C0}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{41} = \pi_{C1}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{42} = \pi_{C2}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{43} = \pi_{C3}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{44} = \pi_{D}{\left(x,y,z \right)}\approx0$}\]
+All secondary constraints after the explicit kinematic Dirac reduction:\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\text{Temporal multiplier }0 = \alpha_{0 1}{\left(x,y,z \right)}$}\]
+\begin{align*}
+S_{0} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 2}{\left(x,y,z \right)} \pi_{alpha1 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 3}{\left(x,y,z \right)} \pi_{alpha1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{2 2}{\left(x,y,z \right)} \pi_{alpha2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{2 3}{\left(x,y,z \right)} \pi_{alpha2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{3 2}{\left(x,y,z \right)} \pi_{alpha3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{3 3}{\left(x,y,z \right)} \pi_{alpha3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{\partial}{\partial x} \pi_{alpha1 1}{\left(x,y,z \right)} + \frac{\partial}{\partial y} \pi_{alpha2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{\partial}{\partial z} \pi_{alpha3 1}{\left(x,y,z \right)}\right)\approx0$}\\
+\end{align*}
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\text{Temporal multiplier }1 = \alpha_{0 2}{\left(x,y,z \right)}$}\]
+\begin{align*}
+S_{1} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 1}{\left(x,y,z \right)} \pi_{alpha1 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 3}{\left(x,y,z \right)} \pi_{alpha1 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{2 1}{\left(x,y,z \right)} \pi_{alpha2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{2 3}{\left(x,y,z \right)} \pi_{alpha2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{3 1}{\left(x,y,z \right)} \pi_{alpha3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{3 3}{\left(x,y,z \right)} \pi_{alpha3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{\partial}{\partial x} \pi_{alpha1 2}{\left(x,y,z \right)} + \frac{\partial}{\partial y} \pi_{alpha2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{\partial}{\partial z} \pi_{alpha3 2}{\left(x,y,z \right)}\right)\approx0$}\\
+\end{align*}
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\text{Temporal multiplier }2 = \alpha_{0 3}{\left(x,y,z \right)}$}\]
+\begin{align*}
+S_{2} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 1}{\left(x,y,z \right)} \pi_{alpha1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 2}{\left(x,y,z \right)} \pi_{alpha1 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{2 1}{\left(x,y,z \right)} \pi_{alpha2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{2 2}{\left(x,y,z \right)} \pi_{alpha2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{3 1}{\left(x,y,z \right)} \pi_{alpha3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{3 2}{\left(x,y,z \right)} \pi_{alpha3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{\partial}{\partial x} \pi_{alpha1 3}{\left(x,y,z \right)} + \frac{\partial}{\partial y} \pi_{alpha2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{\partial}{\partial z} \pi_{alpha3 3}{\left(x,y,z \right)}\right)\approx0$}\\
+\end{align*}
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\text{Temporal multiplier }3 = \beta_{01}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$S_{3} = - \frac{\partial}{\partial y} \pi_{beta12}{\left(x,y,z \right)} - \frac{\partial}{\partial z} \pi_{beta13}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\text{Temporal multiplier }4 = \beta_{02}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$S_{4} = \frac{\partial}{\partial x} \pi_{beta12}{\left(x,y,z \right)} - \frac{\partial}{\partial z} \pi_{beta23}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\text{Temporal multiplier }5 = \beta_{03}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$S_{5} = \frac{\partial}{\partial x} \pi_{beta13}{\left(x,y,z \right)} + \frac{\partial}{\partial y} \pi_{beta23}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\text{Temporal multiplier }6 = \gamma_{012}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$S_{6} = \frac{\partial}{\partial z} \pi_{gamma123}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\text{Temporal multiplier }7 = \gamma_{013}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$S_{7} = - \frac{\partial}{\partial y} \pi_{gamma123}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\text{Temporal multiplier }8 = \gamma_{023}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$S_{8} = \frac{\partial}{\partial x} \pi_{gamma123}{\left(x,y,z \right)}\approx0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\text{Temporal multiplier }9 = B_{01 1}{\left(x,y,z \right)}$}\]
+\begin{align*}
+S_{9} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{2 2}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{2 3}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial z} \alpha_{2 1}{\left(x,y,z \right)} + \frac{\partial}{\partial y} \alpha_{3 1}{\left(x,y,z \right)}\right)\approx0$}\\
+\end{align*}
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\text{Temporal multiplier }10 = B_{02 1}{\left(x,y,z \right)}$}\]
+\begin{align*}
+S_{10} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 2}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 3}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)} + \frac{\partial}{\partial z} \alpha_{1 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial x} \alpha_{3 1}{\left(x,y,z \right)}\right)\approx0$}\\
+\end{align*}
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\text{Temporal multiplier }11 = B_{03 1}{\left(x,y,z \right)}$}\]
+\begin{align*}
+S_{11} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 2}{\left(x,y,z \right)} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 3}{\left(x,y,z \right)} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial y} \alpha_{1 1}{\left(x,y,z \right)} + \frac{\partial}{\partial x} \alpha_{2 1}{\left(x,y,z \right)}\right)\approx0$}\\
+\end{align*}
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\text{Temporal multiplier }12 = B_{01 2}{\left(x,y,z \right)}$}\]
+\begin{align*}
+S_{12} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{2 1}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{2 3}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)} - \frac{\partial}{\partial z} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{\partial}{\partial y} \alpha_{3 2}{\left(x,y,z \right)}\right)\approx0$}\\
+\end{align*}
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\text{Temporal multiplier }13 = B_{02 2}{\left(x,y,z \right)}$}\]
+\begin{align*}
+S_{13} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 1}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 3}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)} + \frac{\partial}{\partial z} \alpha_{1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial x} \alpha_{3 2}{\left(x,y,z \right)}\right)\approx0$}\\
+\end{align*}
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\text{Temporal multiplier }14 = B_{03 2}{\left(x,y,z \right)}$}\]
+\begin{align*}
+S_{14} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 1}{\left(x,y,z \right)} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 3}{\left(x,y,z \right)} \alpha_{2 1}{\left(x,y,z \right)} - \frac{\partial}{\partial y} \alpha_{1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{\partial}{\partial x} \alpha_{2 2}{\left(x,y,z \right)}\right)\approx0$}\\
+\end{align*}
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\text{Temporal multiplier }15 = B_{01 3}{\left(x,y,z \right)}$}\]
+\begin{align*}
+S_{15} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{2 1}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{2 2}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial z} \alpha_{2 3}{\left(x,y,z \right)} + \frac{\partial}{\partial y} \alpha_{3 3}{\left(x,y,z \right)}\right)\approx0$}\\
+\end{align*}
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\text{Temporal multiplier }16 = B_{02 3}{\left(x,y,z \right)}$}\]
+\begin{align*}
+S_{16} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 1}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 2}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)} + \frac{\partial}{\partial z} \alpha_{1 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial x} \alpha_{3 3}{\left(x,y,z \right)}\right)\approx0$}\\
+\end{align*}
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\text{Temporal multiplier }17 = B_{03 3}{\left(x,y,z \right)}$}\]
+\begin{align*}
+S_{17} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 1}{\left(x,y,z \right)} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 2}{\left(x,y,z \right)} \alpha_{2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial y} \alpha_{1 3}{\left(x,y,z \right)} + \frac{\partial}{\partial x} \alpha_{2 3}{\left(x,y,z \right)}\right)\approx0$}\\
+\end{align*}
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\text{Temporal multiplier }18 = C_{0}{\left(x,y,z \right)}$}\]
+\begin{align*}
+S_{18} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{\partial}{\partial z} \beta_{12}{\left(x,y,z \right)} - \frac{\partial}{\partial y} \beta_{13}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{\partial}{\partial x} \beta_{23}{\left(x,y,z \right)}\right)\approx0$}\\
+\end{align*}
+\begin{align*}
+\mathcal H_C &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{01 1}{\left(x,y,z \right)} \alpha_{2 2}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{01 1}{\left(x,y,z \right)} \alpha_{2 3}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{01 1}{\left(x,y,z \right)} \frac{\partial}{\partial z} \alpha_{2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{01 1}{\left(x,y,z \right)} \frac{\partial}{\partial y} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{01 2}{\left(x,y,z \right)} \alpha_{2 1}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{01 2}{\left(x,y,z \right)} \alpha_{2 3}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{01 2}{\left(x,y,z \right)} \frac{\partial}{\partial z} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{01 2}{\left(x,y,z \right)} \frac{\partial}{\partial y} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{01 3}{\left(x,y,z \right)} \alpha_{2 1}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{01 3}{\left(x,y,z \right)} \alpha_{2 2}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{01 3}{\left(x,y,z \right)} \frac{\partial}{\partial z} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{01 3}{\left(x,y,z \right)} \frac{\partial}{\partial y} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{02 1}{\left(x,y,z \right)} \alpha_{1 2}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{02 1}{\left(x,y,z \right)} \alpha_{1 3}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{02 1}{\left(x,y,z \right)} \frac{\partial}{\partial z} \alpha_{1 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{02 1}{\left(x,y,z \right)} \frac{\partial}{\partial x} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{02 2}{\left(x,y,z \right)} \alpha_{1 1}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{02 2}{\left(x,y,z \right)} \alpha_{1 3}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{02 2}{\left(x,y,z \right)} \frac{\partial}{\partial z} \alpha_{1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{02 2}{\left(x,y,z \right)} \frac{\partial}{\partial x} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{02 3}{\left(x,y,z \right)} \alpha_{1 1}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{02 3}{\left(x,y,z \right)} \alpha_{1 2}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{02 3}{\left(x,y,z \right)} \frac{\partial}{\partial z} \alpha_{1 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{02 3}{\left(x,y,z \right)} \frac{\partial}{\partial x} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{03 1}{\left(x,y,z \right)} \alpha_{1 2}{\left(x,y,z \right)} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{03 1}{\left(x,y,z \right)} \alpha_{1 3}{\left(x,y,z \right)} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{03 1}{\left(x,y,z \right)} \frac{\partial}{\partial y} \alpha_{1 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{03 1}{\left(x,y,z \right)} \frac{\partial}{\partial x} \alpha_{2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{03 2}{\left(x,y,z \right)} \alpha_{1 1}{\left(x,y,z \right)} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{03 2}{\left(x,y,z \right)} \alpha_{1 3}{\left(x,y,z \right)} \alpha_{2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{03 2}{\left(x,y,z \right)} \frac{\partial}{\partial y} \alpha_{1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{03 2}{\left(x,y,z \right)} \frac{\partial}{\partial x} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{03 3}{\left(x,y,z \right)} \alpha_{1 1}{\left(x,y,z \right)} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{03 3}{\left(x,y,z \right)} \alpha_{1 2}{\left(x,y,z \right)} \alpha_{2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{03 3}{\left(x,y,z \right)} \frac{\partial}{\partial y} \alpha_{1 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{03 3}{\left(x,y,z \right)} \frac{\partial}{\partial x} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{12 1}{\left(x,y,z \right)} \alpha_{0 2}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{12 1}{\left(x,y,z \right)} \alpha_{0 3}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{12 1}{\left(x,y,z \right)} \frac{\partial}{\partial z} \alpha_{0 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{12 2}{\left(x,y,z \right)} \alpha_{0 1}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{12 2}{\left(x,y,z \right)} \alpha_{0 3}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{12 2}{\left(x,y,z \right)} \frac{\partial}{\partial z} \alpha_{0 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{12 3}{\left(x,y,z \right)} \alpha_{0 1}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{12 3}{\left(x,y,z \right)} \alpha_{0 2}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{12 3}{\left(x,y,z \right)} \frac{\partial}{\partial z} \alpha_{0 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{13 1}{\left(x,y,z \right)} \alpha_{0 2}{\left(x,y,z \right)} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{13 1}{\left(x,y,z \right)} \alpha_{0 3}{\left(x,y,z \right)} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{13 1}{\left(x,y,z \right)} \frac{\partial}{\partial y} \alpha_{0 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{13 2}{\left(x,y,z \right)} \alpha_{0 1}{\left(x,y,z \right)} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{13 2}{\left(x,y,z \right)} \alpha_{0 3}{\left(x,y,z \right)} \alpha_{2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{13 2}{\left(x,y,z \right)} \frac{\partial}{\partial y} \alpha_{0 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{13 3}{\left(x,y,z \right)} \alpha_{0 1}{\left(x,y,z \right)} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{13 3}{\left(x,y,z \right)} \alpha_{0 2}{\left(x,y,z \right)} \alpha_{2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{13 3}{\left(x,y,z \right)} \frac{\partial}{\partial y} \alpha_{0 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{23 1}{\left(x,y,z \right)} \alpha_{0 2}{\left(x,y,z \right)} \alpha_{1 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{23 1}{\left(x,y,z \right)} \alpha_{0 3}{\left(x,y,z \right)} \alpha_{1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{23 1}{\left(x,y,z \right)} \frac{\partial}{\partial x} \alpha_{0 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{23 2}{\left(x,y,z \right)} \alpha_{0 1}{\left(x,y,z \right)} \alpha_{1 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{23 2}{\left(x,y,z \right)} \alpha_{0 3}{\left(x,y,z \right)} \alpha_{1 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{23 2}{\left(x,y,z \right)} \frac{\partial}{\partial x} \alpha_{0 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{23 3}{\left(x,y,z \right)} \alpha_{0 1}{\left(x,y,z \right)} \alpha_{1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{23 3}{\left(x,y,z \right)} \alpha_{0 2}{\left(x,y,z \right)} \alpha_{1 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{23 3}{\left(x,y,z \right)} \frac{\partial}{\partial x} \alpha_{0 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- C_{0}{\left(x,y,z \right)} \frac{\partial}{\partial z} \beta_{12}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(C_{0}{\left(x,y,z \right)} \frac{\partial}{\partial y} \beta_{13}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- C_{0}{\left(x,y,z \right)} \frac{\partial}{\partial x} \beta_{23}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(C_{1}{\left(x,y,z \right)} \frac{\partial}{\partial z} \beta_{02}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- C_{1}{\left(x,y,z \right)} \frac{\partial}{\partial y} \beta_{03}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- C_{2}{\left(x,y,z \right)} \frac{\partial}{\partial z} \beta_{01}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(C_{2}{\left(x,y,z \right)} \frac{\partial}{\partial x} \beta_{03}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(C_{3}{\left(x,y,z \right)} \frac{\partial}{\partial y} \beta_{01}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- C_{3}{\left(x,y,z \right)} \frac{\partial}{\partial x} \beta_{02}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(D{\left(x,y,z \right)} \frac{\partial}{\partial z} \gamma_{012}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- D{\left(x,y,z \right)} \frac{\partial}{\partial y} \gamma_{013}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(D{\left(x,y,z \right)} \frac{\partial}{\partial x} \gamma_{023}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\mathcal H_{\mathrm{reduced}} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{01 1}{\left(x,y,z \right)} \alpha_{2 2}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{01 1}{\left(x,y,z \right)} \alpha_{2 3}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{01 1}{\left(x,y,z \right)} \frac{\partial}{\partial z} \alpha_{2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{01 1}{\left(x,y,z \right)} \frac{\partial}{\partial y} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{01 2}{\left(x,y,z \right)} \alpha_{2 1}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{01 2}{\left(x,y,z \right)} \alpha_{2 3}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{01 2}{\left(x,y,z \right)} \frac{\partial}{\partial z} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{01 2}{\left(x,y,z \right)} \frac{\partial}{\partial y} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{01 3}{\left(x,y,z \right)} \alpha_{2 1}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{01 3}{\left(x,y,z \right)} \alpha_{2 2}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{01 3}{\left(x,y,z \right)} \frac{\partial}{\partial z} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{01 3}{\left(x,y,z \right)} \frac{\partial}{\partial y} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{02 1}{\left(x,y,z \right)} \alpha_{1 2}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{02 1}{\left(x,y,z \right)} \alpha_{1 3}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{02 1}{\left(x,y,z \right)} \frac{\partial}{\partial z} \alpha_{1 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{02 1}{\left(x,y,z \right)} \frac{\partial}{\partial x} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{02 2}{\left(x,y,z \right)} \alpha_{1 1}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{02 2}{\left(x,y,z \right)} \alpha_{1 3}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{02 2}{\left(x,y,z \right)} \frac{\partial}{\partial z} \alpha_{1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{02 2}{\left(x,y,z \right)} \frac{\partial}{\partial x} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{02 3}{\left(x,y,z \right)} \alpha_{1 1}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{02 3}{\left(x,y,z \right)} \alpha_{1 2}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{02 3}{\left(x,y,z \right)} \frac{\partial}{\partial z} \alpha_{1 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{02 3}{\left(x,y,z \right)} \frac{\partial}{\partial x} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{03 1}{\left(x,y,z \right)} \alpha_{1 2}{\left(x,y,z \right)} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{03 1}{\left(x,y,z \right)} \alpha_{1 3}{\left(x,y,z \right)} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{03 1}{\left(x,y,z \right)} \frac{\partial}{\partial y} \alpha_{1 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{03 1}{\left(x,y,z \right)} \frac{\partial}{\partial x} \alpha_{2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{03 2}{\left(x,y,z \right)} \alpha_{1 1}{\left(x,y,z \right)} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{03 2}{\left(x,y,z \right)} \alpha_{1 3}{\left(x,y,z \right)} \alpha_{2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{03 2}{\left(x,y,z \right)} \frac{\partial}{\partial y} \alpha_{1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{03 2}{\left(x,y,z \right)} \frac{\partial}{\partial x} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{03 3}{\left(x,y,z \right)} \alpha_{1 1}{\left(x,y,z \right)} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{03 3}{\left(x,y,z \right)} \alpha_{1 2}{\left(x,y,z \right)} \alpha_{2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{03 3}{\left(x,y,z \right)} \frac{\partial}{\partial y} \alpha_{1 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{03 3}{\left(x,y,z \right)} \frac{\partial}{\partial x} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- C_{0}{\left(x,y,z \right)} \frac{\partial}{\partial z} \beta_{12}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(C_{0}{\left(x,y,z \right)} \frac{\partial}{\partial y} \beta_{13}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- C_{0}{\left(x,y,z \right)} \frac{\partial}{\partial x} \beta_{23}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{0 1}{\left(x,y,z \right)} \alpha_{1 2}{\left(x,y,z \right)} \pi_{alpha1 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{0 1}{\left(x,y,z \right)} \alpha_{1 3}{\left(x,y,z \right)} \pi_{alpha1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{0 1}{\left(x,y,z \right)} \alpha_{2 2}{\left(x,y,z \right)} \pi_{alpha2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{0 1}{\left(x,y,z \right)} \alpha_{2 3}{\left(x,y,z \right)} \pi_{alpha2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{0 1}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)} \pi_{alpha3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{0 1}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)} \pi_{alpha3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{0 2}{\left(x,y,z \right)} \alpha_{1 1}{\left(x,y,z \right)} \pi_{alpha1 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{0 2}{\left(x,y,z \right)} \alpha_{1 3}{\left(x,y,z \right)} \pi_{alpha1 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{0 2}{\left(x,y,z \right)} \alpha_{2 1}{\left(x,y,z \right)} \pi_{alpha2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{0 2}{\left(x,y,z \right)} \alpha_{2 3}{\left(x,y,z \right)} \pi_{alpha2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{0 2}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)} \pi_{alpha3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{0 2}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)} \pi_{alpha3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{0 3}{\left(x,y,z \right)} \alpha_{1 1}{\left(x,y,z \right)} \pi_{alpha1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{0 3}{\left(x,y,z \right)} \alpha_{1 2}{\left(x,y,z \right)} \pi_{alpha1 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{0 3}{\left(x,y,z \right)} \alpha_{2 1}{\left(x,y,z \right)} \pi_{alpha2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{0 3}{\left(x,y,z \right)} \alpha_{2 2}{\left(x,y,z \right)} \pi_{alpha2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{0 3}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)} \pi_{alpha3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{0 3}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)} \pi_{alpha3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\pi_{alpha1 1}{\left(x,y,z \right)} \frac{\partial}{\partial x} \alpha_{0 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\pi_{alpha1 2}{\left(x,y,z \right)} \frac{\partial}{\partial x} \alpha_{0 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\pi_{alpha1 3}{\left(x,y,z \right)} \frac{\partial}{\partial x} \alpha_{0 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\pi_{alpha2 1}{\left(x,y,z \right)} \frac{\partial}{\partial y} \alpha_{0 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\pi_{alpha2 2}{\left(x,y,z \right)} \frac{\partial}{\partial y} \alpha_{0 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\pi_{alpha2 3}{\left(x,y,z \right)} \frac{\partial}{\partial y} \alpha_{0 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\pi_{alpha3 1}{\left(x,y,z \right)} \frac{\partial}{\partial z} \alpha_{0 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\pi_{alpha3 2}{\left(x,y,z \right)} \frac{\partial}{\partial z} \alpha_{0 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\pi_{alpha3 3}{\left(x,y,z \right)} \frac{\partial}{\partial z} \alpha_{0 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \pi_{beta12}{\left(x,y,z \right)} \frac{\partial}{\partial y} \beta_{01}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\pi_{beta12}{\left(x,y,z \right)} \frac{\partial}{\partial x} \beta_{02}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \pi_{beta13}{\left(x,y,z \right)} \frac{\partial}{\partial z} \beta_{01}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\pi_{beta13}{\left(x,y,z \right)} \frac{\partial}{\partial x} \beta_{03}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \pi_{beta23}{\left(x,y,z \right)} \frac{\partial}{\partial z} \beta_{02}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\pi_{beta23}{\left(x,y,z \right)} \frac{\partial}{\partial y} \beta_{03}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\pi_{gamma123}{\left(x,y,z \right)} \frac{\partial}{\partial z} \gamma_{012}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \pi_{gamma123}{\left(x,y,z \right)} \frac{\partial}{\partial y} \gamma_{013}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\pi_{gamma123}{\left(x,y,z \right)} \frac{\partial}{\partial x} \gamma_{023}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+The reduced Hamiltonian is a verified linear combination of secondary constraints; their full bracket algebra closes and introduces no tertiary constraints.\par
+All nonzero original primary Poisson coefficients; omitted entries are zero:\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta^{P}_{1,27} = -1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta^{P}_{2,26} = 1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta^{P}_{3,25} = -1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta^{P}_{5,33} = -1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta^{P}_{6,32} = 1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta^{P}_{7,31} = -1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta^{P}_{9,39} = -1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta^{P}_{10,38} = 1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta^{P}_{11,37} = -1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta^{P}_{15,43} = 1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta^{P}_{16,42} = -1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta^{P}_{17,41} = 1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta^{P}_{21,44} = -1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta^{P}_{25,3} = 1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta^{P}_{26,2} = -1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta^{P}_{27,1} = 1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta^{P}_{31,7} = 1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta^{P}_{32,6} = -1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta^{P}_{33,5} = 1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta^{P}_{37,11} = 1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta^{P}_{38,10} = -1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta^{P}_{39,9} = 1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta^{P}_{41,17} = -1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta^{P}_{42,16} = 1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta^{P}_{43,15} = -1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta^{P}_{44,21} = 1$}\]
+Full secondary Poisson operator matrix on the kinematically reduced canonical phase space. Nonzero coefficients are listed; omitted entries are zero:\par
+\begin{align*}
+\Delta^{S}_{0,1;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 1}{\left(x,y,z \right)} \pi_{alpha1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 2}{\left(x,y,z \right)} \pi_{alpha1 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{2 1}{\left(x,y,z \right)} \pi_{alpha2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{2 2}{\left(x,y,z \right)} \pi_{alpha2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{3 1}{\left(x,y,z \right)} \pi_{alpha3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{3 2}{\left(x,y,z \right)} \pi_{alpha3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{\partial}{\partial x} \pi_{alpha1 3}{\left(x,y,z \right)} + \frac{\partial}{\partial y} \pi_{alpha2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{\partial}{\partial z} \pi_{alpha3 3}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{0,2;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 1}{\left(x,y,z \right)} \pi_{alpha1 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 3}{\left(x,y,z \right)} \pi_{alpha1 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{2 1}{\left(x,y,z \right)} \pi_{alpha2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{2 3}{\left(x,y,z \right)} \pi_{alpha2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{3 1}{\left(x,y,z \right)} \pi_{alpha3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{3 3}{\left(x,y,z \right)} \pi_{alpha3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial x} \pi_{alpha1 2}{\left(x,y,z \right)} - \frac{\partial}{\partial y} \pi_{alpha2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial z} \pi_{alpha3 2}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{0,12;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{2 1}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{2 2}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial z} \alpha_{2 3}{\left(x,y,z \right)} + \frac{\partial}{\partial y} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{0,13;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 1}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 2}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)} + \frac{\partial}{\partial z} \alpha_{1 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial x} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{0,14;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 1}{\left(x,y,z \right)} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 2}{\left(x,y,z \right)} \alpha_{2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial y} \alpha_{1 3}{\left(x,y,z \right)} + \frac{\partial}{\partial x} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{0,15;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{2 1}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{2 3}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)} + \frac{\partial}{\partial z} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial y} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{0,16;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 1}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 3}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)} - \frac{\partial}{\partial z} \alpha_{1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{\partial}{\partial x} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{0,17;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 1}{\left(x,y,z \right)} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 3}{\left(x,y,z \right)} \alpha_{2 1}{\left(x,y,z \right)} + \frac{\partial}{\partial y} \alpha_{1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial x} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{1,0;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 1}{\left(x,y,z \right)} \pi_{alpha1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 2}{\left(x,y,z \right)} \pi_{alpha1 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{2 1}{\left(x,y,z \right)} \pi_{alpha2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{2 2}{\left(x,y,z \right)} \pi_{alpha2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{3 1}{\left(x,y,z \right)} \pi_{alpha3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{3 2}{\left(x,y,z \right)} \pi_{alpha3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial x} \pi_{alpha1 3}{\left(x,y,z \right)} - \frac{\partial}{\partial y} \pi_{alpha2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial z} \pi_{alpha3 3}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{1,2;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 2}{\left(x,y,z \right)} \pi_{alpha1 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 3}{\left(x,y,z \right)} \pi_{alpha1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{2 2}{\left(x,y,z \right)} \pi_{alpha2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{2 3}{\left(x,y,z \right)} \pi_{alpha2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{3 2}{\left(x,y,z \right)} \pi_{alpha3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{3 3}{\left(x,y,z \right)} \pi_{alpha3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{\partial}{\partial x} \pi_{alpha1 1}{\left(x,y,z \right)} + \frac{\partial}{\partial y} \pi_{alpha2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{\partial}{\partial z} \pi_{alpha3 1}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{1,9;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{2 1}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{2 2}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)} + \frac{\partial}{\partial z} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial y} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{1,10;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 1}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 2}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial z} \alpha_{1 3}{\left(x,y,z \right)} + \frac{\partial}{\partial x} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{1,11;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 1}{\left(x,y,z \right)} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 2}{\left(x,y,z \right)} \alpha_{2 1}{\left(x,y,z \right)} + \frac{\partial}{\partial y} \alpha_{1 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial x} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{1,15;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{2 2}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{2 3}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial z} \alpha_{2 1}{\left(x,y,z \right)} + \frac{\partial}{\partial y} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{1,16;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 2}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 3}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)} + \frac{\partial}{\partial z} \alpha_{1 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial x} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{1,17;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 2}{\left(x,y,z \right)} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 3}{\left(x,y,z \right)} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial y} \alpha_{1 1}{\left(x,y,z \right)} + \frac{\partial}{\partial x} \alpha_{2 1}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{2,0;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 1}{\left(x,y,z \right)} \pi_{alpha1 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 3}{\left(x,y,z \right)} \pi_{alpha1 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{2 1}{\left(x,y,z \right)} \pi_{alpha2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{2 3}{\left(x,y,z \right)} \pi_{alpha2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{3 1}{\left(x,y,z \right)} \pi_{alpha3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{3 3}{\left(x,y,z \right)} \pi_{alpha3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{\partial}{\partial x} \pi_{alpha1 2}{\left(x,y,z \right)} + \frac{\partial}{\partial y} \pi_{alpha2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{\partial}{\partial z} \pi_{alpha3 2}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{2,1;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 2}{\left(x,y,z \right)} \pi_{alpha1 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 3}{\left(x,y,z \right)} \pi_{alpha1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{2 2}{\left(x,y,z \right)} \pi_{alpha2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{2 3}{\left(x,y,z \right)} \pi_{alpha2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{3 2}{\left(x,y,z \right)} \pi_{alpha3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{3 3}{\left(x,y,z \right)} \pi_{alpha3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial x} \pi_{alpha1 1}{\left(x,y,z \right)} - \frac{\partial}{\partial y} \pi_{alpha2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial z} \pi_{alpha3 1}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{2,9;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{2 1}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{2 3}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)} - \frac{\partial}{\partial z} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{\partial}{\partial y} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{2,10;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 1}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 3}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)} + \frac{\partial}{\partial z} \alpha_{1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial x} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{2,11;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 1}{\left(x,y,z \right)} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 3}{\left(x,y,z \right)} \alpha_{2 1}{\left(x,y,z \right)} - \frac{\partial}{\partial y} \alpha_{1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{\partial}{\partial x} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{2,12;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{2 2}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{2 3}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)} + \frac{\partial}{\partial z} \alpha_{2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial y} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{2,13;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 2}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 3}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial z} \alpha_{1 1}{\left(x,y,z \right)} + \frac{\partial}{\partial x} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{2,14;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 2}{\left(x,y,z \right)} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 3}{\left(x,y,z \right)} \alpha_{2 2}{\left(x,y,z \right)} + \frac{\partial}{\partial y} \alpha_{1 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial x} \alpha_{2 1}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{9,1;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{2 1}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{2 2}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial z} \alpha_{2 3}{\left(x,y,z \right)} + \frac{\partial}{\partial y} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{9,2;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{2 1}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{2 3}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)} + \frac{\partial}{\partial z} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial y} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{10,1;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 1}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 2}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)} + \frac{\partial}{\partial z} \alpha_{1 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial x} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{10,2;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 1}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 3}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)} - \frac{\partial}{\partial z} \alpha_{1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{\partial}{\partial x} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{11,1;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 1}{\left(x,y,z \right)} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 2}{\left(x,y,z \right)} \alpha_{2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial y} \alpha_{1 3}{\left(x,y,z \right)} + \frac{\partial}{\partial x} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{11,2;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 1}{\left(x,y,z \right)} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 3}{\left(x,y,z \right)} \alpha_{2 1}{\left(x,y,z \right)} + \frac{\partial}{\partial y} \alpha_{1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial x} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{12,0;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{2 1}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{2 2}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)} + \frac{\partial}{\partial z} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial y} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{12,2;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{2 2}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{2 3}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial z} \alpha_{2 1}{\left(x,y,z \right)} + \frac{\partial}{\partial y} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{13,0;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 1}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 2}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial z} \alpha_{1 3}{\left(x,y,z \right)} + \frac{\partial}{\partial x} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{13,2;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 2}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 3}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)} + \frac{\partial}{\partial z} \alpha_{1 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial x} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{14,0;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 1}{\left(x,y,z \right)} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 2}{\left(x,y,z \right)} \alpha_{2 1}{\left(x,y,z \right)} + \frac{\partial}{\partial y} \alpha_{1 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial x} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{14,2;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 2}{\left(x,y,z \right)} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 3}{\left(x,y,z \right)} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial y} \alpha_{1 1}{\left(x,y,z \right)} + \frac{\partial}{\partial x} \alpha_{2 1}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{15,0;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{2 1}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{2 3}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)} - \frac{\partial}{\partial z} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{\partial}{\partial y} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{15,1;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{2 2}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{2 3}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)} + \frac{\partial}{\partial z} \alpha_{2 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial y} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{16,0;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 1}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 3}{\left(x,y,z \right)} \alpha_{3 1}{\left(x,y,z \right)} + \frac{\partial}{\partial z} \alpha_{1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial x} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{16,1;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 2}{\left(x,y,z \right)} \alpha_{3 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 3}{\left(x,y,z \right)} \alpha_{3 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial z} \alpha_{1 1}{\left(x,y,z \right)} + \frac{\partial}{\partial x} \alpha_{3 1}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{17,0;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 1}{\left(x,y,z \right)} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 3}{\left(x,y,z \right)} \alpha_{2 1}{\left(x,y,z \right)} - \frac{\partial}{\partial y} \alpha_{1 2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{\partial}{\partial x} \alpha_{2 2}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+\begin{align*}
+\Delta^{S}_{17,1;\left( 0, \  0, \  0\right)} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \alpha_{1 2}{\left(x,y,z \right)} \alpha_{2 3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\alpha_{1 3}{\left(x,y,z \right)} \alpha_{2 2}{\left(x,y,z \right)} + \frac{\partial}{\partial y} \alpha_{1 1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial x} \alpha_{2 1}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+Nondegenerate original kinematic second-class primary rows: (1, 2, 3, 5, 6, 7, 9, 10, 11, 15, 16, 17, 21, 25, 26, 27, 31, 32, 33, 37, 38, 39, 41, 42, 43, 44).\par
+All remaining temporal primary momenta commute with the reduced secondary constraints: the latter contain no temporal multiplier fields. The kinematic second-class rows have already been eliminated in the secondary matrix above.\par
+The secondary rank uses the existing geometric Bianchi bound and a nonzero flat-origin minor, not the number of displayed identity residuals.\par
+\subsection*{Regularity and poles}
+No explicit chart conditions were recorded by these stages.\par
+\section*{Final geometric result: Geometry}
+\begin{longtable}{lr}
+Quantity & Count\\\hline
+Configuration components & $45$\\
+Primary components & $45$\\
+Raw secondary components & $19$\\
+Independent geometric relations & $6$\\
+Independent first class & $32$\\
+Independent second class & $26$\\
+\end{longtable}
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$N_{\mathrm{phys}}=N-F-\frac12 S = 0$}\]
+The number of local physical degrees of freedom is 0 on the regular generic bulk sector of this validated 3BF model.\par
+\section*{Detailed symbolic derivation}
+\subsection*{First variation}
+Exact local chain rule in independent field, velocity and spatial-jet variables, before integration by parts. No equations of motion imposed.\par
+\[\resizebox{\linewidth}{!}{$\delta_{1} = \operatorname{variation}{\left(\alpha_{0,1}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{2} = \operatorname{variation}{\left(\alpha_{1,1}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{3} = \operatorname{variation}{\left(\alpha_{2,1}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{4} = \operatorname{variation}{\left(\alpha_{3,1}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{5} = \operatorname{variation}{\left(\alpha_{0,2}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{6} = \operatorname{variation}{\left(\alpha_{1,2}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{7} = \operatorname{variation}{\left(\alpha_{2,2}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{8} = \operatorname{variation}{\left(\alpha_{3,2}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{9} = \operatorname{variation}{\left(\alpha_{0,3}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{10} = \operatorname{variation}{\left(\alpha_{1,3}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{11} = \operatorname{variation}{\left(\alpha_{2,3}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{12} = \operatorname{variation}{\left(\alpha_{3,3}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{22} = \operatorname{variation}{\left(B_{01,1}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{23} = \operatorname{variation}{\left(B_{02,1}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{24} = \operatorname{variation}{\left(B_{03,1}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{25} = \operatorname{variation}{\left(B_{12,1}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{26} = \operatorname{variation}{\left(B_{13,1}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{27} = \operatorname{variation}{\left(B_{23,1}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{28} = \operatorname{variation}{\left(B_{01,2}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{29} = \operatorname{variation}{\left(B_{02,2}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{30} = \operatorname{variation}{\left(B_{03,2}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{31} = \operatorname{variation}{\left(B_{12,2}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{32} = \operatorname{variation}{\left(B_{13,2}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{33} = \operatorname{variation}{\left(B_{23,2}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{34} = \operatorname{variation}{\left(B_{01,3}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{35} = \operatorname{variation}{\left(B_{02,3}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{36} = \operatorname{variation}{\left(B_{03,3}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{37} = \operatorname{variation}{\left(B_{12,3}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{38} = \operatorname{variation}{\left(B_{13,3}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{39} = \operatorname{variation}{\left(B_{23,3}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{40} = \operatorname{variation}{\left(C_{0}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{41} = \operatorname{variation}{\left(C_{1}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{42} = \operatorname{variation}{\left(C_{2}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{43} = \operatorname{variation}{\left(C_{3}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{44} = \operatorname{variation}{\left(D{\left(x,y,z \right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{45} = \operatorname{variation}{\left(valpha_{1,1}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{46} = \operatorname{variation}{\left(valpha_{2,1}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{47} = \operatorname{variation}{\left(valpha_{3,1}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{48} = \operatorname{variation}{\left(valpha_{1,2}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{49} = \operatorname{variation}{\left(valpha_{2,2}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{50} = \operatorname{variation}{\left(valpha_{3,2}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{51} = \operatorname{variation}{\left(valpha_{1,3}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{52} = \operatorname{variation}{\left(valpha_{2,3}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{53} = \operatorname{variation}{\left(valpha_{3,3}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{54} = \operatorname{variation}{\left(vbeta_{12}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{55} = \operatorname{variation}{\left(vbeta_{13}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{56} = \operatorname{variation}{\left(vbeta_{23}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{57} = \operatorname{variation}{\left(vgamma_{123}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{58} = \operatorname{variation}{\left(\frac{\partial}{\partial x} \alpha_{0,1}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{59} = \operatorname{variation}{\left(\frac{\partial}{\partial y} \alpha_{0,1}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{60} = \operatorname{variation}{\left(\frac{\partial}{\partial z} \alpha_{0,1}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{61} = \operatorname{variation}{\left(\frac{\partial}{\partial x} \alpha_{0,2}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{62} = \operatorname{variation}{\left(\frac{\partial}{\partial y} \alpha_{0,2}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{63} = \operatorname{variation}{\left(\frac{\partial}{\partial z} \alpha_{0,2}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{64} = \operatorname{variation}{\left(\frac{\partial}{\partial x} \alpha_{0,3}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{65} = \operatorname{variation}{\left(\frac{\partial}{\partial y} \alpha_{0,3}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{66} = \operatorname{variation}{\left(\frac{\partial}{\partial z} \alpha_{0,3}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{67} = \operatorname{variation}{\left(\frac{\partial}{\partial y} \alpha_{1,1}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{68} = \operatorname{variation}{\left(\frac{\partial}{\partial z} \alpha_{1,1}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{69} = \operatorname{variation}{\left(\frac{\partial}{\partial y} \alpha_{1,2}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{70} = \operatorname{variation}{\left(\frac{\partial}{\partial z} \alpha_{1,2}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{71} = \operatorname{variation}{\left(\frac{\partial}{\partial y} \alpha_{1,3}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{72} = \operatorname{variation}{\left(\frac{\partial}{\partial z} \alpha_{1,3}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{73} = \operatorname{variation}{\left(\frac{\partial}{\partial x} \alpha_{2,1}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{74} = \operatorname{variation}{\left(\frac{\partial}{\partial z} \alpha_{2,1}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{75} = \operatorname{variation}{\left(\frac{\partial}{\partial x} \alpha_{2,2}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{76} = \operatorname{variation}{\left(\frac{\partial}{\partial z} \alpha_{2,2}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{77} = \operatorname{variation}{\left(\frac{\partial}{\partial x} \alpha_{2,3}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{78} = \operatorname{variation}{\left(\frac{\partial}{\partial z} \alpha_{2,3}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{79} = \operatorname{variation}{\left(\frac{\partial}{\partial x} \alpha_{3,1}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{80} = \operatorname{variation}{\left(\frac{\partial}{\partial y} \alpha_{3,1}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{81} = \operatorname{variation}{\left(\frac{\partial}{\partial x} \alpha_{3,2}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{82} = \operatorname{variation}{\left(\frac{\partial}{\partial y} \alpha_{3,2}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{83} = \operatorname{variation}{\left(\frac{\partial}{\partial x} \alpha_{3,3}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{84} = \operatorname{variation}{\left(\frac{\partial}{\partial y} \alpha_{3,3}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{85} = \operatorname{variation}{\left(\frac{\partial}{\partial y} \beta_{01}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{86} = \operatorname{variation}{\left(\frac{\partial}{\partial z} \beta_{01}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{87} = \operatorname{variation}{\left(\frac{\partial}{\partial x} \beta_{02}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{88} = \operatorname{variation}{\left(\frac{\partial}{\partial z} \beta_{02}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{89} = \operatorname{variation}{\left(\frac{\partial}{\partial x} \beta_{03}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{90} = \operatorname{variation}{\left(\frac{\partial}{\partial y} \beta_{03}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{91} = \operatorname{variation}{\left(\frac{\partial}{\partial z} \beta_{12}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{92} = \operatorname{variation}{\left(\frac{\partial}{\partial y} \beta_{13}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{93} = \operatorname{variation}{\left(\frac{\partial}{\partial x} \beta_{23}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{94} = \operatorname{variation}{\left(\frac{\partial}{\partial z} \gamma_{012}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{95} = \operatorname{variation}{\left(\frac{\partial}{\partial y} \gamma_{013}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{96} = \operatorname{variation}{\left(\frac{\partial}{\partial x} \gamma_{023}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{1} = \delta_{1} \left(- B_{12,2}{\left(x,y,z\right)} \alpha_{3,3}{\left(x,y,z\right)} + B_{12,3}{\left(x,y,z\right)} \alpha_{3,2}{\left(x,y,z\right)} + B_{13,2}{\left(x,y,z\right)} \alpha_{2,3}{\left(x,y,z\right)} - B_{13,3}{\left(x,y,z\right)} \alpha_{2,2}{\left(x,y,z\right)} - B_{23,2}{\left(x,y,z\right)} \alpha_{1,3}{\left(x,y,z\right)} + B_{23,3}{\left(x,y,z\right)} \alpha_{1,2}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{2} = \delta_{2} \left(B_{02,2}{\left(x,y,z\right)} \alpha_{3,3}{\left(x,y,z\right)} - B_{02,3}{\left(x,y,z\right)} \alpha_{3,2}{\left(x,y,z\right)} - B_{03,2}{\left(x,y,z\right)} \alpha_{2,3}{\left(x,y,z\right)} + B_{03,3}{\left(x,y,z\right)} \alpha_{2,2}{\left(x,y,z\right)} + B_{23,2}{\left(x,y,z\right)} \alpha_{0,3}{\left(x,y,z\right)} - B_{23,3}{\left(x,y,z\right)} \alpha_{0,2}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{3} = \delta_{3} \left(- B_{01,2}{\left(x,y,z\right)} \alpha_{3,3}{\left(x,y,z\right)} + B_{01,3}{\left(x,y,z\right)} \alpha_{3,2}{\left(x,y,z\right)} + B_{03,2}{\left(x,y,z\right)} \alpha_{1,3}{\left(x,y,z\right)} - B_{03,3}{\left(x,y,z\right)} \alpha_{1,2}{\left(x,y,z\right)} - B_{13,2}{\left(x,y,z\right)} \alpha_{0,3}{\left(x,y,z\right)} + B_{13,3}{\left(x,y,z\right)} \alpha_{0,2}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{4} = \delta_{4} \left(B_{01,2}{\left(x,y,z\right)} \alpha_{2,3}{\left(x,y,z\right)} - B_{01,3}{\left(x,y,z\right)} \alpha_{2,2}{\left(x,y,z\right)} - B_{02,2}{\left(x,y,z\right)} \alpha_{1,3}{\left(x,y,z\right)} + B_{02,3}{\left(x,y,z\right)} \alpha_{1,2}{\left(x,y,z\right)} + B_{12,2}{\left(x,y,z\right)} \alpha_{0,3}{\left(x,y,z\right)} - B_{12,3}{\left(x,y,z\right)} \alpha_{0,2}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{5} = \delta_{5} \left(B_{12,1}{\left(x,y,z\right)} \alpha_{3,3}{\left(x,y,z\right)} - B_{12,3}{\left(x,y,z\right)} \alpha_{3,1}{\left(x,y,z\right)} - B_{13,1}{\left(x,y,z\right)} \alpha_{2,3}{\left(x,y,z\right)} + B_{13,3}{\left(x,y,z\right)} \alpha_{2,1}{\left(x,y,z\right)} + B_{23,1}{\left(x,y,z\right)} \alpha_{1,3}{\left(x,y,z\right)} - B_{23,3}{\left(x,y,z\right)} \alpha_{1,1}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{6} = \delta_{6} \left(- B_{02,1}{\left(x,y,z\right)} \alpha_{3,3}{\left(x,y,z\right)} + B_{02,3}{\left(x,y,z\right)} \alpha_{3,1}{\left(x,y,z\right)} + B_{03,1}{\left(x,y,z\right)} \alpha_{2,3}{\left(x,y,z\right)} - B_{03,3}{\left(x,y,z\right)} \alpha_{2,1}{\left(x,y,z\right)} - B_{23,1}{\left(x,y,z\right)} \alpha_{0,3}{\left(x,y,z\right)} + B_{23,3}{\left(x,y,z\right)} \alpha_{0,1}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{7} = \delta_{7} \left(B_{01,1}{\left(x,y,z\right)} \alpha_{3,3}{\left(x,y,z\right)} - B_{01,3}{\left(x,y,z\right)} \alpha_{3,1}{\left(x,y,z\right)} - B_{03,1}{\left(x,y,z\right)} \alpha_{1,3}{\left(x,y,z\right)} + B_{03,3}{\left(x,y,z\right)} \alpha_{1,1}{\left(x,y,z\right)} + B_{13,1}{\left(x,y,z\right)} \alpha_{0,3}{\left(x,y,z\right)} - B_{13,3}{\left(x,y,z\right)} \alpha_{0,1}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{8} = \delta_{8} \left(- B_{01,1}{\left(x,y,z\right)} \alpha_{2,3}{\left(x,y,z\right)} + B_{01,3}{\left(x,y,z\right)} \alpha_{2,1}{\left(x,y,z\right)} + B_{02,1}{\left(x,y,z\right)} \alpha_{1,3}{\left(x,y,z\right)} - B_{02,3}{\left(x,y,z\right)} \alpha_{1,1}{\left(x,y,z\right)} - B_{12,1}{\left(x,y,z\right)} \alpha_{0,3}{\left(x,y,z\right)} + B_{12,3}{\left(x,y,z\right)} \alpha_{0,1}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{9} = \delta_{9} \left(- B_{12,1}{\left(x,y,z\right)} \alpha_{3,2}{\left(x,y,z\right)} + B_{12,2}{\left(x,y,z\right)} \alpha_{3,1}{\left(x,y,z\right)} + B_{13,1}{\left(x,y,z\right)} \alpha_{2,2}{\left(x,y,z\right)} - B_{13,2}{\left(x,y,z\right)} \alpha_{2,1}{\left(x,y,z\right)} - B_{23,1}{\left(x,y,z\right)} \alpha_{1,2}{\left(x,y,z\right)} + B_{23,2}{\left(x,y,z\right)} \alpha_{1,1}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{10} = \delta_{10} \left(B_{02,1}{\left(x,y,z\right)} \alpha_{3,2}{\left(x,y,z\right)} - B_{02,2}{\left(x,y,z\right)} \alpha_{3,1}{\left(x,y,z\right)} - B_{03,1}{\left(x,y,z\right)} \alpha_{2,2}{\left(x,y,z\right)} + B_{03,2}{\left(x,y,z\right)} \alpha_{2,1}{\left(x,y,z\right)} + B_{23,1}{\left(x,y,z\right)} \alpha_{0,2}{\left(x,y,z\right)} - B_{23,2}{\left(x,y,z\right)} \alpha_{0,1}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{11} = \delta_{11} \left(- B_{01,1}{\left(x,y,z\right)} \alpha_{3,2}{\left(x,y,z\right)} + B_{01,2}{\left(x,y,z\right)} \alpha_{3,1}{\left(x,y,z\right)} + B_{03,1}{\left(x,y,z\right)} \alpha_{1,2}{\left(x,y,z\right)} - B_{03,2}{\left(x,y,z\right)} \alpha_{1,1}{\left(x,y,z\right)} - B_{13,1}{\left(x,y,z\right)} \alpha_{0,2}{\left(x,y,z\right)} + B_{13,2}{\left(x,y,z\right)} \alpha_{0,1}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{12} = \delta_{12} \left(B_{01,1}{\left(x,y,z\right)} \alpha_{2,2}{\left(x,y,z\right)} - B_{01,2}{\left(x,y,z\right)} \alpha_{2,1}{\left(x,y,z\right)} - B_{02,1}{\left(x,y,z\right)} \alpha_{1,2}{\left(x,y,z\right)} + B_{02,2}{\left(x,y,z\right)} \alpha_{1,1}{\left(x,y,z\right)} + B_{12,1}{\left(x,y,z\right)} \alpha_{0,2}{\left(x,y,z\right)} - B_{12,2}{\left(x,y,z\right)} \alpha_{0,1}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{13} = \delta_{22} \left(\alpha_{2,2}{\left(x,y,z\right)} \alpha_{3,3}{\left(x,y,z\right)} - \alpha_{2,3}{\left(x,y,z\right)} \alpha_{3,2}{\left(x,y,z\right)} - \frac{\partial}{\partial z} \alpha_{2,1}{\left(x,y,z\right)} + \frac{\partial}{\partial y} \alpha_{3,1}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{14} = \delta_{23} \left(- \alpha_{1,2}{\left(x,y,z\right)} \alpha_{3,3}{\left(x,y,z\right)} + \alpha_{1,3}{\left(x,y,z\right)} \alpha_{3,2}{\left(x,y,z\right)} + \frac{\partial}{\partial z} \alpha_{1,1}{\left(x,y,z\right)} - \frac{\partial}{\partial x} \alpha_{3,1}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{15} = \delta_{24} \left(\alpha_{1,2}{\left(x,y,z\right)} \alpha_{2,3}{\left(x,y,z\right)} - \alpha_{1,3}{\left(x,y,z\right)} \alpha_{2,2}{\left(x,y,z\right)} - \frac{\partial}{\partial y} \alpha_{1,1}{\left(x,y,z\right)} + \frac{\partial}{\partial x} \alpha_{2,1}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{16} = \delta_{25} \left(\alpha_{0,2}{\left(x,y,z\right)} \alpha_{3,3}{\left(x,y,z\right)} - \alpha_{0,3}{\left(x,y,z\right)} \alpha_{3,2}{\left(x,y,z\right)} + valpha_{3,1}{\left(x,y,z\right)} - \frac{\partial}{\partial z} \alpha_{0,1}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{17} = \delta_{26} \left(- \alpha_{0,2}{\left(x,y,z\right)} \alpha_{2,3}{\left(x,y,z\right)} + \alpha_{0,3}{\left(x,y,z\right)} \alpha_{2,2}{\left(x,y,z\right)} - valpha_{2,1}{\left(x,y,z\right)} + \frac{\partial}{\partial y} \alpha_{0,1}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{18} = \delta_{27} \left(\alpha_{0,2}{\left(x,y,z\right)} \alpha_{1,3}{\left(x,y,z\right)} - \alpha_{0,3}{\left(x,y,z\right)} \alpha_{1,2}{\left(x,y,z\right)} + valpha_{1,1}{\left(x,y,z\right)} - \frac{\partial}{\partial x} \alpha_{0,1}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{19} = \delta_{28} \left(- \alpha_{2,1}{\left(x,y,z\right)} \alpha_{3,3}{\left(x,y,z\right)} + \alpha_{2,3}{\left(x,y,z\right)} \alpha_{3,1}{\left(x,y,z\right)} - \frac{\partial}{\partial z} \alpha_{2,2}{\left(x,y,z\right)} + \frac{\partial}{\partial y} \alpha_{3,2}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{20} = \delta_{29} \left(\alpha_{1,1}{\left(x,y,z\right)} \alpha_{3,3}{\left(x,y,z\right)} - \alpha_{1,3}{\left(x,y,z\right)} \alpha_{3,1}{\left(x,y,z\right)} + \frac{\partial}{\partial z} \alpha_{1,2}{\left(x,y,z\right)} - \frac{\partial}{\partial x} \alpha_{3,2}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{21} = \delta_{30} \left(- \alpha_{1,1}{\left(x,y,z\right)} \alpha_{2,3}{\left(x,y,z\right)} + \alpha_{1,3}{\left(x,y,z\right)} \alpha_{2,1}{\left(x,y,z\right)} - \frac{\partial}{\partial y} \alpha_{1,2}{\left(x,y,z\right)} + \frac{\partial}{\partial x} \alpha_{2,2}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{22} = \delta_{31} \left(- \alpha_{0,1}{\left(x,y,z\right)} \alpha_{3,3}{\left(x,y,z\right)} + \alpha_{0,3}{\left(x,y,z\right)} \alpha_{3,1}{\left(x,y,z\right)} + valpha_{3,2}{\left(x,y,z\right)} - \frac{\partial}{\partial z} \alpha_{0,2}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{23} = \delta_{32} \left(\alpha_{0,1}{\left(x,y,z\right)} \alpha_{2,3}{\left(x,y,z\right)} - \alpha_{0,3}{\left(x,y,z\right)} \alpha_{2,1}{\left(x,y,z\right)} - valpha_{2,2}{\left(x,y,z\right)} + \frac{\partial}{\partial y} \alpha_{0,2}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{24} = \delta_{33} \left(- \alpha_{0,1}{\left(x,y,z\right)} \alpha_{1,3}{\left(x,y,z\right)} + \alpha_{0,3}{\left(x,y,z\right)} \alpha_{1,1}{\left(x,y,z\right)} + valpha_{1,2}{\left(x,y,z\right)} - \frac{\partial}{\partial x} \alpha_{0,2}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{25} = \delta_{34} \left(\alpha_{2,1}{\left(x,y,z\right)} \alpha_{3,2}{\left(x,y,z\right)} - \alpha_{2,2}{\left(x,y,z\right)} \alpha_{3,1}{\left(x,y,z\right)} - \frac{\partial}{\partial z} \alpha_{2,3}{\left(x,y,z\right)} + \frac{\partial}{\partial y} \alpha_{3,3}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{26} = \delta_{35} \left(- \alpha_{1,1}{\left(x,y,z\right)} \alpha_{3,2}{\left(x,y,z\right)} + \alpha_{1,2}{\left(x,y,z\right)} \alpha_{3,1}{\left(x,y,z\right)} + \frac{\partial}{\partial z} \alpha_{1,3}{\left(x,y,z\right)} - \frac{\partial}{\partial x} \alpha_{3,3}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{27} = \delta_{36} \left(\alpha_{1,1}{\left(x,y,z\right)} \alpha_{2,2}{\left(x,y,z\right)} - \alpha_{1,2}{\left(x,y,z\right)} \alpha_{2,1}{\left(x,y,z\right)} - \frac{\partial}{\partial y} \alpha_{1,3}{\left(x,y,z\right)} + \frac{\partial}{\partial x} \alpha_{2,3}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{28} = \delta_{37} \left(\alpha_{0,1}{\left(x,y,z\right)} \alpha_{3,2}{\left(x,y,z\right)} - \alpha_{0,2}{\left(x,y,z\right)} \alpha_{3,1}{\left(x,y,z\right)} + valpha_{3,3}{\left(x,y,z\right)} - \frac{\partial}{\partial z} \alpha_{0,3}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{29} = \delta_{38} \left(- \alpha_{0,1}{\left(x,y,z\right)} \alpha_{2,2}{\left(x,y,z\right)} + \alpha_{0,2}{\left(x,y,z\right)} \alpha_{2,1}{\left(x,y,z\right)} - valpha_{2,3}{\left(x,y,z\right)} + \frac{\partial}{\partial y} \alpha_{0,3}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{30} = \delta_{39} \left(\alpha_{0,1}{\left(x,y,z\right)} \alpha_{1,2}{\left(x,y,z\right)} - \alpha_{0,2}{\left(x,y,z\right)} \alpha_{1,1}{\left(x,y,z\right)} + valpha_{1,3}{\left(x,y,z\right)} - \frac{\partial}{\partial x} \alpha_{0,3}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{31} = \delta_{40} \left(\frac{\partial}{\partial z} \beta_{12}{\left(x,y,z\right)} - \frac{\partial}{\partial y} \beta_{13}{\left(x,y,z\right)} + \frac{\partial}{\partial x} \beta_{23}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{32} = \delta_{41} \left(- vbeta_{23}{\left(x,y,z\right)} - \frac{\partial}{\partial z} \beta_{02}{\left(x,y,z\right)} + \frac{\partial}{\partial y} \beta_{03}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{33} = \delta_{42} \left(vbeta_{13}{\left(x,y,z\right)} + \frac{\partial}{\partial z} \beta_{01}{\left(x,y,z\right)} - \frac{\partial}{\partial x} \beta_{03}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{34} = \delta_{43} \left(- vbeta_{12}{\left(x,y,z\right)} - \frac{\partial}{\partial y} \beta_{01}{\left(x,y,z\right)} + \frac{\partial}{\partial x} \beta_{02}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{35} = \delta_{44} \left(vgamma_{123}{\left(x,y,z\right)} - \frac{\partial}{\partial z} \gamma_{012}{\left(x,y,z\right)} + \frac{\partial}{\partial y} \gamma_{013}{\left(x,y,z\right)} - \frac{\partial}{\partial x} \gamma_{023}{\left(x,y,z\right)}\right)$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{36} = \delta_{45} B_{23,1}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{37} = - \delta_{46} B_{13,1}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{38} = \delta_{47} B_{12,1}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{39} = \delta_{48} B_{23,2}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{40} = - \delta_{49} B_{13,2}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{41} = \delta_{50} B_{12,2}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{42} = \delta_{51} B_{23,3}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{43} = - \delta_{52} B_{13,3}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{44} = \delta_{53} B_{12,3}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{45} = - \delta_{54} C_{3}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{46} = \delta_{55} C_{2}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{47} = - \delta_{56} C_{1}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{48} = \delta_{57} D{\left(x,y,z \right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{49} = - \delta_{58} B_{23,1}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{50} = \delta_{59} B_{13,1}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{51} = - \delta_{60} B_{12,1}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{52} = - \delta_{61} B_{23,2}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{53} = \delta_{62} B_{13,2}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{54} = - \delta_{63} B_{12,2}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{55} = - \delta_{64} B_{23,3}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{56} = \delta_{65} B_{13,3}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{57} = - \delta_{66} B_{12,3}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{58} = - \delta_{67} B_{03,1}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{59} = \delta_{68} B_{02,1}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{60} = - \delta_{69} B_{03,2}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{61} = \delta_{70} B_{02,2}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{62} = - \delta_{71} B_{03,3}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{63} = \delta_{72} B_{02,3}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{64} = \delta_{73} B_{03,1}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{65} = - \delta_{74} B_{01,1}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{66} = \delta_{75} B_{03,2}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{67} = - \delta_{76} B_{01,2}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{68} = \delta_{77} B_{03,3}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{69} = - \delta_{78} B_{01,3}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{70} = - \delta_{79} B_{02,1}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{71} = \delta_{80} B_{01,1}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{72} = - \delta_{81} B_{02,2}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{73} = \delta_{82} B_{01,2}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{74} = - \delta_{83} B_{02,3}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{75} = \delta_{84} B_{01,3}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{76} = - \delta_{85} C_{3}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{77} = \delta_{86} C_{2}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{78} = \delta_{87} C_{3}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{79} = - \delta_{88} C_{1}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{80} = - \delta_{89} C_{2}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{81} = \delta_{90} C_{1}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{82} = \delta_{91} C_{0}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{83} = - \delta_{92} C_{0}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{84} = \delta_{93} C_{0}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{85} = - \delta_{94} D{\left(x,y,z \right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{86} = \delta_{95} D{\left(x,y,z \right)}$}\]
+\[\resizebox{\linewidth}{!}{${deltaL}_{87} = - \delta_{96} D{\left(x,y,z \right)}$}\]
+\[\resizebox{\linewidth}{!}{$\delta_{L} = \sum_{i=1}^{87} {deltaL}_{i}$}\]
+\subsection*{Bianchi and Noether identities}
+S\_i denotes the secondary density defined below. The full differential relation is displayed, and substitution of those definitions has been checked to vanish. Identity residual counts are not their independent rank.\par
+\[\resizebox{\linewidth}{!}{$S_{0}{\left(x,y,z\right)} = \alpha_{1,2}{\left(x,y,z\right)} \pi_{\alpha_{1},3}{\left(x,y,z\right)} - \alpha_{1,3}{\left(x,y,z\right)} \pi_{\alpha_{1},2}{\left(x,y,z\right)} + \alpha_{2,2}{\left(x,y,z\right)} \pi_{\alpha_{2},3}{\left(x,y,z\right)} - \alpha_{2,3}{\left(x,y,z\right)} \pi_{\alpha_{2},2}{\left(x,y,z\right)} + \alpha_{3,2}{\left(x,y,z\right)} \pi_{\alpha_{3},3}{\left(x,y,z\right)} - \alpha_{3,3}{\left(x,y,z\right)} \pi_{\alpha_{3},2}{\left(x,y,z\right)} + \frac{\partial}{\partial x} \pi_{\alpha_{1},1}{\left(x,y,z\right)} + \frac{\partial}{\partial y} \pi_{\alpha_{2},1}{\left(x,y,z\right)} + \frac{\partial}{\partial z} \pi_{\alpha_{3},1}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{$S_{1}{\left(x,y,z\right)} = - \alpha_{1,1}{\left(x,y,z\right)} \pi_{\alpha_{1},3}{\left(x,y,z\right)} + \alpha_{1,3}{\left(x,y,z\right)} \pi_{\alpha_{1},1}{\left(x,y,z\right)} - \alpha_{2,1}{\left(x,y,z\right)} \pi_{\alpha_{2},3}{\left(x,y,z\right)} + \alpha_{2,3}{\left(x,y,z\right)} \pi_{\alpha_{2},1}{\left(x,y,z\right)} - \alpha_{3,1}{\left(x,y,z\right)} \pi_{\alpha_{3},3}{\left(x,y,z\right)} + \alpha_{3,3}{\left(x,y,z\right)} \pi_{\alpha_{3},1}{\left(x,y,z\right)} + \frac{\partial}{\partial x} \pi_{\alpha_{1},2}{\left(x,y,z\right)} + \frac{\partial}{\partial y} \pi_{\alpha_{2},2}{\left(x,y,z\right)} + \frac{\partial}{\partial z} \pi_{\alpha_{3},2}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{$S_{2}{\left(x,y,z\right)} = \alpha_{1,1}{\left(x,y,z\right)} \pi_{\alpha_{1},2}{\left(x,y,z\right)} - \alpha_{1,2}{\left(x,y,z\right)} \pi_{\alpha_{1},1}{\left(x,y,z\right)} + \alpha_{2,1}{\left(x,y,z\right)} \pi_{\alpha_{2},2}{\left(x,y,z\right)} - \alpha_{2,2}{\left(x,y,z\right)} \pi_{\alpha_{2},1}{\left(x,y,z\right)} + \alpha_{3,1}{\left(x,y,z\right)} \pi_{\alpha_{3},2}{\left(x,y,z\right)} - \alpha_{3,2}{\left(x,y,z\right)} \pi_{\alpha_{3},1}{\left(x,y,z\right)} + \frac{\partial}{\partial x} \pi_{\alpha_{1},3}{\left(x,y,z\right)} + \frac{\partial}{\partial y} \pi_{\alpha_{2},3}{\left(x,y,z\right)} + \frac{\partial}{\partial z} \pi_{\alpha_{3},3}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{$S_{3}{\left(x,y,z\right)} = - \frac{\partial}{\partial y} \pi_{\beta_{12}}{\left(x,y,z\right)} - \frac{\partial}{\partial z} \pi_{\beta_{13}}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{$S_{4}{\left(x,y,z\right)} = \frac{\partial}{\partial x} \pi_{\beta_{12}}{\left(x,y,z\right)} - \frac{\partial}{\partial z} \pi_{\beta_{23}}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{$S_{5}{\left(x,y,z\right)} = \frac{\partial}{\partial x} \pi_{\beta_{13}}{\left(x,y,z\right)} + \frac{\partial}{\partial y} \pi_{\beta_{23}}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{$S_{6}{\left(x,y,z\right)} = \frac{\partial}{\partial z} \pi_{\gamma_{123}}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{$S_{7}{\left(x,y,z\right)} = - \frac{\partial}{\partial y} \pi_{\gamma_{123}}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{$S_{8}{\left(x,y,z\right)} = \frac{\partial}{\partial x} \pi_{\gamma_{123}}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{$S_{9}{\left(x,y,z\right)} = \alpha_{2,2}{\left(x,y,z\right)} \alpha_{3,3}{\left(x,y,z\right)} - \alpha_{2,3}{\left(x,y,z\right)} \alpha_{3,2}{\left(x,y,z\right)} - \frac{\partial}{\partial z} \alpha_{2,1}{\left(x,y,z\right)} + \frac{\partial}{\partial y} \alpha_{3,1}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{$S_{10}{\left(x,y,z\right)} = - \alpha_{1,2}{\left(x,y,z\right)} \alpha_{3,3}{\left(x,y,z\right)} + \alpha_{1,3}{\left(x,y,z\right)} \alpha_{3,2}{\left(x,y,z\right)} + \frac{\partial}{\partial z} \alpha_{1,1}{\left(x,y,z\right)} - \frac{\partial}{\partial x} \alpha_{3,1}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{$S_{11}{\left(x,y,z\right)} = \alpha_{1,2}{\left(x,y,z\right)} \alpha_{2,3}{\left(x,y,z\right)} - \alpha_{1,3}{\left(x,y,z\right)} \alpha_{2,2}{\left(x,y,z\right)} - \frac{\partial}{\partial y} \alpha_{1,1}{\left(x,y,z\right)} + \frac{\partial}{\partial x} \alpha_{2,1}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{$S_{12}{\left(x,y,z\right)} = - \alpha_{2,1}{\left(x,y,z\right)} \alpha_{3,3}{\left(x,y,z\right)} + \alpha_{2,3}{\left(x,y,z\right)} \alpha_{3,1}{\left(x,y,z\right)} - \frac{\partial}{\partial z} \alpha_{2,2}{\left(x,y,z\right)} + \frac{\partial}{\partial y} \alpha_{3,2}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{$S_{13}{\left(x,y,z\right)} = \alpha_{1,1}{\left(x,y,z\right)} \alpha_{3,3}{\left(x,y,z\right)} - \alpha_{1,3}{\left(x,y,z\right)} \alpha_{3,1}{\left(x,y,z\right)} + \frac{\partial}{\partial z} \alpha_{1,2}{\left(x,y,z\right)} - \frac{\partial}{\partial x} \alpha_{3,2}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{$S_{14}{\left(x,y,z\right)} = - \alpha_{1,1}{\left(x,y,z\right)} \alpha_{2,3}{\left(x,y,z\right)} + \alpha_{1,3}{\left(x,y,z\right)} \alpha_{2,1}{\left(x,y,z\right)} - \frac{\partial}{\partial y} \alpha_{1,2}{\left(x,y,z\right)} + \frac{\partial}{\partial x} \alpha_{2,2}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{$S_{15}{\left(x,y,z\right)} = \alpha_{2,1}{\left(x,y,z\right)} \alpha_{3,2}{\left(x,y,z\right)} - \alpha_{2,2}{\left(x,y,z\right)} \alpha_{3,1}{\left(x,y,z\right)} - \frac{\partial}{\partial z} \alpha_{2,3}{\left(x,y,z\right)} + \frac{\partial}{\partial y} \alpha_{3,3}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{$S_{16}{\left(x,y,z\right)} = - \alpha_{1,1}{\left(x,y,z\right)} \alpha_{3,2}{\left(x,y,z\right)} + \alpha_{1,2}{\left(x,y,z\right)} \alpha_{3,1}{\left(x,y,z\right)} + \frac{\partial}{\partial z} \alpha_{1,3}{\left(x,y,z\right)} - \frac{\partial}{\partial x} \alpha_{3,3}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{$S_{17}{\left(x,y,z\right)} = \alpha_{1,1}{\left(x,y,z\right)} \alpha_{2,2}{\left(x,y,z\right)} - \alpha_{1,2}{\left(x,y,z\right)} \alpha_{2,1}{\left(x,y,z\right)} - \frac{\partial}{\partial y} \alpha_{1,3}{\left(x,y,z\right)} + \frac{\partial}{\partial x} \alpha_{2,3}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{$S_{18}{\left(x,y,z\right)} = \frac{\partial}{\partial z} \beta_{12}{\left(x,y,z\right)} - \frac{\partial}{\partial y} \beta_{13}{\left(x,y,z\right)} + \frac{\partial}{\partial x} \beta_{23}{\left(x,y,z\right)}$}\]
+\[\resizebox{\linewidth}{!}{$- S_{12}{\left(x,y,z\right)} \alpha_{1,3}{\left(x,y,z\right)} - S_{13}{\left(x,y,z\right)} \alpha_{2,3}{\left(x,y,z\right)} - S_{14}{\left(x,y,z\right)} \alpha_{3,3}{\left(x,y,z\right)} + S_{15}{\left(x,y,z\right)} \alpha_{1,2}{\left(x,y,z\right)} + S_{16}{\left(x,y,z\right)} \alpha_{2,2}{\left(x,y,z\right)} + S_{17}{\left(x,y,z\right)} \alpha_{3,2}{\left(x,y,z\right)} + \frac{\partial}{\partial y} S_{10}{\left(x,y,z\right)} + \frac{\partial}{\partial z} S_{11}{\left(x,y,z\right)} + \frac{\partial}{\partial x} S_{9}{\left(x,y,z\right)} = 0$}\]
+\[\resizebox{\linewidth}{!}{$S_{10}{\left(x,y,z\right)} \alpha_{2,3}{\left(x,y,z\right)} + S_{11}{\left(x,y,z\right)} \alpha_{3,3}{\left(x,y,z\right)} - S_{15}{\left(x,y,z\right)} \alpha_{1,1}{\left(x,y,z\right)} - S_{16}{\left(x,y,z\right)} \alpha_{2,1}{\left(x,y,z\right)} - S_{17}{\left(x,y,z\right)} \alpha_{3,1}{\left(x,y,z\right)} + S_{9}{\left(x,y,z\right)} \alpha_{1,3}{\left(x,y,z\right)} + \frac{\partial}{\partial x} S_{12}{\left(x,y,z\right)} + \frac{\partial}{\partial y} S_{13}{\left(x,y,z\right)} + \frac{\partial}{\partial z} S_{14}{\left(x,y,z\right)} = 0$}\]
+\[\resizebox{\linewidth}{!}{$- S_{10}{\left(x,y,z\right)} \alpha_{2,2}{\left(x,y,z\right)} - S_{11}{\left(x,y,z\right)} \alpha_{3,2}{\left(x,y,z\right)} + S_{12}{\left(x,y,z\right)} \alpha_{1,1}{\left(x,y,z\right)} + S_{13}{\left(x,y,z\right)} \alpha_{2,1}{\left(x,y,z\right)} + S_{14}{\left(x,y,z\right)} \alpha_{3,1}{\left(x,y,z\right)} - S_{9}{\left(x,y,z\right)} \alpha_{1,2}{\left(x,y,z\right)} + \frac{\partial}{\partial x} S_{15}{\left(x,y,z\right)} + \frac{\partial}{\partial y} S_{16}{\left(x,y,z\right)} + \frac{\partial}{\partial z} S_{17}{\left(x,y,z\right)} = 0$}\]
+\[\resizebox{\linewidth}{!}{$\frac{\partial}{\partial x} S_{3}{\left(x,y,z\right)} + \frac{\partial}{\partial y} S_{4}{\left(x,y,z\right)} + \frac{\partial}{\partial z} S_{5}{\left(x,y,z\right)} = 0$}\]
+\[\resizebox{\linewidth}{!}{$\frac{\partial}{\partial y} S_{6}{\left(x,y,z\right)} + \frac{\partial}{\partial z} S_{7}{\left(x,y,z\right)} = 0$}\]
+\[\resizebox{\linewidth}{!}{$- \frac{\partial}{\partial x} S_{6}{\left(x,y,z\right)} + \frac{\partial}{\partial z} S_{8}{\left(x,y,z\right)} = 0$}\]
+\[\resizebox{\linewidth}{!}{$- \frac{\partial}{\partial x} S_{7}{\left(x,y,z\right)} - \frac{\partial}{\partial y} S_{8}{\left(x,y,z\right)} = 0$}\]
+\section*{Common Dirac procedure contract}
+\noindent Starting action and declarations: available\par
+Exact component Lagrangian density of the selected model.\par
+\noindent Time and spatial decomposition: computed\par
+Exact separation L=L\_velocity+L\_zero\_velocity. Ordinary velocities are set to zero; spatial derivatives and temporal connection terms remain. This is not a gauge choice.\par
+\noindent Definitions and index conventions: not\_recorded\par
+This backend has not computed or stored this section; no missing derivation is inferred.\par
+\noindent First variation: available\par
+Exact local chain rule in independent field, velocity and spatial-jet variables, before integration by parts. No equations of motion imposed.\par
+\noindent Derivation of canonical momenta: available\par
+Each canonical momentum is obtained by differentiating the displayed density with respect to its component velocity.\par
+\noindent Primary constraints: available\par
+Validated geometry on the regular generic local bulk sector.\par
+\noindent Canonical and total Hamiltonian: available\par
+The total Hamiltonian adds all displayed primary constraints with independent multipliers; no preservation equation is inferred.\par
+\noindent Consistency and later constraint generations: recorded\_constraints\_only\par
+This backend has not computed or stored this section; no missing derivation is inferred. Stored generations have no full chronological round trace in this adapter; their origins do not certify terminal closure.\par
+\noindent Bianchi and Noether identities: verified\par
+S\_i denotes the secondary density defined below. The full differential relation is displayed, and substitution of those definitions has been checked to vanish. Identity residual counts are not their independent rank.\par
+\noindent Poisson brackets: computed\par
+Computed Poisson blocks retain the phase space and proof scope specified for each block.\par
+\noindent First- and second-class classification: available\par
+Validated geometry on the regular generic local bulk sector. Counts are shown in the table; no individual row labels are inferred.\par
+\noindent Relations between constraints and regularity: available\par
+See the full TeX report for geometric identities and rank assumptions. Zero identity residuals are verification results, not an independent identity count.\par
+\noindent Independent counting and physical degrees of freedom: verified\par
+Validated geometry on the regular generic local bulk sector. Raw rows and independent counts are distinct; identities are not counted as independent solely by their number.\par
+\noindent Recorded consistency rounds and termination: partial\_record\par
+Validated geometry on the regular generic local bulk sector.\par
+\subsection*{Independent counting}
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$N_{phys} = - F + N_{q} - \frac{S}{2}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$N_{q} = 45$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$F = 32$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$S = 26$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$N_{phys} = 0$}\]
+\subsection*{Termination}
+geometric\_sector\_closed; closed on stated chart: True\par
+\subsection*{Generation provenance}
+Generation 1: \{'legendre\_recorded': 45\}\par
+Generation 2: \{'backend\_equation\_recorded': 19\}\par
+No full chronological round trace is recorded; counts do not reconstruct it.\par
+\end{document}

@@ -1,0 +1,21 @@
+{
+  "mode": "affine",
+  "specification": {
+    "name": "Canonical field pair",
+    "fields": [
+      "q",
+      "p"
+    ],
+    "velocities": [
+      "vq",
+      "vp"
+    ],
+    "spatial_coordinates": [
+      "x"
+    ],
+    "parameters": [
+      "m"
+    ],
+    "density": "p*vq - (p**2 + D(q,x)**2 + m**2*q**2)/2"
+  }
+}

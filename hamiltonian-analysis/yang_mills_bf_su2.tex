@@ -1,0 +1,248 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Hamiltonian analysis of BF Yang-Mills / SU(2)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Hamiltonian analysis}
+\fancyhead[R]{\small BF Yang-Mills / SU(2)}
+\fancyfoot[C]{\thepage}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Lag}{\mathcal L}
+\newcommand{\Ham}{\mathcal H}
+\newcommand{\vol}{\mathcal V}
+\newcommand{\pb}[2]{\left\{#1,#2\right\}}
+\newcommand{\pr}[1]{P(#1)}
+\newcommand{\mom}[1]{\pi(#1)}
+\newcommand{\del}{\delta^{(3)}(\mathbf x-\mathbf y)}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\eqw}{\approx}
+\newcommand{\tr}{\mathrm T}
+\newcommand{\ct}[1]{\left[#1\right]_{0123}}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\begin{center}
+{\Large\bfseries Hamiltonian analysis of BF Yang-Mills / SU(2)\par}
+\smallskip
+{\small Constrained systems in four spacetime dimensions}
+\end{center}
+\section{Action and conventions}
+Let $M_4=\mathbb R\times\Sigma_3$ be globally hyperbolic. We calculate the local
+bulk degrees of freedom, with compactly supported variations on $\Sigma_3$.
+Greek indices $\mu,\nu,\rho,\sigma$ run from $0$ to $3$, Latin indices
+$i,j,k,l$ from $1$ to $3$. We write $\ep^{0123}=+1$ and
+$\ep^{ijk}=\ep^{0ijk}$. The Lorentz metric is $\eta_{ab}=\mathrm{diag}(-,+,+,+)$.
+The alternating symbol $[abcd]$ has $[0123]=1$ and is numerical.
+For a $p$-form $Q$ and a complementary form $Y$ our convention is
+\begin{equation}
+ Q=\frac{1}{p!}Q_{\mu_1\ldots\mu_p}\dd x^{\mu_1}\wedge\cdots\wedge\dd x^{\mu_p},
+ \quad [Q\wedge Y]_{0123}=
+ \frac{\ep^{\mu_1\ldots\mu_4}}{p!(4-p)!}
+ Q_{\mu_1\ldots\mu_p}Y_{\mu_{p+1}\ldots\mu_4}.
+\end{equation}
+Antisymmetrization has unit weight. Products of forms below denote exterior
+products in the indicated order. Thus $S=\int_{M_4}L_4$ and
+$L=\int_{\Sigma_3}\dd^3x\,\Lag$, where $\Lag=[L_4]_{0123}$.
+\paragraph{Gauge sector.}
+The color algebra is $\mathfrak{su}(2)$, with invariant metric $\delta_{IJ}$,
+dimension $r=3$ and $f^I{}_{JK}=\epsilon^I{}_{JK}$. The coupling is one.
+Use $F^I=\dd A^I+\tfrac12 f^I{}_{JK}A^J A^K$ and
+$\D_i X^I=\partial_iX^I+f^I{}_{JK}A^J_iX^K$.
+The coframe $e^a=\delta^a_\mu\dd x^\mu$ is fixed and is not varied.
+Introduce two-forms $\B_I,L_I$, and ordered zero-forms $M_{abI},\zeta^{abI}$.
+Do not impose antisymmetry on the latter two fields. Put
+$\vol=[abcd]e^ae^be^ce^d/24$. The gauge contribution is
+\begin{align}
+ L_{\rm YM}={}&\B_I F^I+L_I(\B^I-12M_{ab}{}^I e^ae^b)\notag\\
+ &+\zeta^{abI}(24M_{abI}\vol-F_I e_a e_b).
+\end{align}
+Take $L_4=L_{\rm YM}$.
+
+\section{Hamiltonian analysis}
+\subsection{Canonical structure and Hamiltonian}
+Write $I=(\mu_1,\ldots,\mu_p)$ and use $A$ for any internal label.
+We sum over all spacetime slots with weight $1/p!$, equivalently over
+increasing tuples once. For the latter convention the brackets read
+\begin{align}
+ \pb{Q^A_I(\mathbf x)}{\mom Q_B{}^J(\mathbf y)}
+ &=\delta^A_B\,p!\,\delta^{\nu_1}_{[\mu_1}\cdots
+       \delta^{\nu_p}_{\mu_p]}\del ,\\
+ \pr Q_A{}^I &\equiv\mom Q_A{}^I-a(Q)_A{}^I\eqw0,\qquad
+ a(Q)_A{}^I=\frac{\partial^R\Lag}{\partial\dot Q^A_I}.
+\end{align}
+Here the derivative in the second line acts on an independent component.
+When $p=0$ the antisymmetric delta is one. All unlisted fundamental
+brackets vanish, apart from those fixed by graded antisymmetry.
+The coefficient of $F^I$ is the two-form $Y_I=\B_I-\zeta_I^{ab}e_a e_b$.
+Indeed $\ep^{\mu\nu\rho\sigma}Y_{I\mu\nu}F^I_{\rho\sigma}/4$
+contains the term $\ep^{ijk}Y_{Ijk}\dot A_i^I/2$. Consequently
+\begin{align}
+ a(A)_I{}^\mu &=\tfrac12\ep^{0\mu\nu\rho}Y_{I\nu\rho},
+ & E_I^i&\equiv a(A)_I{}^i
+ =\tfrac12\ep^{ijk}\B_{Ijk}-\ep^{ijk}\zeta_I^{ab}e_{aj}e_{bk},\\
+ a(\B)^{I\mu\nu}&=a(L)^{I\mu\nu}=0,
+ &a(M)^{abI}&=a(\zeta)_{abI}=0 .
+\end{align}
+In particular $\pr A_I{}^0=\mom A_I{}^0$ and
+$\pr A_I{}^i=\mom A_I{}^i-E_I^i$.
+The change of coordinates is triangular,
+$\B_{Iij}=\ep_{ijk}E_I^k+2\zeta_I^{ab}e_{a[i}e_{b j]}$.
+Here $\ep_{ijk}$ is the inverse spatial symbol.
+
+Since the Lagrangian is affine in velocities, none of these relations
+determines a velocity. With $p_Q$ the form degree, the two Hamiltonians are
+\begin{align}
+ H_c&=\int_{\Sigma_3}\dd^3x\left[
+ \sum_Q\frac{a(Q)_A{}^I\dot Q^A_I}{p_Q!}-\Lag\right]
+ =-\int_{\Sigma_3}\dd^3x\,\Lag\big|_{\partial_0 Q=0},\\
+ H_T&=H_c+\int_{\Sigma_3}\dd^3x\,
+ \sum_Q\frac{\pr Q_A{}^I\,u(Q)^A_I}{p_Q!}.
+\end{align}
+The last expression for $H_c$ removes only time derivatives. It keeps
+$Q_{0i\ldots}$ and its spatial derivatives. In particular
+for any connection $\mathcal A$ the mixed curvature
+$\mathcal F_{0i}=\dot{\mathcal A}_i-\D_i\mathcal A_0$ contributes
+$-\D_i\mathcal A_0$ at zero velocity.
+For the gauge sector define $Z^I=\B^I-12 M_{ab}{}^I e^ae^b$.
+Expanding the mixed curvature gives the unreduced density
+\begin{align}
+ \Ham_{c,\rm YM}={}&E^i_I(\D_i A_0)^I
+ -\tfrac12\ep^{ijk}Y_{I0i}F^I_{jk}
+ -\tfrac14\ep^{\mu\nu\rho\sigma}L_{I\mu\nu}Z^I_{\rho\sigma}\notag\\
+ &-24\zeta^{abI}M_{abI}\ct{\vol} .
+\end{align}
+
+\subsection{Consistency conditions and algebra of constraints}
+For compactness let $U,V$ now denote independent field slots, with
+Grassmann parities $|U|,|V|$. Put $\Ham_c=-\Lag|_{\dot Q=0}$.
+The complete primary algebra and the preservation equations follow from
+\begin{align}
+ \pb{P_U(\mathbf x)}{P_V(\mathbf y)}&=C_{UV}(\mathbf x)\del,\qquad
+ C_{UV}=(-1)^{|U|}\partial^L_U a_V-\partial^R_V a_U,\\
+ \dot P_U&=\pb{P_U}{H_T}=b_U+C_{UV}u^V\eqw0,\\
+ b_U&=-(-1)^{|U|}\left(\frac{\partial^L\Ham_c}{\partial Q^U}
+ -\partial_i\frac{\partial^L\Ham_c}{\partial(\partial_i Q^U)}\right).
+\end{align}
+The coefficients $a_U$ here have no spatial jets. The minus sign inside
+the parentheses comes from integration by parts. A left null row $vC=0$
+therefore gives $S_v=v^U b_U\eqw0$ unless this is an identity or follows
+from previous constraints. For configuration rows $S$ one obtains
+\begin{equation}
+ \pb{S(\mathbf x)}{P_U(\mathbf y)}
+ =\left(\frac{\partial^R S}{\partial Q^U}
+ +\frac{\partial^R S}{\partial(\partial_i Q^U)}\partial_i^x\right)\del,
+ \qquad \pb{S(\mathbf x)}{S'(\mathbf y)}=0 .
+\end{equation}
+On reversal use graded antisymmetry and exchange the arguments. In particular
+the formal adjoint of $f\partial_i$ sends a test field $g$ to
+$-\partial_i(fg)$. Dropping the derivative of $f$ changes the algebra.
+\paragraph{Gauge field and auxiliary equations.}
+In the original basis, for example,
+\begin{align}
+ \pb{\pr A_I{}^i}{\pr{\B}^{Jjk}}&=-\delta_I^J\ep^{ijk}\del,\\
+ \pb{\pr A_I{}^i}{\pr{\zeta}_{ab}{}^J}
+ &=\delta_I^J\ep^{ijk}e_{aj}e_{bk}\del .
+\end{align}
+In the electric coordinates the kinetic one-form is $E_I^i\delta A_i^I$.
+The pair $(\pi_A^i-E^i,\pi_{E\,i})$ has mixed bracket $-\delta^i_j$
+times the color and spatial deltas. Eliminating it gives
+$\pb{A_i^I}{E_J^j}_D=\delta_i^j\delta^I_J\del$.
+The remaining auxiliary variables and their stationarity conditions are
+\begin{equation}
+ z=(\B_{I0i},L_{I\mu\nu},M_{abI},\zeta^{abI}),\qquad
+ S_z=\partial_z\Ham_c\big|_{A,E}=Kz+b\eqw0 .
+\end{equation}
+The derivative is at fixed coframe as well. To construct $K$ take a second
+derivative at fixed $E$ after replacing $\B_{Iij}$. Equivalently, before
+the change of variables, the four covariant variations give
+\begin{align}
+ F_I+L_I&=0,& \B^I&=12M_{ab}{}^I e^ae^b,\\
+ 24M_{abI}\vol&=F_I e_a e_b,&
+ 24\zeta^{abI}\vol&=12L^I e^ae^b .
+\end{align}
+These include velocity equations. For instance the spatial part
+$L_{Iij}=-F_{Iij}$ is a constraint, whereas the mixed part fixes
+$\dot A_i^I$. Use $S_z$ to remove the velocities. At the Cartesian coframe
+the $41\times41$ Hessian per color has determinant $2^{99}3^{32}$.
+There are $3+6+16+16=41$ independent auxiliary pairs per color.
+For the bracket of $(\pi_z,S_z)$ solve
+$-K^t y=a,\ Kx+\{S_z,S_z\}_D y=b'$ in this order. Thus $K$ invertible
+suffices even when the last block contains spatial derivatives.
+
+\paragraph{Temporal consistency.}
+Substituting $z=-K^{-1}b$ changes no kinetic term since $\pi_z=0$.
+The reduced Hamiltonian density is
+\begin{equation}
+ \Ham_{\rm red}=\tfrac14 E_I^i E_i^I+\tfrac12 F_{Iij}F^{Iij}
+ + E_I^i(\D_i A_0)^I  .
+\end{equation}
+Spatial indices here are contracted with the Euclidean metric. In particular
+the magnetic term includes both orders of $i,j$. Up to a spatial
+divergence the third term is $-A_0^I(\D_i E^i)_I$. Hence
+\begin{align}
+ \dot{\pr A}_I{}^0&=-\frac{\delta H_{\rm red}}{\delta A_0^I}
+ =S_I\equiv(\D_i E^i)_I \eqw0,\\
+ \dot A_i&=E_i/2+\D_i A_0,\qquad
+ \dot E^i=2\D_j F^{ji}+[E^i,A_0] .
+\end{align}
+Here the magnetic variation uses $\delta F_{ij}=2\D_{[i}\delta A_{j]}$.
+Smear $S_I$ with $\alpha^I$ and integrate by parts. With the invariant
+color pairing this gives
+\begin{equation}
+ S[\alpha]=-\int_{\Sigma_3}\dd^3x\, E_I^i(\D_i\alpha)^I,\quad
+ \frac{\delta S[\alpha]}{\delta E^i}=-\D_i\alpha,\quad
+ \frac{\delta S[\alpha]}{\delta A_i}=[E^i,\alpha].
+\end{equation}
+Inserting these derivatives and using the Jacobi identity yields
+\begin{align}
+ \{S[\alpha],S[\beta]\}_D&=S[[\alpha,\beta]],&
+ \{\mom A_I{}^0,S_J\}_D&=0,\notag\\
+ \{S_I(\mathbf x),S_J(\mathbf y)\}_D&=f^K{}_{IJ} S_K(\mathbf x)\del,&
+ \dot S_I&=-f^K{}_{IJ}A_0^J S_K\eqw0 .
+\end{align}
+Indeed the electric and magnetic squares are invariant under adjoint
+rotations. No tertiary constraint arises. The temporal momenta and $S_I$
+are first class in this frame. Lift them to the original basis by
+$\Phi(X)=X-\{X,\chi_m\}(\{\chi,\chi\}^{-1})^{mn}\chi_n$,
+where $\chi$ denotes the two eliminated families and operator products
+include spatial integration.
+
+
+\subsection{Number of degrees of freedom}
+The Bianchi identity $\D_{[i}F_{jk]}=0$ is not a relation among the
+constraints because the magnetic curvature need not vanish.
+The auxiliary Hessian supplies independent pivots, and
+$\partial S_I/\partial(\partial_i E_J^j)=\delta_I^J\delta^i_j$
+for independent spatial jets. The distinct temporal momenta add no
+dependency. The original, unreduced count is therefore
+\begin{align}
+ N&=(4+6+6+16+16)r=144,\\
+ F&=2r=6,\qquad S=6r+2(41r)=264,\\
+ n&=N-F-\tfrac12 S=144-6-\tfrac12(264)=\boxed{6}.
+\end{align}
+As a check, the primary matrix has rank $6r$, leaving $42r$ independent
+null directions. Their consistency gives $41r$ auxiliary equations and
+$r$ temporal equations. Thus $F+S=48r+42r$.
+
+\paragraph{Scope.} The ranks are local. We exclude boundary charges, global
+zero modes and strata on which the stated inverses fail. No extra reality
+or gauge condition is imposed in the count.
+\paragraph{Notation and reference.} The organization and the $P,S,\Phi,\chi$
+notation follow T.~Radenkovi\'c and M.~Vojinovi\'c,
+\emph{Gauge symmetry of the 3BF theory for a generic Lie 3-group},
+\href{https://arxiv.org/abs/2101.04049}{arXiv:2101.04049}, Sec.~III A--C.
+The constraints here are derived for the indicated constrained action.
+The topological degree count of the reference is not assumed.
+\par\smallskip\noindent{\footnotesize Input SHA-256\quad\texttt{3035a862441ede4e29053a94893adad26dbcb59bd91c701463c4b6ea60bed9fb}}
+\end{document}

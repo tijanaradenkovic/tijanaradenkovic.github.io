@@ -1,0 +1,24 @@
+:root{color:#152f3c;background:#f6f7f3;font:17px/1.58 system-ui,sans-serif}
+main{width:min(1120px,92%);margin:2rem auto}
+nav,footer{padding:1rem 0;border-block:1px solid #aac2c1;font-size:.95rem}
+footer{margin-top:3rem}
+a{color:#00675e;text-underline-offset:.2em}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.16}
+h1{font-size:clamp(2rem,4vw,3.8rem);max-width:28ch}
+h2{font-size:1.48rem;margin:.5rem 0 1.2rem}
+p{max-width:82ch}
+strong{font-size:1.3rem;color:#005c56}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem;margin-top:2rem}
+section a,details{background:white;border:1px solid #cbd9d6;border-radius:.6rem;min-width:0}
+section a{padding:1.2rem;text-decoration:none;color:inherit;border-top:4px solid #27786c}
+small{color:#315e68}
+section a:hover,summary:hover{background:#e5f5ec}
+details{margin:.65rem 0}
+summary{padding:.8rem 1rem;cursor:pointer;font-weight:600}
+pre{margin:0;padding:1rem;font:15px/1.6 monospace;white-space:pre-wrap;overflow:auto;max-height:68vh;background:#f0f5f5;tab-size:2}
+body{overflow-wrap:anywhere}
+pre{overflow-wrap:normal}
+:focus-visible{outline:3px solid #b45416}
+@media print{details pre{max-height:none;overflow-wrap:anywhere}}
+.formula{margin:.65rem 0;overflow:auto;background:white;border-left:3px solid #599586;padding:.8rem;max-height:55vh}
+math{font-size:1.16rem;white-space:nowrap}

@@ -1,0 +1,23 @@
+{
+  "mode": "graded_affine",
+  "specification": {
+    "name": "Odd canonical pair",
+    "fields": [
+      "theta",
+      "bar"
+    ],
+    "velocities": [
+      "vtheta",
+      "vbar"
+    ],
+    "spatial_coordinates": [
+      "x"
+    ],
+    "parities": [
+      1,
+      1
+    ],
+    "parameters": [],
+    "density": "bar*vtheta"
+  }
+}

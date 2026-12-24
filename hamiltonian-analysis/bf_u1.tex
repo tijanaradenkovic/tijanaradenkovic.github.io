@@ -1,0 +1,469 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,longtable,array}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{graphicx}
+\allowdisplaybreaks
+\usepackage{graphicx}\begin{document}
+\section*{Hamiltonian Analysis}
+\noindent\textbf{DoF: 0}\par
+Verified reference chain\par
+\section*{Symbolic tensor presentation}
+\textit{The component calculations and their proof scopes follow below.}
+$\mu $,$\nu $,$\rho $,$\sigma $=0,1,2,3; i,j,k=1,2,3. Internal a,b,c label the declared gauge algebra. $\eta $=diag($-$1,1,1,1); $\epsilon ^{0123}$=+1. Antisymmetrization is normalized. Each grouped constraint points to its exact computed components. BF Gauss notation is in the explicitly reduced kinematic frame.
+\subsection*{Action}
+\noindent BF density\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle \mathcal{L}=\frac{1}{4}{\epsilon }^{\mu \nu \rho \sigma }{B}_{\mu \nu }{F}_{\rho \sigma }$}\]
+\subsection*{Definitions}
+\noindent Gauge curvature\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {F}_{\mu \nu }=2{\partial }_{[\mu }{A}_{\nu ]}$}\]
+\subsection*{Time and spatial decomposition}
+\noindent Exact ordinary-velocity decomposition of the computed density\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle \mathcal{L}={\mathcal{L}}_{velocity}+{\mathcal{L}}_{0}$}\]
+\noindent Zero ordinary velocities; spatial jets and temporal connection terms remain\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\mathcal{L}}_{0}={\mathcal{L}|}_{{\partial }_{0}{q}^{A}=0}$}\]
+\noindent $\mu $=(0,i); spatial coordinates are those of the declaration\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\partial }_{\mu }=({\partial }_{0},{\partial }_{i})$}\]
+\subsection*{First variation}
+\noindent Exact BF chain rule\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle \delta \mathcal{L}=\frac{1}{4}{\epsilon }^{\mu \nu \rho \sigma }(\delta {B}_{\mu \nu }{F}_{\rho \sigma }+{B}_{\mu \nu }\delta {F}_{\rho \sigma })$}\]
+\subsection*{Canonical momenta}
+\noindent Connection momentum family\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\pi (A)}^{\mu }=\frac{1}{2}{\epsilon }^{0\mu \nu \rho }{B}_{\nu \rho }$}\]
+\noindent B momentum family\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\pi (B)}^{\mu \nu }=0$}\]
+\subsection*{Primary constraints}
+\noindent Connection primary family\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {P(A)}^{\mu }={\pi (A)}^{\mu }-\frac{1}{2}{\epsilon }^{0\mu \nu \rho }{B}_{\nu \rho }\approx 0$}\]
+\noindent B primary family\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {P(B)}^{\mu \nu }={\pi (B)}^{\mu \nu }\approx 0$}\]
+\subsection*{Later constraint families}
+\noindent Gauss family after the explicit kinematic reduction\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle G={\partial }_{i}{\pi (A)}^{i}\approx 0$}\]
+\noindent Spatial flatness family\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {C}^{i}=\frac{1}{2}{\epsilon }^{0ijk}{F}_{jk}\approx 0$}\]
+\subsection*{Hamiltonians}
+\noindent Legendre identity on the computed Legendre map; A enumerates independent components\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\mathcal{H}}_{c}={\pi (q)}_{A}{\partial }_{0}{q}^{A}-\mathcal{L}$}\]
+\noindent Total Hamiltonian with all independent primary multiplier components\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {H}_{T}={H}_{c}+\int {d}^{3}x{u}^{I}{P}_{I}$}\]
+\subsection*{Geometric identities}
+\noindent Covariant flatness reducibility identity\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\partial }_{i}{C}^{i}=0$}\]
+\clearpage\section*{Component calculation and recorded proofs}
+\section*{4D U(1) BF}
+Each stage reports its own certified scope. Intermediate row counts are
+not asserted to be independent constraints. A partial checkpoint does not
+certify full Dirac closure or first/second-class classification.
+\subsection*{Analysis}
+Constraints in stored derivation order (zero-based indices):\par
+C0, primary: Legendre map\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$C_{0} = \pi_{A0}{\left(x,y,z \right)}\approx0$}\]
+C1, primary: Legendre map\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$C_{1} = - B_{23}{\left(x,y,z \right)} + \pi_{A1}{\left(x,y,z \right)}\approx0$}\]
+C2, primary: Legendre map\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$C_{2} = B_{13}{\left(x,y,z \right)} + \pi_{A2}{\left(x,y,z \right)}\approx0$}\]
+C3, primary: Legendre map\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$C_{3} = - B_{12}{\left(x,y,z \right)} + \pi_{A3}{\left(x,y,z \right)}\approx0$}\]
+C4, primary: Legendre map\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$C_{4} = \pi_{B01}{\left(x,y,z \right)}\approx0$}\]
+C5, primary: Legendre map\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$C_{5} = \pi_{B02}{\left(x,y,z \right)}\approx0$}\]
+C6, primary: Legendre map\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$C_{6} = \pi_{B03}{\left(x,y,z \right)}\approx0$}\]
+C7, primary: Legendre map\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$C_{7} = \pi_{B12}{\left(x,y,z \right)}\approx0$}\]
+C8, primary: Legendre map\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$C_{8} = \pi_{B13}{\left(x,y,z \right)}\approx0$}\]
+C9, primary: Legendre map\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$C_{9} = \pi_{B23}{\left(x,y,z \right)}\approx0$}\]
+C10, secondary: consistency of pi\_A0(x, y, z)\par
+\begin{align*}
+C_{10} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{\partial}{\partial x} E_{1}{\left(x,y,z \right)} + \frac{\partial}{\partial y} E_{2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{\partial}{\partial z} E_{3}{\left(x,y,z \right)}\right)\approx0$}\\
+\end{align*}
+C11, secondary: consistency of pi\_B01(x, y, z)\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$C_{11} = - \frac{\partial}{\partial z} A_{2}{\left(x,y,z \right)} + \frac{\partial}{\partial y} A_{3}{\left(x,y,z \right)}\approx0$}\]
+C12, secondary: consistency of pi\_B02(x, y, z)\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$C_{12} = \frac{\partial}{\partial z} A_{1}{\left(x,y,z \right)} - \frac{\partial}{\partial x} A_{3}{\left(x,y,z \right)}\approx0$}\]
+C13, secondary: consistency of pi\_B03(x, y, z)\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$C_{13} = - \frac{\partial}{\partial y} A_{1}{\left(x,y,z \right)} + \frac{\partial}{\partial x} A_{2}{\left(x,y,z \right)}\approx0$}\]
+Canonical variables and Legendre momentum definitions:\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{0} = A_{0}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{A0}{\left(x,y,z \right)} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{1} = A_{1}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{A1}{\left(x,y,z \right)} = B_{23}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{2} = A_{2}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{A2}{\left(x,y,z \right)} = - B_{13}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{3} = A_{3}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{A3}{\left(x,y,z \right)} = B_{12}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{4} = B_{01}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{B01}{\left(x,y,z \right)} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{5} = B_{02}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{B02}{\left(x,y,z \right)} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{6} = B_{03}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{B03}{\left(x,y,z \right)} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{7} = B_{12}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{B12}{\left(x,y,z \right)} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{8} = B_{13}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{B13}{\left(x,y,z \right)} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{9} = B_{23}{\left(x,y,z \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{B23}{\left(x,y,z \right)} = 0$}\]
+\begin{align*}
+H_C &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{01}{\left(x,y,z \right)} \frac{\partial}{\partial z} A_{2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{01}{\left(x,y,z \right)} \frac{\partial}{\partial y} A_{3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{02}{\left(x,y,z \right)} \frac{\partial}{\partial z} A_{1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{02}{\left(x,y,z \right)} \frac{\partial}{\partial x} A_{3}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{03}{\left(x,y,z \right)} \frac{\partial}{\partial y} A_{1}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{03}{\left(x,y,z \right)} \frac{\partial}{\partial x} A_{2}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{12}{\left(x,y,z \right)} \frac{\partial}{\partial z} A_{0}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{13}{\left(x,y,z \right)} \frac{\partial}{\partial y} A_{0}{\left(x,y,z \right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{23}{\left(x,y,z \right)} \frac{\partial}{\partial x} A_{0}{\left(x,y,z \right)}\right)$}\\
+\end{align*}
+Reported first-class count: 7; second-class count: 6.\par
+Individual classification by generation or a basis of mixed first-class combinations is not inferred from totals. Such data require separate classification certificates.\par
+Stored second-class bracket block only; remaining full brackets are not included in this result.\par
+Nonzero entries of the stored bracket matrix, in the convention of this result:\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta_{0,5} = -1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta_{1,4} = 1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta_{2,3} = -1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta_{5,0} = 1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta_{4,1} = -1$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta_{3,2} = 1$}\]
+Stored Bianchi reducibility audits: 1; reducibility count: 1.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$0$}\]
+An explicit generator-coefficient reconstruction is not retained in this benchmark result.\par
+\subsection*{Regularity and poles}
+No explicit chart conditions were recorded by these stages.\par
+\section*{Final result: Analysis}
+\subsection*{Constraint generations}
+\begin{longtable}{lr}
+Quantity & Components\\\hline
+Primary & 10\\
+Secondary & 4\\
+Total stored components & 14\\
+\end{longtable}
+Generation counts describe the stored family; raw counts are not automatically independent counts.\par
+\subsection*{Independent classification}
+\begin{longtable}{lr}
+Quantity & Components\\\hline
+First class $F$ & 7\\
+Second class $S$ & 6\\
+Total independent $F+S$ & 13\\
+\end{longtable}
+\subsection*{Physical degrees of freedom}
+\[N_{\mathrm{phys}}=\frac{2N-2F-S}{2}=N-F-\frac S2.\]
+N is the number of canonical configuration variables before any second-class elimination. F and S are independent class counts, including all generations. Each first-class constraint removes two phase-space dimensions; each second-class constraint removes one.\par
+\[N=10,\quad F=7,\quad S=6,\qquad N_{\mathrm{phys}}=10-7-\frac{6}2=\boxed{0}.\]
+The result has 0 physical configuration degrees of freedom within its recorded scope. For a continuum theory this is a local bulk count, not a boundary or global-mode count.\par
+\newpage
+\section*{Derivation steps and recorded constraint lineage}
+\subsection*{1. Action and declarations}
+The submitted Lagrangian or component density.\par
+\[S[\Phi]=\int dt\,d^d x\,\mathcal L(\Phi,\partial_t\Phi,\partial_i\Phi).\]
+\begin{longtable}{lll}Configuration variable & Velocity & Momentum\\\hline
+$A_{0}{\left(x,y,z\right)}$ & $vA_{0}{\left(x,y,z\right)}$ & $\pi_{A_{0}}{\left(x,y,z\right)}$\\
+$A_{1}{\left(x,y,z\right)}$ & $vA_{1}{\left(x,y,z\right)}$ & $\pi_{A_{1}}{\left(x,y,z\right)}$\\
+$A_{2}{\left(x,y,z\right)}$ & $vA_{2}{\left(x,y,z\right)}$ & $\pi_{A_{2}}{\left(x,y,z\right)}$\\
+$A_{3}{\left(x,y,z\right)}$ & $vA_{3}{\left(x,y,z\right)}$ & $\pi_{A_{3}}{\left(x,y,z\right)}$\\
+$B_{01}{\left(x,y,z\right)}$ & $vB_{01}{\left(x,y,z\right)}$ & $\pi_{B_{01}}{\left(x,y,z\right)}$\\
+$B_{02}{\left(x,y,z\right)}$ & $vB_{02}{\left(x,y,z\right)}$ & $\pi_{B_{02}}{\left(x,y,z\right)}$\\
+$B_{03}{\left(x,y,z\right)}$ & $vB_{03}{\left(x,y,z\right)}$ & $\pi_{B_{03}}{\left(x,y,z\right)}$\\
+$B_{12}{\left(x,y,z\right)}$ & $vB_{12}{\left(x,y,z\right)}$ & $\pi_{B_{12}}{\left(x,y,z\right)}$\\
+$B_{13}{\left(x,y,z\right)}$ & $vB_{13}{\left(x,y,z\right)}$ & $\pi_{B_{13}}{\left(x,y,z\right)}$\\
+$B_{23}{\left(x,y,z\right)}$ & $vB_{23}{\left(x,y,z\right)}$ & $\pi_{B_{23}}{\left(x,y,z\right)}$\\
+\end{longtable}
+The following expression is the full submitted Lagrangian density $\mathcal L$.
+\allowdisplaybreaks
+\begin{align*}
+& \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{01}{\left(x,y,z\right)} \frac{\partial}{\partial z} A_{2}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{01}{\left(x,y,z\right)} \frac{\partial}{\partial y} A_{3}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{02}{\left(x,y,z\right)} \frac{\partial}{\partial z} A_{1}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{02}{\left(x,y,z\right)} \frac{\partial}{\partial x} A_{3}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{03}{\left(x,y,z\right)} \frac{\partial}{\partial y} A_{1}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{03}{\left(x,y,z\right)} \frac{\partial}{\partial x} A_{2}{\left(x,y,z\right)} + B_{12}{\left(x,y,z\right)} vA_{3}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{12}{\left(x,y,z\right)} \frac{\partial}{\partial z} A_{0}{\left(x,y,z\right)} - B_{13}{\left(x,y,z\right)} vA_{2}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{13}{\left(x,y,z\right)} \frac{\partial}{\partial y} A_{0}{\left(x,y,z\right)} + B_{23}{\left(x,y,z\right)} vA_{1}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{23}{\left(x,y,z\right)} \frac{\partial}{\partial x} A_{0}{\left(x,y,z\right)}\right)$}\\
+\end{align*}
+\subsection*{Time and spatial decomposition}
+Exact separation L=L\_velocity+L\_zero\_velocity. Ordinary velocities are set to zero; spatial derivatives and temporal connection terms remain. This is not a gauge choice.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$L_{velocity} = B_{12}{\left(x,y,z\right)} vA_{3}{\left(x,y,z\right)} - B_{13}{\left(x,y,z\right)} vA_{2}{\left(x,y,z\right)} + B_{23}{\left(x,y,z\right)} vA_{1}{\left(x,y,z\right)}$}\]
+\allowdisplaybreaks
+\begin{align*}
+L_{zero,velocity} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{01}{\left(x,y,z\right)} \frac{\partial}{\partial z} A_{2}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{01}{\left(x,y,z\right)} \frac{\partial}{\partial y} A_{3}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{02}{\left(x,y,z\right)} \frac{\partial}{\partial z} A_{1}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{02}{\left(x,y,z\right)} \frac{\partial}{\partial x} A_{3}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{03}{\left(x,y,z\right)} \frac{\partial}{\partial y} A_{1}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{03}{\left(x,y,z\right)} \frac{\partial}{\partial x} A_{2}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{12}{\left(x,y,z\right)} \frac{\partial}{\partial z} A_{0}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{13}{\left(x,y,z\right)} \frac{\partial}{\partial y} A_{0}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{23}{\left(x,y,z\right)} \frac{\partial}{\partial x} A_{0}{\left(x,y,z\right)}\right)$}\\
+\end{align*}
+\subsection*{First variation of the starting Lagrangian}
+Exact local chain rule before integration by parts. Delta symbols denote independent variations of fields, velocities and spatial jets.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\delta_{5} = \operatorname{variation}{\left(B_{01}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\delta_{6} = \operatorname{variation}{\left(B_{02}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\delta_{7} = \operatorname{variation}{\left(B_{03}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\delta_{8} = \operatorname{variation}{\left(B_{12}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\delta_{9} = \operatorname{variation}{\left(B_{13}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\delta_{10} = \operatorname{variation}{\left(B_{23}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\delta_{11} = \operatorname{variation}{\left(vA_{1}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\delta_{12} = \operatorname{variation}{\left(vA_{2}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\delta_{13} = \operatorname{variation}{\left(vA_{3}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\delta_{14} = \operatorname{variation}{\left(\frac{\partial}{\partial x} A_{0}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\delta_{15} = \operatorname{variation}{\left(\frac{\partial}{\partial y} A_{0}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\delta_{16} = \operatorname{variation}{\left(\frac{\partial}{\partial z} A_{0}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\delta_{17} = \operatorname{variation}{\left(\frac{\partial}{\partial y} A_{1}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\delta_{18} = \operatorname{variation}{\left(\frac{\partial}{\partial z} A_{1}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\delta_{19} = \operatorname{variation}{\left(\frac{\partial}{\partial x} A_{2}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\delta_{20} = \operatorname{variation}{\left(\frac{\partial}{\partial z} A_{2}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\delta_{21} = \operatorname{variation}{\left(\frac{\partial}{\partial x} A_{3}{\left(x,y,z\right)} \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\delta_{22} = \operatorname{variation}{\left(\frac{\partial}{\partial y} A_{3}{\left(x,y,z\right)} \right)}$}\]
+\allowdisplaybreaks
+\begin{align*}
+\delta_{L} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\delta_{10} vA_{1}{\left(x,y,z\right)} - \delta_{10} \frac{\partial}{\partial x} A_{0}{\left(x,y,z\right)} + \delta_{11} B_{23}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \delta_{12} B_{13}{\left(x,y,z\right)} + \delta_{13} B_{12}{\left(x,y,z\right)} - \delta_{14} B_{23}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\delta_{15} B_{13}{\left(x,y,z\right)} - \delta_{16} B_{12}{\left(x,y,z\right)} - \delta_{17} B_{03}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\delta_{18} B_{02}{\left(x,y,z\right)} + \delta_{19} B_{03}{\left(x,y,z\right)} - \delta_{20} B_{01}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \delta_{21} B_{02}{\left(x,y,z\right)} + \delta_{22} B_{01}{\left(x,y,z\right)} - \delta_{5} \frac{\partial}{\partial z} A_{2}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\delta_{5} \frac{\partial}{\partial y} A_{3}{\left(x,y,z\right)} + \delta_{6} \frac{\partial}{\partial z} A_{1}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \delta_{6} \frac{\partial}{\partial x} A_{3}{\left(x,y,z\right)} - \delta_{7} \frac{\partial}{\partial y} A_{1}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\delta_{7} \frac{\partial}{\partial x} A_{2}{\left(x,y,z\right)} + \delta_{8} vA_{3}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \delta_{8} \frac{\partial}{\partial z} A_{0}{\left(x,y,z\right)} - \delta_{9} vA_{2}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\delta_{9} \frac{\partial}{\partial y} A_{0}{\left(x,y,z\right)}\right)$}\\
+\end{align*}
+\subsection*{2. Canonical momenta}
+Each momentum follows from differentiation with respect to the corresponding velocity.\par
+\[\pi_A:=\frac{\partial\mathcal L}{\partial(\partial_t\Phi^A)}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{A_{0}}{\left(x,y,z\right)} = \frac{d}{d vA_{0}{\left(x,y,z\right)}} L$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{A_{1}}{\left(x,y,z\right)} = \frac{d}{d vA_{1}{\left(x,y,z\right)}} L$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{A_{2}}{\left(x,y,z\right)} = \frac{d}{d vA_{2}{\left(x,y,z\right)}} L$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{A_{3}}{\left(x,y,z\right)} = \frac{d}{d vA_{3}{\left(x,y,z\right)}} L$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{B_{01}}{\left(x,y,z\right)} = \frac{d}{d vB_{01}{\left(x,y,z\right)}} L$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{B_{02}}{\left(x,y,z\right)} = \frac{d}{d vB_{02}{\left(x,y,z\right)}} L$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{B_{03}}{\left(x,y,z\right)} = \frac{d}{d vB_{03}{\left(x,y,z\right)}} L$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{B_{12}}{\left(x,y,z\right)} = \frac{d}{d vB_{12}{\left(x,y,z\right)}} L$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{B_{13}}{\left(x,y,z\right)} = \frac{d}{d vB_{13}{\left(x,y,z\right)}} L$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{B_{23}}{\left(x,y,z\right)} = \frac{d}{d vB_{23}{\left(x,y,z\right)}} L$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{A_{0}}{\left(x,y,z\right)} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{A_{1}}{\left(x,y,z\right)} = B_{23}{\left(x,y,z\right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{A_{2}}{\left(x,y,z\right)} = - B_{13}{\left(x,y,z\right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{A_{3}}{\left(x,y,z\right)} = B_{12}{\left(x,y,z\right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{B_{01}}{\left(x,y,z\right)} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{B_{02}}{\left(x,y,z\right)} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{B_{03}}{\left(x,y,z\right)} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{B_{12}}{\left(x,y,z\right)} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{B_{13}}{\left(x,y,z\right)} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{B_{23}}{\left(x,y,z\right)} = 0$}\]
+\subsection*{3. Legendre map and primary constraints}
+Hessian rank: 0\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\phi_{1} = \pi_{A_{0}}{\left(x,y,z\right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\phi_{2} = - B_{23}{\left(x,y,z\right)} + \pi_{A_{1}}{\left(x,y,z\right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\phi_{3} = B_{13}{\left(x,y,z\right)} + \pi_{A_{2}}{\left(x,y,z\right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\phi_{4} = - B_{12}{\left(x,y,z\right)} + \pi_{A_{3}}{\left(x,y,z\right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\phi_{5} = \pi_{B_{01}}{\left(x,y,z\right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\phi_{6} = \pi_{B_{02}}{\left(x,y,z\right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\phi_{7} = \pi_{B_{03}}{\left(x,y,z\right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\phi_{8} = \pi_{B_{12}}{\left(x,y,z\right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\phi_{9} = \pi_{B_{13}}{\left(x,y,z\right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\phi_{10} = \pi_{B_{23}}{\left(x,y,z\right)}$}\]
+\subsection*{4. Canonical and total Hamiltonian}
+The total Hamiltonian adds primary constraints with undetermined multipliers. Constructed directly from the displayed primary constraints in the unreduced frame.\par
+\[H_T=\int d^d x\left(\mathcal H_c+\sum_{a\in\mathrm{primary}}u_a\phi_a\right).\]
+Explicit canonical expression, followed by the total expression (density for field modes):\par
+\allowdisplaybreaks
+\begin{align*}
+& \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{01}{\left(x,y,z\right)} \frac{\partial}{\partial z} A_{2}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{01}{\left(x,y,z\right)} \frac{\partial}{\partial y} A_{3}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{02}{\left(x,y,z\right)} \frac{\partial}{\partial z} A_{1}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{02}{\left(x,y,z\right)} \frac{\partial}{\partial x} A_{3}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{03}{\left(x,y,z\right)} \frac{\partial}{\partial y} A_{1}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{03}{\left(x,y,z\right)} \frac{\partial}{\partial x} A_{2}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{12}{\left(x,y,z\right)} \frac{\partial}{\partial z} A_{0}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{13}{\left(x,y,z\right)} \frac{\partial}{\partial y} A_{0}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{23}{\left(x,y,z\right)} \frac{\partial}{\partial x} A_{0}{\left(x,y,z\right)}\right)$}\\
+\end{align*}
+\allowdisplaybreaks
+\begin{align*}
+& \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{01}{\left(x,y,z\right)} \frac{\partial}{\partial z} A_{2}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{01}{\left(x,y,z\right)} \frac{\partial}{\partial y} A_{3}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{02}{\left(x,y,z\right)} \frac{\partial}{\partial z} A_{1}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{02}{\left(x,y,z\right)} \frac{\partial}{\partial x} A_{3}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{03}{\left(x,y,z\right)} \frac{\partial}{\partial y} A_{1}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{03}{\left(x,y,z\right)} \frac{\partial}{\partial x} A_{2}{\left(x,y,z\right)} - B_{12}{\left(x,y,z\right)} u_{4}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{12}{\left(x,y,z\right)} \frac{\partial}{\partial z} A_{0}{\left(x,y,z\right)} + B_{13}{\left(x,y,z\right)} u_{3}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{13}{\left(x,y,z\right)} \frac{\partial}{\partial y} A_{0}{\left(x,y,z\right)} - B_{23}{\left(x,y,z\right)} u_{2}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{23}{\left(x,y,z\right)} \frac{\partial}{\partial x} A_{0}{\left(x,y,z\right)} + \pi_{A_{0}}{\left(x,y,z\right)} u_{1}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\pi_{A_{1}}{\left(x,y,z\right)} u_{2}{\left(x,y,z\right)} + \pi_{A_{2}}{\left(x,y,z\right)} u_{3}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\pi_{A_{3}}{\left(x,y,z\right)} u_{4}{\left(x,y,z\right)} + \pi_{B_{01}}{\left(x,y,z\right)} u_{5}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\pi_{B_{02}}{\left(x,y,z\right)} u_{6}{\left(x,y,z\right)} + \pi_{B_{03}}{\left(x,y,z\right)} u_{7}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\pi_{B_{12}}{\left(x,y,z\right)} u_{8}{\left(x,y,z\right)} + \pi_{B_{13}}{\left(x,y,z\right)} u_{9}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\pi_{B_{23}}{\left(x,y,z\right)} u_{10}{\left(x,y,z\right)}\right)$}\\
+\end{align*}
+\subsection*{5. Consistency and later generations}
+Mechanical rows include a replay of raw brackets and reduction on the constraints available at that step. Other modes retain recorded origins; unrecorded terminal consistency is not reconstructed.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\phi_{11} = \frac{\partial}{\partial x} E_{1}{\left(x,y,z\right)} + \frac{\partial}{\partial y} E_{2}{\left(x,y,z\right)} + \frac{\partial}{\partial z} E_{3}{\left(x,y,z\right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\phi_{12} = - \frac{\partial}{\partial z} A_{2}{\left(x,y,z\right)} + \frac{\partial}{\partial y} A_{3}{\left(x,y,z\right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\phi_{13} = \frac{\partial}{\partial z} A_{1}{\left(x,y,z\right)} - \frac{\partial}{\partial x} A_{3}{\left(x,y,z\right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\phi_{14} = - \frac{\partial}{\partial y} A_{1}{\left(x,y,z\right)} + \frac{\partial}{\partial x} A_{2}{\left(x,y,z\right)}$}\]
+\[\dot\phi_a=\partial_t\phi_a+\{\phi_a,H_T\}\approx0.\]
+\subsubsection*{Primary constraints: generation 1}
+\noindent $\phi_{1}\approx0$. Origin: Legendre map\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{A_{0}}{\left(x,y,z\right)}$}\]
+\noindent $\phi_{2}\approx0$. Origin: Legendre map\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$- B_{23}{\left(x,y,z\right)} + \pi_{A_{1}}{\left(x,y,z\right)}$}\]
+\noindent $\phi_{3}\approx0$. Origin: Legendre map\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$B_{13}{\left(x,y,z\right)} + \pi_{A_{2}}{\left(x,y,z\right)}$}\]
+\noindent $\phi_{4}\approx0$. Origin: Legendre map\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$- B_{12}{\left(x,y,z\right)} + \pi_{A_{3}}{\left(x,y,z\right)}$}\]
+\noindent $\phi_{5}\approx0$. Origin: Legendre map\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{B_{01}}{\left(x,y,z\right)}$}\]
+\noindent $\phi_{6}\approx0$. Origin: Legendre map\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{B_{02}}{\left(x,y,z\right)}$}\]
+\noindent $\phi_{7}\approx0$. Origin: Legendre map\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{B_{03}}{\left(x,y,z\right)}$}\]
+\noindent $\phi_{8}\approx0$. Origin: Legendre map\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{B_{12}}{\left(x,y,z\right)}$}\]
+\noindent $\phi_{9}\approx0$. Origin: Legendre map\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{B_{13}}{\left(x,y,z\right)}$}\]
+\noindent $\phi_{10}\approx0$. Origin: Legendre map\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{B_{23}}{\left(x,y,z\right)}$}\]
+\subsubsection*{Secondary constraints: generation 2}
+\noindent $\phi_{11}\approx0$. Origin: consistency of pi\_A0(x, y, z)\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial}{\partial x} E_{1}{\left(x,y,z\right)} + \frac{\partial}{\partial y} E_{2}{\left(x,y,z\right)} + \frac{\partial}{\partial z} E_{3}{\left(x,y,z\right)}$}\]
+\noindent $\phi_{12}\approx0$. Origin: consistency of pi\_B01(x, y, z)\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$- \frac{\partial}{\partial z} A_{2}{\left(x,y,z\right)} + \frac{\partial}{\partial y} A_{3}{\left(x,y,z\right)}$}\]
+\noindent $\phi_{13}\approx0$. Origin: consistency of pi\_B02(x, y, z)\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial}{\partial z} A_{1}{\left(x,y,z\right)} - \frac{\partial}{\partial x} A_{3}{\left(x,y,z\right)}$}\]
+\noindent $\phi_{14}\approx0$. Origin: consistency of pi\_B03(x, y, z)\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$- \frac{\partial}{\partial y} A_{1}{\left(x,y,z\right)} + \frac{\partial}{\partial x} A_{2}{\left(x,y,z\right)}$}\]
+\subsection*{6. Constraint brackets and classification}
+First class: 7; second class: 6. Counts do not assign an individual class to every displayed constraint.\par
+\subsection*{7. Reducibility and regularity}
+Identities and nonzero chart factors returned by the backend.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$0$}\]
+\subsection*{8. Physical degrees of freedom}
+N\_phys = 10 - 7 - 6/2 = 0\par
+\subsection*{Bianchi identities}
+F\_i denotes the flatness density defined below. Substitution into the displayed covariant differential relation has been verified to give zero.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$F_{0}{\left(x,y,z\right)} = - \frac{\partial}{\partial z} A_{2}{\left(x,y,z\right)} + \frac{\partial}{\partial y} A_{3}{\left(x,y,z\right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$F_{1}{\left(x,y,z\right)} = \frac{\partial}{\partial z} A_{1}{\left(x,y,z\right)} - \frac{\partial}{\partial x} A_{3}{\left(x,y,z\right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$F_{2}{\left(x,y,z\right)} = - \frac{\partial}{\partial y} A_{1}{\left(x,y,z\right)} + \frac{\partial}{\partial x} A_{2}{\left(x,y,z\right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial}{\partial x} F_{0}{\left(x,y,z\right)} + \frac{\partial}{\partial y} F_{1}{\left(x,y,z\right)} + \frac{\partial}{\partial z} F_{2}{\left(x,y,z\right)} = 0$}\]
+\subsection*{Recorded parent-child relations}
+Arrows follow exact recorded origins. Missing arrows do not certify closure.\par
+Graph IDs c1, c2, ... refer to the first, second, ... returned constraints (core report indices 0, 1, ...).
+\begin{longtable}{lll}
+Parent & Child & Transition\\\hline
+c1 & c11 & Consistency\\
+c5 & c12 & Consistency\\
+c6 & c13 & Consistency\\
+c7 & c14 & Consistency\\
+\end{longtable}
+\section*{Common Dirac procedure contract}
+\noindent Starting action and declarations: available\par
+The submitted Lagrangian or component density.\par
+\noindent Time and spatial decomposition: computed\par
+Exact separation L=L\_velocity+L\_zero\_velocity. Ordinary velocities are set to zero; spatial derivatives and temporal connection terms remain. This is not a gauge choice.\par
+\noindent Definitions and index conventions: not\_recorded\par
+This backend has not computed or stored this section; no missing derivation is inferred.\par
+\noindent First variation: available\par
+Exact local chain rule before integration by parts. Delta symbols denote independent variations of fields, velocities and spatial jets.\par
+\noindent Derivation of canonical momenta: available\par
+Each momentum follows from differentiation with respect to the corresponding velocity.\par
+\noindent Primary constraints: available\par
+Hessian rank: 0\par
+\noindent Canonical and total Hamiltonian: available\par
+The total Hamiltonian adds primary constraints with undetermined multipliers. Constructed directly from the displayed primary constraints in the unreduced frame.\par
+\noindent Consistency and later constraint generations: recorded\_computation\par
+Mechanical rows include a replay of raw brackets and reduction on the constraints available at that step. Other modes retain recorded origins; unrecorded terminal consistency is not reconstructed. Computed additions and raw brackets are linked in the audit.\par
+\noindent Bianchi and Noether identities: verified\par
+F\_i denotes the flatness density defined below. Substitution into the displayed covariant differential relation has been verified to give zero.\par
+\noindent Poisson brackets: computed\par
+Computed Poisson blocks retain the phase space and proof scope specified for each block.\par
+\noindent First- and second-class classification: backend\_scope\par
+First class: 7; second class: 6. Counts do not assign an individual class to every displayed constraint.\par
+\noindent Relations between constraints and regularity: available\par
+Identities and nonzero chart factors returned by the backend.\par
+\noindent Independent counting and physical degrees of freedom: verified\par
+Reference benchmark scope; no claim of arbitrary-action closure. Raw rows and independent counts are distinct; identities are not counted as independent solely by their number.\par
+\noindent Recorded consistency rounds and termination: partial\_record\par
+Exact nondegenerate kinematic reduction, Hamiltonian as temporal-field times secondary constraints modulo a spatial divergence, and complete reduced secondary algebra. Local bulk sector only.\par
+\subsection*{Independent counting}
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$N_{phys} = - F + N_{q} - \frac{S}{2}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$N_{q} = 10$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$F = 7$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$S = 6$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$N_{phys} = 0$}\]
+\subsection*{Termination}
+reduced\_reference\_closed; closed on stated chart: True\par
+Backend closure audit: \{'hamiltonian\_equivalent': True, 'kinematic\_nondegenerate': True, 'algebra\_passed': True, 'checked\_relations': 13\}\par
+\subsection*{Generation provenance}
+Generation 1: \{'legendre\_recorded': 10\}\par
+Generation 2: \{'consistency\_replayed': 4\}\par
+\subsection*{Recorded canonical frame transition}
+Solves spatial B from the actual connection momentum definitions. Secondary expressions are replayed after this substitution; it is not an identification of the two Poisson matrices.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$B_{12}{\left(x,y,z\right)} = E_{3}{\left(x,y,z\right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$B_{13}{\left(x,y,z\right)} = - E_{2}{\left(x,y,z\right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$B_{23}{\left(x,y,z\right)} = E_{1}{\left(x,y,z\right)}$}\]
+\allowdisplaybreaks
+\begin{align*}
+& \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{01}{\left(x,y,z\right)} \frac{\partial}{\partial z} A_{2}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{01}{\left(x,y,z\right)} \frac{\partial}{\partial y} A_{3}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{02}{\left(x,y,z\right)} \frac{\partial}{\partial z} A_{1}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{02}{\left(x,y,z\right)} \frac{\partial}{\partial x} A_{3}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{03}{\left(x,y,z\right)} \frac{\partial}{\partial y} A_{1}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{03}{\left(x,y,z\right)} \frac{\partial}{\partial x} A_{2}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(E_{1}{\left(x,y,z\right)} \frac{\partial}{\partial x} A_{0}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(E_{2}{\left(x,y,z\right)} \frac{\partial}{\partial y} A_{0}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(E_{3}{\left(x,y,z\right)} \frac{\partial}{\partial z} A_{0}{\left(x,y,z\right)}\right)$}\\
+\end{align*}
+\allowdisplaybreaks
+\begin{align*}
+& \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- A_{0}{\left(x,y,z\right)} \frac{\partial}{\partial x} E_{1}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- A_{0}{\left(x,y,z\right)} \frac{\partial}{\partial y} E_{2}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- A_{0}{\left(x,y,z\right)} \frac{\partial}{\partial z} E_{3}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{01}{\left(x,y,z\right)} \frac{\partial}{\partial z} A_{2}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{01}{\left(x,y,z\right)} \frac{\partial}{\partial y} A_{3}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{02}{\left(x,y,z\right)} \frac{\partial}{\partial z} A_{1}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{02}{\left(x,y,z\right)} \frac{\partial}{\partial x} A_{3}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{03}{\left(x,y,z\right)} \frac{\partial}{\partial y} A_{1}{\left(x,y,z\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- B_{03}{\left(x,y,z\right)} \frac{\partial}{\partial x} A_{2}{\left(x,y,z\right)}\right)$}\\
+\end{align*}
+\subsection*{Computed preservation of c1}
+new\_constraint\_after\_replayed\_kinematic\_reduction; Exact smearing-coefficient extraction followed by the explicitly replayed B-to-electric-momentum substitution. This primary commutes with all original primaries, so its H\_c bracket equals its H\_T bracket.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\left(\frac{\partial}{\partial z} B_{12}{\left(x,y,z\right)} - \frac{\partial}{\partial y} B_{13}{\left(x,y,z\right)} + \frac{\partial}{\partial x} B_{23}{\left(x,y,z\right)}\right) \epsilon_{bf,audit,1}{\left(x,y,z\right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial}{\partial x} E_{1}{\left(x,y,z\right)} + \frac{\partial}{\partial y} E_{2}{\left(x,y,z\right)} + \frac{\partial}{\partial z} E_{3}{\left(x,y,z\right)}$}\]
+\subsection*{Computed preservation of c5}
+new\_constraint\_after\_replayed\_kinematic\_reduction; Exact smearing-coefficient extraction followed by the explicitly replayed B-to-electric-momentum substitution. This primary commutes with all original primaries, so its H\_c bracket equals its H\_T bracket.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial z} A_{2}{\left(x,y,z\right)} + \frac{\partial}{\partial y} A_{3}{\left(x,y,z\right)}\right) \epsilon_{bf,audit,5}{\left(x,y,z\right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$- \frac{\partial}{\partial z} A_{2}{\left(x,y,z\right)} + \frac{\partial}{\partial y} A_{3}{\left(x,y,z\right)}$}\]
+\subsection*{Computed preservation of c6}
+new\_constraint\_after\_replayed\_kinematic\_reduction; Exact smearing-coefficient extraction followed by the explicitly replayed B-to-electric-momentum substitution. This primary commutes with all original primaries, so its H\_c bracket equals its H\_T bracket.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\left(\frac{\partial}{\partial z} A_{1}{\left(x,y,z\right)} - \frac{\partial}{\partial x} A_{3}{\left(x,y,z\right)}\right) \epsilon_{bf,audit,6}{\left(x,y,z\right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\partial}{\partial z} A_{1}{\left(x,y,z\right)} - \frac{\partial}{\partial x} A_{3}{\left(x,y,z\right)}$}\]
+\subsection*{Computed preservation of c7}
+new\_constraint\_after\_replayed\_kinematic\_reduction; Exact smearing-coefficient extraction followed by the explicitly replayed B-to-electric-momentum substitution. This primary commutes with all original primaries, so its H\_c bracket equals its H\_T bracket.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\left(- \frac{\partial}{\partial y} A_{1}{\left(x,y,z\right)} + \frac{\partial}{\partial x} A_{2}{\left(x,y,z\right)}\right) \epsilon_{bf,audit,7}{\left(x,y,z\right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$- \frac{\partial}{\partial y} A_{1}{\left(x,y,z\right)} + \frac{\partial}{\partial x} A_{2}{\left(x,y,z\right)}$}\]
+\subsection*{Computed Poisson block 0}
+Full original primary canonical Poisson operator; row order is the original primary constraint list. Temporal zero rows are retained.\par
+Row 2, column 10, right derivative powers [0, 0, 0]\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$-1$}\]
+Row 3, column 9, right derivative powers [0, 0, 0]\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$1$}\]
+Row 4, column 8, right derivative powers [0, 0, 0]\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$-1$}\]
+Row 8, column 4, right derivative powers [0, 0, 0]\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$1$}\]
+Row 9, column 3, right derivative powers [0, 0, 0]\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$-1$}\]
+Row 10, column 2, right derivative powers [0, 0, 0]\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$1$}\]
+\subsection*{Computed Poisson block 1}
+Full secondary Poisson operator after explicit BF kinematic Dirac reduction; row order is Gauss followed by spatial flatness. This is a different phase space from the primary block.\par
+No full chronological round trace is recorded; counts do not reconstruct it.\par
+\end{document}

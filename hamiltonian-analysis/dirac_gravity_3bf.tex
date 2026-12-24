@@ -1,0 +1,482 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Hamiltonian analysis of Gravity + Dirac}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Hamiltonian analysis}
+\fancyhead[R]{\small Gravity + Dirac}
+\fancyfoot[C]{\thepage}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Lag}{\mathcal L}
+\newcommand{\Ham}{\mathcal H}
+\newcommand{\vol}{\mathcal V}
+\newcommand{\pb}[2]{\left\{#1,#2\right\}}
+\newcommand{\pr}[1]{P(#1)}
+\newcommand{\mom}[1]{\pi(#1)}
+\newcommand{\del}{\delta^{(3)}(\mathbf x-\mathbf y)}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\eqw}{\approx}
+\newcommand{\tr}{\mathrm T}
+\newcommand{\ct}[1]{\left[#1\right]_{0123}}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\begin{center}
+{\Large\bfseries Hamiltonian analysis of Gravity + Dirac\par}
+\smallskip
+{\small Constrained systems in four spacetime dimensions}
+\end{center}
+\section{Action and conventions}
+Let $M_4=\mathbb R\times\Sigma_3$ be globally hyperbolic. We calculate the local
+bulk degrees of freedom, with compactly supported variations on $\Sigma_3$.
+Greek indices $\mu,\nu,\rho,\sigma$ run from $0$ to $3$, Latin indices
+$i,j,k,l$ from $1$ to $3$. We write $\ep^{0123}=+1$ and
+$\ep^{ijk}=\ep^{0ijk}$. The Lorentz metric is $\eta_{ab}=\mathrm{diag}(-,+,+,+)$.
+The alternating symbol $[abcd]$ has $[0123]=1$ and is numerical.
+For a $p$-form $Q$ and a complementary form $Y$ our convention is
+\begin{equation}
+ Q=\frac{1}{p!}Q_{\mu_1\ldots\mu_p}\dd x^{\mu_1}\wedge\cdots\wedge\dd x^{\mu_p},
+ \quad [Q\wedge Y]_{0123}=
+ \frac{\ep^{\mu_1\ldots\mu_4}}{p!(4-p)!}
+ Q_{\mu_1\ldots\mu_p}Y_{\mu_{p+1}\ldots\mu_4}.
+\end{equation}
+Antisymmetrization has unit weight. Products of forms below denote exterior
+products in the indicated order. Thus $S=\int_{M_4}L_4$ and
+$L=\int_{\Sigma_3}\dd^3x\,\Lag$, where $\Lag=[L_4]_{0123}$.
+\paragraph{Gravitational sector.}
+The variables are the coframe $e^a$, connection $\omega^{ab}=-\omega^{ba}$
+and two-forms $\beta^a,B,\lambda$. Use $U=(ab)$, $a<b$, for an independent
+Lorentz pair. The two curvatures and the torsion are
+\begin{align}
+ R^{ab}_{\mu\nu}&=2\partial_{[\mu}\omega^{ab}_{\nu]}
+ +2\omega^a{}_{c[\mu}\omega^{cb}_{\nu]},&
+ G^a_{\mu\nu\rho}&=3\nabla_{[\mu}\beta^a_{\nu\rho]},&
+ T^a_{\mu\nu}&=2\nabla_{[\mu}e^a_{\nu]} .
+\end{align}
+Here $\nabla v^a=\dd v^a+\omega^a{}_b v^b$. Define $h_U$ and $\Sigma_U$
+for each ordered representative $a<b$ (no sum on $a,b$) by
+\begin{equation}
+ h_U=2\eta_{aa}\eta_{bb},\qquad
+ \Sigma_U=\frac{[abcd]}{16\pi\ell_p^2}\,e_c e_d .
+\end{equation}
+Here $B_U$ and $\lambda_U$ denote the stored upper-pair components. The metric and the multiplicity of the two orderings are both included in $h_U$.
+With the pair sum understood the gravitational four-form reads
+\begin{equation}
+ L_g=h_U B_U R^U+e_a G^a-h_U\lambda_U(B_U-\Sigma_U).
+\end{equation}
+In particular the density of its first two terms is
+$\ep^{\mu\nu\rho\sigma}
+(h_U B_{U\mu\nu} R^U_{\rho\sigma}/4+
+ e_{a\mu}G^a_{\nu\rho\sigma}/3!)$.
+We take $\ell_p>0$.
+
+\paragraph{Spinor sector.}
+Write $V_d=[abcd]e^ae^be^c/3!$ and $\vol=[abcd]e^ae^be^ce^d/24$.
+The odd fields are zero-forms $\psi,\bar\psi$, three-forms
+$\gamma,\bar\gamma$ and one-forms $\ell,\bar\ell$. We keep both
+spinor families independent in the variation. The exchange of forms of
+degrees $p,q$ and Grassmann parities $s,t$ gives $(-1)^{pq+st}$.
+Let $\{\Gamma_a,\Gamma_b\}_+=-2\eta_{ab}$,
+$\Gamma_5=\ii\Gamma_0\Gamma_1\Gamma_2\Gamma_3$.
+For each independent pair the connection acts by
+$t_{ab}=-[\Gamma_a,\Gamma_b]/4$ on a column and $-t_{ab}^t$
+on its dual. This sign is tied to the indicated Clifford convention.
+Writing duals as rows and showing the contractions explicitly, we have
+\begin{align}
+ L_{\rm spin}={}&(\nabla\bar\gamma)_A\psi^A+
+ \bar\psi_A(\nabla\gamma)^A
+ -\ell^A(\bar\gamma_A-\ii V_d(\bar\psi\Gamma^d)_A)\notag\\
+ &+\bar\ell_A(\gamma^A+\ii V_d(\Gamma^d\psi)^A)
+ -2m\vol\,\bar\psi_A\psi^A\notag\\
+ &+2\pi\ii\ell_p^2[abcd]\,(\bar\psi\Gamma_5\Gamma^a\psi)e^be^c\beta^d .
+\end{align}
+
+The complete action has $L_4=L_g+L_{\rm spin}$.
+
+\section{Hamiltonian analysis}
+\subsection{Canonical structure and Hamiltonian}
+Write $I=(\mu_1,\ldots,\mu_p)$ and use $A$ for any internal label.
+We sum over all spacetime slots with weight $1/p!$, equivalently over
+increasing tuples once. For the latter convention the brackets read
+\begin{align}
+ \pb{Q^A_I(\mathbf x)}{\mom Q_B{}^J(\mathbf y)}
+ &=\delta^A_B\,p!\,\delta^{\nu_1}_{[\mu_1}\cdots
+       \delta^{\nu_p}_{\mu_p]}\del ,\\
+ \pr Q_A{}^I &\equiv\mom Q_A{}^I-a(Q)_A{}^I\eqw0,\qquad
+ a(Q)_A{}^I=\frac{\partial^R\Lag}{\partial\dot Q^A_I}.
+\end{align}
+Here the derivative in the second line acts on an independent component.
+When $p=0$ the antisymmetric delta is one. All unlisted fundamental
+brackets vanish, apart from those fixed by graded antisymmetry.
+The two velocity terms of $L_g$ are
+\begin{equation}
+ \Lag_{g,\rm kin}=
+ \tfrac12\ep^{ijk}h_U B_{Ujk}\dot\omega^U_i
+ -\tfrac12\ep^{ijk}e_{ak}\dot\beta^a_{ij}.
+\end{equation}
+In the first term the two positions of $0$ in $R$ cancel a factor of two.
+In the second, moving $0$ past the coframe gives a minus sign.
+The $1/2$ multiplying $\dot\beta_{ij}$ compensates the two orderings of
+the spatial pair. We obtain the five primary families
+\begin{align}
+ \pr{\omega}_U{}^\mu&=\mom{\omega}_U{}^\mu
+     -\tfrac12 h_U\ep^{0\mu\nu\rho}B_{U\nu\rho}\eqw0,\notag\\
+ \pr{\beta}_a{}^{\mu\nu}&=\mom{\beta}_a{}^{\mu\nu}
+     +\ep^{0\mu\nu\rho}e_{a\rho}\eqw0,\notag\\
+ \pr{e}_a{}^\mu&=\mom e_a{}^\mu\eqw0,\qquad
+ \pr B_U{}^{\mu\nu}=\mom B_U{}^{\mu\nu}\eqw0,\qquad
+ \pr{\lambda}_U{}^{\mu\nu}=\mom{\lambda}_U{}^{\mu\nu}\eqw0 .
+\end{align}
+The epsilon factors automatically set the time-slot kinetic coefficients to zero.
+
+For the odd variables move the velocity variation to the right.
+The three-form part of the kinetic density is
+$\ep^{ijk}(c_A\dot\gamma^A_{ijk}+\bar c_A\dot{\bar\gamma}^A_{ijk})/3!$,
+where the two coefficient columns in the declared basis are
+\begin{equation}
+ (c,\bar c)=(\bar\psi,-\psi) .
+\end{equation}
+In $(\partial_0\bar\gamma)\psi$ the variation crosses $\psi$, producing the minus sign.
+Consequently
+\begin{align}
+ \pr\gamma_A{}^{\mu\nu\rho}&=\mom\gamma_A{}^{\mu\nu\rho}
+     -\ep^{0\mu\nu\rho}c_A\eqw0,\notag\\
+ \pr{\bar\gamma}_A{}^{\mu\nu\rho}&=\mom{\bar\gamma}_A{}^{\mu\nu\rho}
+     -\ep^{0\mu\nu\rho}\bar c_A\eqw0,\notag\\
+ \pr\psi&=\mom\psi\eqw0,\qquad \pr{\bar\psi}=\mom{\bar\psi}\eqw0,\qquad
+ \pr\ell^\mu=\mom\ell^\mu\eqw0,\qquad
+ \pr{\bar\ell}^\mu=\mom{\bar\ell}^\mu\eqw0 .
+\end{align}
+
+Since the Lagrangian is affine in velocities, none of these relations
+determines a velocity. With $p_Q$ the form degree, the two Hamiltonians are
+\begin{align}
+ H_c&=\int_{\Sigma_3}\dd^3x\left[
+ \sum_Q\frac{a(Q)_A{}^I\dot Q^A_I}{p_Q!}-\Lag\right]
+ =-\int_{\Sigma_3}\dd^3x\,\Lag\big|_{\partial_0 Q=0},\\
+ H_T&=H_c+\int_{\Sigma_3}\dd^3x\,
+ \sum_Q\frac{\pr Q_A{}^I\,u(Q)^A_I}{p_Q!}.
+\end{align}
+The last expression for $H_c$ removes only time derivatives. It keeps
+$Q_{0i\ldots}$ and its spatial derivatives. In particular
+for any connection $\mathcal A$ the mixed curvature
+$\mathcal F_{0i}=\dot{\mathcal A}_i-\D_i\mathcal A_0$ contributes
+$-\D_i\mathcal A_0$ at zero velocity.
+For example, writing $Y_{0ij}^a=-2\nabla_{[i}\beta^a_{|0|j]}
++\omega^a{}_{b0}\beta^b_{ij}$, the gravitational part is
+\begin{align}
+ \Ham_{c,g}={}&\tfrac12 h_U\ep^{ijk}
+ (B_{Ujk}(\nabla_i\omega_0)^U-B_{U0i}R^U_{jk})
+ -\tfrac16\ep^{ijk}e_{a0}G^a_{ijk}
+ +\tfrac12\ep^{ijk}e_{ai}Y^a_{0jk}\notag\\
+ &+\tfrac14 h_U\ep^{\mu\nu\rho\sigma}
+ \lambda_{U\mu\nu}(B_U-\Sigma_U)_{\rho\sigma}.
+\end{align}
+Here $\nabla_i\omega_0=\partial_i\omega_0+[\omega_i,\omega_0]$.
+
+\subsection{Consistency conditions and algebra of constraints}
+For compactness let $U,V$ now denote independent field slots, with
+Grassmann parities $|U|,|V|$. Put $\Ham_c=-\Lag|_{\dot Q=0}$.
+The complete primary algebra and the preservation equations follow from
+\begin{align}
+ \pb{P_U(\mathbf x)}{P_V(\mathbf y)}&=C_{UV}(\mathbf x)\del,\qquad
+ C_{UV}=(-1)^{|U|}\partial^L_U a_V-\partial^R_V a_U,\\
+ \dot P_U&=\pb{P_U}{H_T}=b_U+C_{UV}u^V\eqw0,\\
+ b_U&=-(-1)^{|U|}\left(\frac{\partial^L\Ham_c}{\partial Q^U}
+ -\partial_i\frac{\partial^L\Ham_c}{\partial(\partial_i Q^U)}\right).
+\end{align}
+The coefficients $a_U$ here have no spatial jets. The minus sign inside
+the parentheses comes from integration by parts. A left null row $vC=0$
+therefore gives $S_v=v^U b_U\eqw0$ unless this is an identity or follows
+from previous constraints. For configuration rows $S$ one obtains
+\begin{equation}
+ \pb{S(\mathbf x)}{P_U(\mathbf y)}
+ =\left(\frac{\partial^R S}{\partial Q^U}
+ +\frac{\partial^R S}{\partial(\partial_i Q^U)}\partial_i^x\right)\del,
+ \qquad \pb{S(\mathbf x)}{S'(\mathbf y)}=0 .
+\end{equation}
+On reversal use graded antisymmetry and exchange the arguments. In particular
+the formal adjoint of $f\partial_i$ sends a test field $g$ to
+$-\partial_i(fg)$. Dropping the derivative of $f$ changes the algebra.
+\paragraph{Gravitational constraints.}
+The gravitational kinetic terms give
+\begin{align}
+ \pb{\pr{\omega}_U{}^i}{\pr B_V{}^{jk}}
+ &=-h_U\delta_{UV}\ep^{ijk}\del,&
+ \pb{\pr{\beta}_a{}^{ij}}{\pr e_b{}^k}
+ &=\eta_{ab}\ep^{ijk}\del .
+\end{align}
+For example, contracting the antisymmetric delta with
+$-\tfrac12 h_U\ep^{ilm}$ doubles the coefficient and gives the first
+bracket. These blocks pair the spatial connection with the spatial $B$
+and the spatial coframe with the spatial $\beta$.
+Before solving for any velocity, variation of $\lambda$ and $B$ gives
+\begin{equation}
+ S(B)_{U\mu\nu}=B_{U\mu\nu}-\Sigma_{U\mu\nu}\eqw0,\qquad
+ R^U_{\mu\nu}-\lambda_{U\mu\nu}=0 .
+\end{equation}
+Only $S(R)^U_{ij}=R^U_{ij}-\lambda_{Uij}$ is immediately a configuration
+constraint. The other part reads
+$\lambda_{U0i}=\dot\omega^U_i-(\nabla_i\omega_0)^U$.
+The consistency conditions for $B-\Sigma$ require
+$\dot B_{U\mu\nu}=(\partial\Sigma_{U\mu\nu}/\partial e^a_\rho)\dot e^a_\rho$.
+One must retain these equations in the connection variation.
+
+\paragraph{Torsion and the connection.}
+Define the two-form $\tau_a$ by
+$\delta_\beta L_{\rm matter}=\delta\beta^a\,\tau_a$.
+Integration of $e_a\nabla\delta\beta^a$ by parts gives
+\begin{align}
+ T'_a&=T_a+\tau_a=0,&
+ S(T)_a{}^i&=\tfrac12\ep^{ijk}T'_{ajk}\eqw0,\\
+ \dot e^a_i&=\nabla_i e^a_0-\omega^a{}_{b0}e^b_i-\tau^a_{0i}.
+\end{align}
+The first spatial equation has twelve entries. The mixed equation
+determines twelve velocities. To see the consequence for $\beta$, let
+$t_U$ be the vector generator such that
+$(t_{ab}v)^c=\delta^c_a v_b-\delta^c_b v_a$.
+Write the connection variation with $\delta\omega^U$ on the left.
+After simplicity its three-form coefficient is
+\begin{equation}
+ h_U(\nabla\Sigma)_U-e_a(t_U)^a{}_b\beta^b+j_U=0,\qquad
+ \delta_\omega L_{\rm matter}=\delta\omega^U j_U .
+\end{equation}
+The derivative on $\Sigma$ is in the corresponding pair representation.
+Expand it by replacing $\nabla(e^ce^d)$ by $T^ce^d-e^cT^d$,
+with indices lowered when required. Denote the resulting map on torsion by
+$L_\omega$ including $h_U$, and the coefficient of $\beta$ by $M_\beta$.
+Then
+\begin{equation}
+ M_\beta\beta=L_\omega\tau-j .
+\end{equation}
+This algebraic system maps four two-forms into six three-forms. Its
+body is invertible for the coframe branch under consideration.
+In the absence of a spin current and a torsion source it gives $\beta^a=0$.
+
+\paragraph{Graded consistency.}
+For a spinor slot $s^A$ and three-form slot $g^B$ with coefficient $c_B$,
+\begin{equation}
+ \{\pr{s}_A,\pr g_B{}^{ijk}\}=-\ep^{ijk}\partial^L_A c_B\,\del .
+\end{equation}
+The reversed odd bracket has the same sign. The factor $3!$ in the
+fundamental bracket cancels the normalization of the kinetic density.
+Direct variation of $\ell,\bar\ell$ gives
+\begin{equation}
+ \gamma=-\ii V_d\Gamma^d\psi,\qquad \bar\gamma=\ii V_d\bar\psi\Gamma^d.
+\end{equation}
+To perform the remaining variations without interchanging odd factors,
+collect the two spinors in $s$, the three-forms in $g$ and the one-forms
+in $l$. After integration by parts put the density in the ordered form
+\begin{equation}
+ s^t A s+g^t(P^\mu\partial_\mu s+Q s)+l^t(Rg+S s).
+\end{equation}
+Here $P^\mu$ is a coefficient matrix, distinct from a primary constraint.
+Its entries are the epsilon contractions of the two kinetic terms after
+moving the differentiated spinor to the right. $Q$ is the corresponding
+connection term, $R,S$ are the two coefficients in the simplicity terms
+and $A$ collects the remaining bilinears. Variation of $l$ and $g$ gives
+\begin{equation}
+ g=Gs,\quad G=-R^{-1}S,\qquad
+ R^t l=P^\mu\partial_\mu s+Qs .
+\end{equation}
+The sign in the last equation comes from moving $\delta g$ past $l$.
+Substitution gives $s^t V\dot s$ with $V=G^tP^0$.
+Integrating the second variation by parts and interchanging the odd
+factors gives $(V+V^t)\dot s+\dot V s$. Thus solve for $\dot s$
+after $\dot e_i^a$ has been determined, and only then substitute in $l$.
+At the identity coframe $\det R=1$ and
+$\det(V+V^t)=256$. Invertibility of the body is required.
+
+For $A<B$ write $b_{AB}=s_A s_B$ and $[X]_{AB}=X_{AB}-X_{BA}$.
+The torsion and connection sources in the preceding equations are obtained
+from $Z=[\partial_\beta A]$ and $J=[G^t\partial_\omega Q]$, respectively.
+Using the same dualizations as in the two Euler rows gives
+$\tau=Zb,\ j=Jb$. In particular $\beta=Db$ with
+$M_\beta D=L_\omega Z-J$. Vary both $D$ and $b$ when pulling back
+the coframe equation. Setting the odd sector to zero at this stage
+would lose the torsion correction.
+
+\paragraph{Preservation of torsion.}
+Let $w=(\omega^{ab}_i)$ and $h=(e^a_i)$. Pull back the action along
+the stationary graphs and the solution for $\beta$. Denote the temporal
+Euler rows of this pullback by $X_A$, with temporal coordinates
+$u^A=(\omega^{ab}_0,e^a_0)$. More explicitly, with $\widehat\Lag$ the pulled-back density and $y$
+the retained spatial fields, these families are computed by
+\begin{align}
+ X_A&=\frac{\partial\widehat\Lag}{\partial u^A}
+      -\partial_i\frac{\partial\widehat\Lag}{\partial(\partial_i u^A)},&
+ S(u)_A&=\dot\pi(u)_A=X_A\eqw0,\\
+ X_{\omega,U}&=\tfrac{1}{3!}\ep^{ijk}
+ (h_U\nabla\Sigma_U-e_a(t_U)^a{}_b\beta^b+j_U)_{ijk}.
+\end{align}
+For $X_{e,a}$ vary the coframe slot $e^a_0$, including every occurrence
+in the matter density. In differential-form notation the unpulled
+coframe equation is
+\begin{equation}
+ G_a+\sum_U h_U\lambda_U\frac{\partial\Sigma_U}{\partial e^a}
+ +\frac{\delta L_{\rm matter}}{\delta e^a}=0 .
+\end{equation}
+Here the form derivative is defined by placing $\delta e^a$ on the left.
+Take the spatial three-form part and include the following chain rule.
+When varying a graph $q=Q(y,\partial_i y)$ the extra
+term in the Euler equation is
+\begin{equation}
+ (D_y Q)^*E_q=(\partial_y Q)^t E_q
+ -\partial_i\big[(\partial_{\partial_i y}Q)^t E_q\big].
+\end{equation}
+This term vanishes for stationary variables. For the $\beta$ graph it
+multiplies torsion and is kept until the equations are imposed.
+
+Six temporal connection equations are combinations of the twelve
+$S(T)_a{}^i$. Choose six complementary projections $T_\perp$
+by the following invariant rank prescription. Let $J$ be the coefficient
+of $\dot w$ in the twelve coframe equations and
+$K=\partial S(T)/\partial w$. Select six rows of $K$ completing the
+rows of $J$ to a basis. Any such choice giving an invertible change
+of torsion basis is admissible. Then
+\begin{equation}
+ \begin{pmatrix}J\\K_\perp\end{pmatrix}\dot w
+ =-\begin{pmatrix}b_h\\b_T\end{pmatrix},\qquad
+ b_T=\left.\partial_0 T_\perp\right|_{\dot w=0}.
+\end{equation}
+Compute $b_h$ from the coframe rows by setting $\dot w=0$ after
+inserting the known velocities. In $b_T$ replace
+$\partial_0\partial_i e^a_j$ by $\partial_i\dot e^a_j$.
+For a check take $e^a{}_\mu=\delta^a_\mu$, zero connection and
+matter fields, $B=\Sigma$, vanishing multipliers and $\beta$,
+and unit parameter values. Up to row orientation the determinants
+of the evolution and torsion basis matrices for the recorded choice are
+\begin{equation}
+ |\det(J;K_\perp)|=\frac{1}{2^{22}\pi^{12}},\qquad
+ |\det(L_{\omega,0};\mathrm{selectors})|=\frac{1}{2^{12}\pi^6}.
+\end{equation}
+Here $L_{\omega,0}$ denotes the six temporal rows on spatial torsion.
+Require both minors and the auxiliary and kinetic pivots to stay nonzero.
+The solution fixes $\lambda_{U0i}$ and the differentiated graph equations
+fix the remaining dependent velocities.
+
+\paragraph{Temporal constraints and classification.}
+For a variation $\delta q=R\epsilon+R^\mu\partial_\mu\epsilon$,
+integration by parts gives $R^t E-\partial_\mu((R^\mu)^tE)=0$.
+Apply this to internal rotations and the Lie derivative of each form.
+Only $u$ carries derivatives of the parameters in time among the retained
+variables. The corresponding matrix $W$ has the internal identity and
+the coframe on its diagonal. Comparing the independent spatial jets of
+$\dot u$ gives $W D_u X=0$ since the transport term cancels the derivative
+of the time-slot coefficient. Hence $D_u X=0$ on this chart. Inserting
+the solved spatial equations leaves $W\dot X=0$, so no new temporal
+constraint is generated.
+
+Each eliminated graph paired with its normal momentum has identity mixed
+block. In the remaining spatial primary form the connection rows force
+the coframe part of a null vector to vanish. The nonsingular matter
+block then forces its matter part to vanish. The remaining kernel is
+$\ker J$ and $K_\perp$ maps it isomorphically to the six torsion rows.
+These rows together with the spatial primaries are second class.
+Call the full second-class family $\chi$ and its bracket matrix $\Delta$.
+In the reduced frame $H_{\rm red}=H_0-\int u^A X_A$ up to a divergence.
+As $\dot X\eqw0$ for arbitrary $u$, the coefficients of their independent
+jets give $\{X_A,X_B\}_D\eqw0$. Thus the first-class families are obtained
+from the temporal momenta and $X_A$ by the projection
+\begin{equation}
+ \Phi(F)=F-\{F,\chi_m\}(\Delta^{-1})^{mn}\chi_n,\qquad
+ F\in\{\pi(u)_A,X_A\}.
+\end{equation}
+Repeated operator indices include spatial integration in the indicated order.
+
+\subsection{Number of degrees of freedom}
+The identities $\nabla R^{ab}=0$ and $\nabla T^a=R^a{}_b e^b$
+follow from the definitions. In the constrained theory $R=\lambda$
+and $T=-\tau$, so one cannot subtract the flatness identities of the
+pure topological theory from this set. We check independence on the
+chosen regular branch as follows.
+Let $N$ count configuration variables, $g$ discarded even coordinates,
+$d$ temporal directions and $m_s$ retained spatial matter coordinates.
+The gravitational fields contribute $24+24+16+36+36=136$ coordinates.
+The graph variables consist of $B,\lambda,\beta$ and the auxiliary
+matter variables. In the even sector
+\begin{align}
+ g&=36+36+24+0=96,\qquad d=10,\qquad m_s=0,\\
+ N&=g+18+12+m_s+d=136,\\
+ F&=2d=20,\qquad S=2g+24+m_s+2\cdot6=228,\\
+ n&=N-F-\tfrac12 S=136-20-\tfrac12(228)=\boxed{2}.
+\end{align}
+The following table counts independent even families on the reduced chart.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Family & First class & Second class\\
+\midrule
+Temporal momenta and $X_A$ & $2d$ & 0\\
+Graph equations and normal momenta & 0 & $2g$\\
+Spatial primaries and $T_\perp$ & 0 & $30+m_s+6$\\
+\midrule
+Total & $20$ & $228$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The $24$ arise from the coframe and its paired connection directions.
+The other six connection directions pair with $T_\perp$.
+The number of constraints $F+S$ must also equal $N+g+6+d$.
+For the odd sector put $s_0=8$, the number of odd scalar slots.
+Each has one three-form and one one-form, hence $N_o=9s_0=72$.
+The two graphs eliminate $8s_0$ odd coordinates and their conjugates.
+The invertible symmetric kinetic block contributes another $s_0$ rows.
+\begin{equation}
+ F_o=0,\qquad S_o=2(8s_0)+s_0=136,\qquad
+ n_o=N_o-\tfrac12 S_o=\boxed{4}.
+\end{equation}
+This is half the reduced odd phase dimension over the declared algebra.
+The even and odd counts are kept separate.
+\paragraph{Independent rank check.}
+Linearize the original Euler equations at the constant history above.
+Replace $\partial_i$ by $k_i$ on one slot and $-k_i$ on the other.
+Write the result as $C(k)v+H(k)q=0$, where $v=\dot q$ and $H$ here
+is the static Euler matrix. Start with an empty matrix $G$.
+For each left null vector $(a,b)$ of the vertical stack $(C;G)$
+append $aH$ to $G$ if independent. This is precisely elimination of
+$v$ from the Euler equations and the tangencies $Gv=0$.
+Repeat until the number of new rows is zero. At $k=(1,2,3)$ the check gives
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Parity & Primary & New rows by round & Rank & Nullity\\
+\midrule
+Even & 136 & 76, 30, 6, 0 & 228 & 20 \\
+Odd & 72 & 56, 8, 0 & 136 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two columns concern the paired bracket
+\begin{equation}
+ \begin{pmatrix} C(k)&sG(-k)^t\\G(k)&0\end{pmatrix},\qquad
+ s=-1\ \text{(even)},\quad s=+1\ \text{(odd)} .
+\end{equation}
+The number of independent rows agrees with the graph construction.
+The implicit solves linearize in both directions at this history.
+This check concerns the specified symbol. Extension to the nonlinear
+branch assumes constant local differential rank and the regularity
+conditions above. It does not classify singular coframes or exceptional symbols.
+
+\paragraph{Scope.} The ranks are local. We exclude boundary charges, global
+zero modes and strata on which the stated inverses fail. No extra reality
+or gauge condition is imposed in the count.
+\paragraph{Notation and reference.} The organization and the $P,S,\Phi,\chi$
+notation follow T.~Radenkovi\'c and M.~Vojinovi\'c,
+\emph{Gauge symmetry of the 3BF theory for a generic Lie 3-group},
+\href{https://arxiv.org/abs/2101.04049}{arXiv:2101.04049}, Sec.~III A--C.
+The constraints here are derived for the indicated constrained action.
+The topological degree count of the reference is not assumed.
+\par\smallskip\noindent{\footnotesize Input SHA-256\quad\texttt{fadd9212eef8f808831e87eab5e29c483255ed13028ca54e742f4c8059b3ae48}}
+\end{document}

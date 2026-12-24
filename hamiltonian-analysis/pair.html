@@ -1,0 +1,136 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canonical field pair · Hamiltonian Analysis</title>
+<link rel="stylesheet" href="gallery.css"><body><main>
+<nav><a href="../blog.html#hamiltonian-analysis">← Tijana Radenković · Blog</a> · <a href="index.html">Hamiltonian Analysis</a> · <a href="source.tar.gz">Source &amp; local calculator</a> · <a href="LICENSE.txt">GPL-3.0-or-later</a> · <a href="notices.txt">Credits</a> · <a href="references.html">References</a></nav>
+<h1>Canonical field pair</h1><strong>DoF · 1</strong><p>conditional · regular sector · general solver</p><p>Per parity, dim Γ = 2N − 2F − S and local DoF = dim Γ / 2. N counts configuration components, F and S independent first- and second-class constraints. Odd DoF is half the Grassmann dimension over the declared algebra. Keep the two sectors separate. No boundary or global modes are counted.</p><a href="pair.pdf">Read PDF</a> · <a download href="pair.input.json">Run input</a> · <a download href="pair.json">Calculation JSON</a> · <a download href="pair.tex">TeX report</a><p>Load the run input in the local calculator and select Run Hamiltonian analysis. Saved evidence and new solver jobs are independent.</p><p>Exact raw-action calculation on the recorded local regular sector. All nonzero chart conditions remain required. Singular sectors, boundary and global modes are outside this result. Generic local bulk QQ(D); exceptional symbols, boundary/global modes and singular/nonlinear sectors excluded Derived constraints in the recorded canonical frame of the count certificate. These equations are not relabelled as original-frame Dirac generations.</p><details><summary>Submitted input</summary><pre tabindex="0">{
+  &quot;mode&quot;: &quot;affine&quot;,
+  &quot;specification&quot;: {
+    &quot;name&quot;: &quot;Canonical field pair&quot;,
+    &quot;fields&quot;: [
+      &quot;q&quot;,
+      &quot;p&quot;
+    ],
+    &quot;velocities&quot;: [
+      &quot;vq&quot;,
+      &quot;vp&quot;
+    ],
+    &quot;spatial_coordinates&quot;: [
+      &quot;x&quot;
+    ],
+    &quot;parameters&quot;: [
+      &quot;m&quot;
+    ],
+    &quot;density&quot;: &quot;p*vq - (p**2 + D(q,x)**2 + m**2*q**2)/2&quot;
+  }
+}</pre></details><details open><summary>Hand check of the primary block</summary><pre tabindex="0">P₁ = π_q − p ≈ 0, P₂ = π_p ≈ 0. {P₁(x),P₂(y)} = −δ(x−y).
+H_c = ∫(p² + qₓ² + m²q²)/2 dx, H_T = H_c + ∫uᵃPₐ dx.
+Ṗ₁ ≈ qₓₓ − m²q − u² = 0, Ṗ₂ ≈ −p + u¹ = 0.
+The block [[0,−1],[1,0]] fixes both multipliers. N = 2, F = 0, S = 2.</pre></details><h2>Starting action and declarations</h2><div tabindex="0" class="formula"><math><mrow><mrow><mo>-</mo><mfrac><mrow><msup><mi>m</mi><mn>2</mn></msup><mo>⁢</mo><msup><mrow><mi>q</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow><mn>2</mn></mfrac></mrow><mo>+</mo><mrow><mi>vq</mi><mo>⁢</mo><mrow><mi>p</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></mrow><mo>-</mo><mrow><mfrac><msup><mrow><mi>p</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow><mn>2</mn></msup><mn>2</mn></mfrac></mrow><mo>-</mo><mrow><mfrac><msup><mrow><mo>(</mo><mrow><mfrac><mrow><mo>ⅆ</mo></mrow><mrow><mo>ⅆ</mo><mi>x</mi></mrow></mfrac><mrow><mi>q</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup><mn>2</mn></mfrac></mrow></mrow></math></div><details><summary>Starting action and declarations · available</summary><pre tabindex="0">The submitted Lagrangian or component density.
+-m**2*q(x)**2/2 + vq*p(x) - p(x)**2/2 - Derivative(q(x), x)**2/2</pre></details><h2>Time and spatial decomposition</h2><div tabindex="0" class="formula"><math><mrow><mi>ℒ</mi><mo>=</mo><mrow><msub><mi>ℒ</mi><mi>velocity</mi></msub><mo>+</mo><msub><mi>ℒ</mi><mi>0</mi></msub></mrow></mrow></math></div><div tabindex="0" class="formula"><math><mrow><msub><mi>ℒ</mi><mi>0</mi></msub><mo>=</mo><msub><mrow><mi>ℒ</mi><mo>|</mo></mrow><mrow><mrow><msub><mi>∂</mi><mi>0</mi></msub><msup><mi>q</mi><mi>A</mi></msup><mo>=</mo><mn>0</mn></mrow></mrow></msub></mrow></math></div><div tabindex="0" class="formula"><math><mrow><msub><mi>∂</mi><mi>μ</mi></msub><mo>=</mo><mrow><mo>(</mo><msub><mi>∂</mi><mi>0</mi></msub><mo>,</mo><msub><mi>∂</mi><mi>i</mi></msub><mo>)</mo></mrow></mrow></math></div><details><summary>Time and spatial decomposition · computed</summary><pre tabindex="0">Exact separation L=L_velocity+L_zero_velocity. Ordinary velocities are set to zero; spatial derivatives and temporal connection terms remain. This is not a gauge choice.
+Eq(L_velocity, vq*p(x))
+Eq(L_zero_velocity, -m**2*q(x)**2/2 - p(x)**2/2 - Derivative(q(x), x)**2/2)</pre></details><details><summary>Definitions and index conventions · not_applicable</summary><pre tabindex="0">No connection or curvature declaration was supplied; no curvature is inferred from field names.</pre></details><h2>First variation</h2><div tabindex="0" class="formula"><math><mrow><mrow><mi>δ</mi><mi>ℒ</mi></mrow><mo>=</mo><mrow><msub><mi>∑</mi><mi>J,A</mi></msub><mfrac><mrow><mi>∂</mi><mi>ℒ</mi></mrow><mrow><mi>∂</mi><mrow><mo>(</mo><msub><mi>∂</mi><mi>J</mi></msub><msup><mi>q</mi><mi>A</mi></msup><mo>)</mo></mrow></mrow></mfrac><mi>δ</mi><mrow><mo>(</mo><msub><mi>∂</mi><mi>J</mi></msub><msup><mi>q</mi><mi>A</mi></msup><mo>)</mo></mrow><mo>+</mo><msub><mrow><mi>π</mi><mrow><mo>(</mo><mi>q</mi><mo>)</mo></mrow></mrow><mi>A</mi></msub><mi>δ</mi><mrow><mo>(</mo><msub><mi>∂</mi><mi>0</mi></msub><msup><mi>q</mi><mi>A</mi></msup><mo>)</mo></mrow></mrow></mrow></math></div><details><summary>First variation · available</summary><pre tabindex="0">Exact local chain rule before integration by parts. Delta symbols denote independent variations of fields, velocities and spatial jets.
+Eq(delta_1, variation(q(x)))
+Eq(delta_2, variation(p(x)))
+Eq(delta_3, variation(vq))
+Eq(delta_4, variation(Derivative(q(x), x)))
+Eq(delta_L, -delta_1*m**2*q(x) + delta_2*(vq - p(x)) + delta_3*p(x) - delta_4*Derivative(q(x), x))</pre></details><h2>Derivation of canonical momenta</h2><div tabindex="0" class="formula"><math><mrow><msub><mrow><mi>π</mi><mrow><mo>(</mo><mi>q</mi><mo>)</mo></mrow></mrow><mi>A</mi></msub><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>ℒ</mi></mrow><mrow><mi>∂</mi><mrow><mo>(</mo><msub><mi>∂</mi><mi>0</mi></msub><msup><mi>q</mi><mi>A</mi></msup><mo>)</mo></mrow></mrow></mfrac></mrow></math></div><div tabindex="0" class="formula"><math><mrow><msub><mrow><mi>π</mi><mrow><mo>(</mo><mi>q</mi><mo>)</mo></mrow></mrow><mi>A</mi></msub><mo>=</mo><msub><mi>M</mi><mi>A</mi></msub></mrow></math></div><details><summary>Derivation of canonical momenta · available</summary><pre tabindex="0">Each momentum follows from differentiation with respect to the corresponding velocity.
+Eq(pi_q(x), Derivative(L, vq))
+Eq(pi_p(x), Derivative(L, vp))
+Eq(pi_q(x), p(x))
+Eq(pi_p(x), 0)</pre></details><h2>Primary constraints</h2><div tabindex="0" class="formula"><math><mrow><msubsup><mi>Φ</mi><mi>I</mi><mi>(1)</mi></msubsup><mo>=</mo><msubsup><mi>C</mi><mi>I</mi><mi>(1)</mi></msubsup><mo>≈</mo><mn>0</mn></mrow></math></div><details><summary>Primary constraints · available</summary><pre tabindex="0">Velocity-affine Legendre map; later classification is not inferred.
+Eq(phi_1, -p(x) + pi_q(x))
+Eq(phi_2, pi_p(x))</pre></details><h2>Canonical and total Hamiltonian</h2><div tabindex="0" class="formula"><math><mrow><msub><mi>ℋ</mi><mi>c</mi></msub><mo>=</mo><mrow><mo>−</mo><msub><mi>ℒ</mi><mi>0</mi></msub></mrow></mrow></math></div><div tabindex="0" class="formula"><math><mrow><msub><mi>H</mi><mi>T</mi></msub><mo>=</mo><mrow><msub><mi>H</mi><mi>c</mi></msub><mo>+</mo><mrow><mi>∫</mi><msup><mi>d</mi><mi>1</mi></msup><mi>x</mi></mrow><msup><mi>u</mi><mi>I</mi></msup><msub><mi>P</mi><mi>I</mi></msub></mrow></mrow></math></div><details><summary>Canonical and total Hamiltonian · available</summary><pre tabindex="0">The total Hamiltonian adds primary constraints with undetermined multipliers. Constructed directly from the displayed primary constraints in the unreduced frame.
+m**2*q(x)**2/2 + p(x)**2/2 + Derivative(q(x), x)**2/2
+m**2*q(x)**2/2 + (-p(x) + pi_q(x))*u_1(x) + p(x)**2/2 + pi_p(x)*u_2(x) + Derivative(q(x), x)**2/2</pre></details><details><summary>Constraint generations</summary><pre tabindex="0">[1] -p(x) + pi_q(x)   affine Legendre map
+[1] pi_p(x)   affine Legendre map</pre></details><details><summary>Generation Evidence</summary><pre tabindex="0">[
+  {
+    &quot;generation&quot;: 1,
+    &quot;stored_rows&quot;: 2,
+    &quot;scope&quot;: &quot;Original computed component rows&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;constraint&quot;: &quot;c1&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;affine Legendre map&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c2&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;affine Legendre map&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      }
+    ]
+  }
+]</pre></details><details><summary>Lineage</summary><pre tabindex="0">{
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;c1&quot;,
+      &quot;label&quot;: &quot;phi_1&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;affine Legendre map&quot;,
+      &quot;equation&quot;: {
+        &quot;text&quot;: &quot;-p(x) + pi_q(x)&quot;,
+        &quot;latex&quot;: &quot;- p{\\left(x \\right)} + \\pi_{q}{\\left(x\\right)}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mrow&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;mrow&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;&amp;#960;&lt;/mi&gt;&lt;mi&gt;q&lt;/mi&gt;&lt;/msub&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/mrow&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c2&quot;,
+      &quot;label&quot;: &quot;phi_2&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;affine Legendre map&quot;,
+      &quot;equation&quot;: {
+        &quot;text&quot;: &quot;pi_p(x)&quot;,
+        &quot;latex&quot;: &quot;\\pi_{p}{\\left(x\\right)}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;&amp;#960;&lt;/mi&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;/msub&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/mrow&gt;&quot;
+      }
+    }
+  ],
+  &quot;edges&quot;: [],
+  &quot;unresolved&quot;: [],
+  &quot;scope&quot;: &quot;Arrows follow exact recorded origins. Missing arrows do not certify closure.&quot;
+}</pre></details><details><summary>Consistency and later constraint generations · certified_equivalent_family</summary><pre tabindex="0">Derived constraints in the recorded canonical frame of the count certificate. These equations are not relabelled as original-frame Dirac generations.</pre></details><details><summary>Bianchi and Noether identities · not_recorded</summary><pre tabindex="0">This backend has not computed or stored this section; no missing derivation is inferred.</pre></details><details><summary>Poisson brackets · not_expanded</summary><pre tabindex="0">Closure and classification use the exact saved canonical block certificates. A full expanded Poisson matrix is not reconstructed by the web adapter.</pre></details><details><summary>First- and second-class classification · conditional</summary><pre tabindex="0">Exact raw-action calculation on the recorded local regular sector. All nonzero chart conditions remain required. Singular sectors, boundary and global modes are outside this result. Classification comes from the saved raw-action certificate; no legacy classification is substituted.
+Eq(F, 0)
+Eq(S, 2)</pre></details><details><summary>Relations between constraints and regularity · available</summary><pre tabindex="0">Identities and nonzero chart factors returned by the backend.</pre></details><details><summary>Independent counting and physical degrees of freedom · conditional</summary><pre tabindex="0">Exact raw-action calculation on the recorded local regular sector. All nonzero chart conditions remain required. Singular sectors, boundary and global modes are outside this result. Generic local bulk QQ(D); exceptional symbols, boundary/global modes and singular/nonlinear sectors excluded Raw rows and independent counts are distinct; identities are not counted as independent solely by their number.
+Eq(N_phys, -F + N_q - S/2)
+Eq(N_q, 2)
+Eq(F, 0)
+Eq(S, 2)
+Eq(N_phys, 1)</pre></details><details><summary>Recorded consistency rounds and termination · saved_phase_history</summary><pre tabindex="0">Saved raw-action computation phases, with exact proof boundaries. These phase names are not original Dirac generation labels. Exact raw-action calculation on the recorded local regular sector. All nonzero chart conditions remain required. Singular sectors, boundary and global modes are outside this result. Generic local bulk QQ(D); exceptional symbols, boundary/global modes and singular/nonlinear sectors excluded</pre></details><details><summary>Termination</summary><pre tabindex="0">{
+  &quot;status&quot;: &quot;verified_on_chart&quot;,
+  &quot;closed_on_chart&quot;: true,
+  &quot;unresolved_multiplier_system&quot;: false,
+  &quot;obstruction&quot;: null,
+  &quot;scope&quot;: &quot;Exact raw-action calculation on the recorded local regular sector. All nonzero chart conditions remain required. Singular sectors, boundary and global modes are outside this result.&quot;,
+  &quot;full_round_trace_recorded&quot;: false
+}</pre></details><details><summary>Certification</summary><pre tabindex="0">{
+  &quot;level&quot;: &quot;conditional&quot;,
+  &quot;scope&quot;: &quot;Exact raw-action calculation on the recorded local regular sector. All nonzero chart conditions remain required. Singular sectors, boundary and global modes are outside this result. Generic local bulk QQ(D); exceptional symbols, boundary/global modes and singular/nonlinear sectors excluded&quot;,
+  &quot;closure&quot;: &quot;verified_on_chart&quot;,
+  &quot;classification&quot;: &quot;available_in_backend_scope&quot;,
+  &quot;independence&quot;: &quot;conditional&quot;,
+  &quot;blockers&quot;: [],
+  &quot;budgets&quot;: {
+    &quot;max_columns&quot;: 8192,
+    &quot;max_rows&quot;: 160000,
+    &quot;support_rounds&quot;: 2,
+    &quot;use_projection_transport&quot;: true
+  },
+  &quot;global_modes_certified&quot;: false
+}</pre></details><details><summary>Counts</summary><pre tabindex="0">{
+  &quot;configuration&quot;: 2,
+  &quot;primary&quot;: 2,
+  &quot;secondary&quot;: null,
+  &quot;later&quot;: null,
+  &quot;first_class&quot;: 0,
+  &quot;second_class&quot;: 2,
+  &quot;degrees_of_freedom&quot;: &quot;1&quot;,
+  &quot;derived_equivalent&quot;: 0,
+  &quot;recorded_higher_rows&quot;: 0
+}</pre></details><footer><a href="source.tar.gz">Source &amp; local calculator</a> · <a href="LICENSE.txt">GPL-3.0-or-later</a> · <a href="notices.txt">Credits</a> · <a href="references.html">References</a></footer></main></body></html>

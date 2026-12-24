@@ -1,0 +1,77 @@
+# Third-Party Notices
+
+This project is licensed under `GPL-3.0-or-later`. The packages and services
+listed below are separate works and retain their own licenses. They are not
+relicensed by this project.
+
+No incorporated external program code was identified in the source review.
+The earlier BSD notice for this project's own code was replaced by the author’s
+GPL selection in commit 6e707cc. Dependencies are installed separately.
+
+## Embedded material
+
+`src/hamiltonian_analysis/data/indexed.zip` contains project-generated TeX
+and PDFs. The additional saved reports are in `data/gallery.zip` beside it.
+The PDFs embed subsets of Latin Modern (GUST Font License, based
+on LPPL, https://ctan.org/pkg/lm) and AMSFonts (EUFM, MSBM, SIL Open Font
+License 1.1, https://ctan.org/pkg/amsfonts). The additional TeX Live
+reports use Computer Modern (Knuth's font license, https://ctan.org/pkg/cm),
+the AMS Type 1 distributions and EC bitmap fonts (LPPL,
+https://ctan.org/pkg/ec). These are document embeddings.
+No standalone font software is distributed. The static export copies those
+documents unchanged. The other saved data are calculator inputs and outputs.
+
+## Runtime and optional dependencies
+
+| Component | Use | Upstream license | Upstream |
+| --- | --- | --- | --- |
+| SymPy | Symbolic mathematics | BSD-3-Clause (with any file-specific notices retained upstream) | https://github.com/sympy/sympy |
+| cloudpickle | Saved calculation serialization | BSD-3-Clause | https://github.com/cloudpipe/cloudpickle |
+| python-flint | Optional exact-arithmetic acceleration | MIT | https://github.com/flintlib/python-flint |
+| Streamlit | Optional user interface | Apache-2.0 | https://github.com/streamlit/streamlit |
+
+## Build, test, and continuous-integration tools
+
+| Component | Use | Upstream license | Upstream |
+| --- | --- | --- | --- |
+| setuptools | Build backend | MIT | https://github.com/pypa/setuptools |
+| pytest | Test framework | MIT | https://github.com/pytest-dev/pytest |
+| Ruff | Linting | MIT | https://github.com/astral-sh/ruff |
+| Playwright | Optional browser regression | Apache-2.0 | https://github.com/microsoft/playwright |
+| Chromium | Optional external test browser | BSD-3-Clause and component-specific terms | https://www.chromium.org/ |
+| actions/checkout | GitHub Actions checkout step | MIT | https://github.com/actions/checkout |
+| actions/setup-python | GitHub Actions Python setup | MIT | https://github.com/actions/setup-python |
+| actions/upload-artifact | GitHub Actions test-artifact upload | MIT | https://github.com/actions/upload-artifact |
+
+These tools are used to build, test, or operate the project; their source code
+is not incorporated into the distributed Python package.
+
+## Methodological comparisons
+
+The [annotated bibliography](src/hamiltonian_analysis/references.md) lists the
+related publications and software. These projects were considered for
+methodological comparison.
+
+- [HiGGS](https://github.com/wevbarker/HiGGS) supplies GPL v3. Its
+  xAct/HiGGS/HiGGS.m header permits GPL v2 or later.
+- [Hamilcar](https://github.com/wevbarker/Hamilcar) supplies GPL v3.
+- [BorderedFJReduction](https://github.com/echanlopez/BorderedFJReduction)
+  supplies the MIT license.
+
+The [full history comparison](docs/source_provenance.md) extends the earlier
+142-commit review. It found no evidence of incorporated code. The only shared
+complete file was the standard GPL license text. The short matching sequences
+were matrix entries and single-letter variable lists. The review records
+the revisions, limitations, individual findings and reproduction procedure.
+
+Scientific actions, equations, algorithms, and benchmark sources are cited in
+the relevant documentation and examples. Those citations do not indicate that
+software source code was copied.
+
+## Distribution note
+
+Dependency versions are specified by ranges and their transitive dependency
+sets may change. Before publishing a binary bundle, standalone executable, or
+container that redistributes dependency files, regenerate the dependency and
+license inventory and include every license and notice required by the exact
+versions being shipped.

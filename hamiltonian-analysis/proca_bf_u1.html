@@ -1,0 +1,896 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BF-Proca / U(1) · Hamiltonian Analysis</title>
+<link rel="stylesheet" href="gallery.css"><body><main>
+<nav><a href="../blog.html#hamiltonian-analysis">← Tijana Radenković · Blog</a> · <a href="index.html">Hamiltonian Analysis</a> · <a href="source.tar.gz">Source &amp; local calculator</a> · <a href="LICENSE.txt">GPL-3.0-or-later</a> · <a href="notices.txt">Credits</a> · <a href="references.html">References</a></nav>
+<h1>BF-Proca / U(1)</h1><strong>DoF · even 3 (dim Γ = 6)</strong><p>Explicit canonical reduction · fixed coframe</p><p>Per parity, dim Γ = 2N − 2F − S and local DoF = dim Γ / 2. N counts configuration components, F and S independent first- and second-class constraints. Odd DoF is half the Grassmann dimension over the declared algebra. Keep the two sectors separate. No boundary or global modes are counted.</p><a href="proca_bf_u1.pdf">Read PDF</a> · <a download href="proca_bf_u1.input.json">Run input</a> · <a download href="proca_bf_u1.json">Calculation JSON</a> · <a download href="proca_bf_u1.tex">TeX report</a><p>Load the run input in the local calculator and select Run Hamiltonian analysis. Saved evidence and new solver jobs are independent.</p><details open><summary>Regularity and count</summary><pre tabindex="0">Fixed Cartesian coframe, signature (-,+,+,+), g = 1. Ordered M and zeta components.
+Local bulk analysis with smooth fields and compactly supported variations. Arrays start at zero.
+No boundary charges or global modes. Require invertible kinetic and auxiliary changes.
+Full field-dependent Poisson operators. No linearization or fixed wave vector.
+Explicit canonical reduction of the declared action, independent of the progress of a fresh job.
+EVEN    n = 48    independent = 90    first class = 0    second class = 90
+Local DOF = (2n - 2F - S)/2 = (2*48 - 2*0 - 90)/2 = 3</pre></details><details><summary>Full component declaration</summary><pre tabindex="0">{
+  &quot;name&quot;: &quot;Abelian Proca field · full constrained BF action · g=1, m^2=1&quot;,
+  &quot;spatial_coordinates&quot;: [
+    &quot;x&quot;,
+    &quot;y&quot;,
+    &quot;z&quot;
+  ],
+  &quot;fields&quot;: [
+    &quot;A0_0&quot;,
+    &quot;A0_1&quot;,
+    &quot;A0_2&quot;,
+    &quot;A0_3&quot;,
+    &quot;B0_01&quot;,
+    &quot;B0_02&quot;,
+    &quot;B0_03&quot;,
+    &quot;B0_12&quot;,
+    &quot;B0_13&quot;,
+    &quot;B0_23&quot;,
+    &quot;lam0_01&quot;,
+    &quot;lam0_02&quot;,
+    &quot;lam0_03&quot;,
+    &quot;lam0_12&quot;,
+    &quot;lam0_13&quot;,
+    &quot;lam0_23&quot;,
+    &quot;M0_00&quot;,
+    &quot;M0_01&quot;,
+    &quot;M0_02&quot;,
+    &quot;M0_03&quot;,
+    &quot;M0_10&quot;,
+    &quot;M0_11&quot;,
+    &quot;M0_12&quot;,
+    &quot;M0_13&quot;,
+    &quot;M0_20&quot;,
+    &quot;M0_21&quot;,
+    &quot;M0_22&quot;,
+    &quot;M0_23&quot;,
+    &quot;M0_30&quot;,
+    &quot;M0_31&quot;,
+    &quot;M0_32&quot;,
+    &quot;M0_33&quot;,
+    &quot;zeta0_00&quot;,
+    &quot;zeta0_01&quot;,
+    &quot;zeta0_02&quot;,
+    &quot;zeta0_03&quot;,
+    &quot;zeta0_10&quot;,
+    &quot;zeta0_11&quot;,
+    &quot;zeta0_12&quot;,
+    &quot;zeta0_13&quot;,
+    &quot;zeta0_20&quot;,
+    &quot;zeta0_21&quot;,
+    &quot;zeta0_22&quot;,
+    &quot;zeta0_23&quot;,
+    &quot;zeta0_30&quot;,
+    &quot;zeta0_31&quot;,
+    &quot;zeta0_32&quot;,
+    &quot;zeta0_33&quot;
+  ],
+  &quot;velocities&quot;: [
+    &quot;v_A0_0&quot;,
+    &quot;v_A0_1&quot;,
+    &quot;v_A0_2&quot;,
+    &quot;v_A0_3&quot;,
+    &quot;v_B0_01&quot;,
+    &quot;v_B0_02&quot;,
+    &quot;v_B0_03&quot;,
+    &quot;v_B0_12&quot;,
+    &quot;v_B0_13&quot;,
+    &quot;v_B0_23&quot;,
+    &quot;v_lam0_01&quot;,
+    &quot;v_lam0_02&quot;,
+    &quot;v_lam0_03&quot;,
+    &quot;v_lam0_12&quot;,
+    &quot;v_lam0_13&quot;,
+    &quot;v_lam0_23&quot;,
+    &quot;v_M0_00&quot;,
+    &quot;v_M0_01&quot;,
+    &quot;v_M0_02&quot;,
+    &quot;v_M0_03&quot;,
+    &quot;v_M0_10&quot;,
+    &quot;v_M0_11&quot;,
+    &quot;v_M0_12&quot;,
+    &quot;v_M0_13&quot;,
+    &quot;v_M0_20&quot;,
+    &quot;v_M0_21&quot;,
+    &quot;v_M0_22&quot;,
+    &quot;v_M0_23&quot;,
+    &quot;v_M0_30&quot;,
+    &quot;v_M0_31&quot;,
+    &quot;v_M0_32&quot;,
+    &quot;v_M0_33&quot;,
+    &quot;v_zeta0_00&quot;,
+    &quot;v_zeta0_01&quot;,
+    &quot;v_zeta0_02&quot;,
+    &quot;v_zeta0_03&quot;,
+    &quot;v_zeta0_10&quot;,
+    &quot;v_zeta0_11&quot;,
+    &quot;v_zeta0_12&quot;,
+    &quot;v_zeta0_13&quot;,
+    &quot;v_zeta0_20&quot;,
+    &quot;v_zeta0_21&quot;,
+    &quot;v_zeta0_22&quot;,
+    &quot;v_zeta0_23&quot;,
+    &quot;v_zeta0_30&quot;,
+    &quot;v_zeta0_31&quot;,
+    &quot;v_zeta0_32&quot;,
+    &quot;v_zeta0_33&quot;
+  ],
+  &quot;parameters&quot;: [],
+  &quot;density&quot;: &quot;A0_0**2 - A0_1**2 - A0_2**2 - A0_3**2 + B0_01*lam0_23 - B0_01*D(A0_2, z) + B0_01*D(A0_3, y) - B0_02*lam0_13 + B0_02*D(A0_1, z) - B0_02*D(A0_3, x) + B0_03*lam0_12 - B0_03*D(A0_1, y) + B0_03*D(A0_2, x) + B0_12*lam0_03 + B0_12*v_A0_3 - B0_12*D(A0_0, z) - B0_13*lam0_02 - B0_13*v_A0_2 + B0_13*D(A0_0, y) + B0_23*lam0_01 + B0_23*v_A0_1 - B0_23*D(A0_0, x) + 24*M0_00*zeta0_00 - 12*M0_01*lam0_23 + 24*M0_01*zeta0_01 + 12*M0_02*lam0_13 + 24*M0_02*zeta0_02 - 12*M0_03*lam0_12 + 24*M0_03*zeta0_03 + 12*M0_10*lam0_23 + 24*M0_10*zeta0_10 + 24*M0_11*zeta0_11 - 12*M0_12*lam0_03 + 24*M0_12*zeta0_12 + 12*M0_13*lam0_02 + 24*M0_13*zeta0_13 - 12*M0_20*lam0_13 + 24*M0_20*zeta0_20 + 12*M0_21*lam0_03 + 24*M0_21*zeta0_21 + 24*M0_22*zeta0_22 - 12*M0_23*lam0_01 + 24*M0_23*zeta0_23 + 12*M0_30*lam0_12 + 24*M0_30*zeta0_30 - 12*M0_31*lam0_02 + 24*M0_31*zeta0_31 + 12*M0_32*lam0_01 + 24*M0_32*zeta0_32 + 24*M0_33*zeta0_33 - v_A0_1*zeta0_23 + v_A0_1*zeta0_32 + v_A0_2*zeta0_13 - v_A0_2*zeta0_31 - v_A0_3*zeta0_12 + v_A0_3*zeta0_21 - zeta0_01*D(A0_2, z) + zeta0_01*D(A0_3, y) + zeta0_02*D(A0_1, z) - zeta0_02*D(A0_3, x) - zeta0_03*D(A0_1, y) + zeta0_03*D(A0_2, x) + zeta0_10*D(A0_2, z) - zeta0_10*D(A0_3, y) + zeta0_12*D(A0_0, z) - zeta0_13*D(A0_0, y) - zeta0_20*D(A0_1, z) + zeta0_20*D(A0_3, x) - zeta0_21*D(A0_0, z) + zeta0_23*D(A0_0, x) + zeta0_30*D(A0_1, y) - zeta0_30*D(A0_2, x) + zeta0_31*D(A0_0, y) - zeta0_32*D(A0_0, x)&quot;
+}</pre></details><details><summary>Derivation / variation and primary brackets</summary><pre tabindex="0">1. Fix the variables before varying the action
+Use S = integral dt d^3x L. The component density in this document defines every sign and numerical factor. Each listed field is independent. A velocity is its time derivative, never an additional configuration field. Keep parameters fixed.
+The momentum table ties each field alias in L to its component and velocity. Coordinates x,y,z have spatial derivative labels 1,2,3. Write D(f,x) or Derivative(f,x) for the total x derivative. The label 0 denotes time. Products use *, powers use **, I^2 = -1. Matrix indices start at zero.
+When reconstructing forms use increasing index tuples. A permutation multiplies a component by its sign and a repeated slot gives zero. Do not insert another factorial into an already expanded density. For ordered zero-forms M and zeta retain both index orders.
+2. Recover the local Euler equations
+For each monomial c X1 ... Xr, vary one factor at a time, keeping multiplicities. Treat jets as independent during partial differentiation. Then integrate the variation of each derivative by parts. The boundary terms vanish for compactly supported variations.
+For an even component q, E_q = L_q - D_t L_v - sum_i D_i L_(D_i q).
+For example, varying f D_i q gives f D_i(delta q) = D_i(f delta q) - (D_i f) delta q. Also vary f if it depends on q. Expand D_i(fg) by the product rule before comparing terms.
+3. Perform the singular Legendre transform
+Collect the density as sum a_i(q) v_i - h(q,Dq). Check every second velocity derivative is zero. Hence the velocity equations do not determine v. Set P_i = p_i - a_i and take h = -L at v = 0. Check by restoring sum a_i v_i - h term by term.
+Use {q_i(x),p_j(y)} = delta_ij delta^3(x-y). In the even sector {p_i,a_j} = -(partial_i a_j) delta. Consequently C_ij = partial_i a_j - partial_j a_i. In HT keep the multipliers on the right.
+Worked component from this action. The coefficient of v_A0_1 is B0_23(x, y, z) - zeta0_23(x, y, z) + zeta0_32(x, y, z). The coefficient of v_B0_23 is zero.
+P[1] = p[1] - (B0_23(x, y, z) - zeta0_23(x, y, z) + zeta0_32(x, y, z)), P[9] = p[9]. Vary the first coefficient with respect to B0_23(x, y, z).
+{P[1],P[9]} = -d(B0_23(x, y, z) - zeta0_23(x, y, z) + zeta0_32(x, y, z))/d(B0_23(x, y, z)) delta = (-1) delta. The reversed even entry changes sign.
+4. Stabilize without setting an undetermined multiplier to zero
+First compute b = {P,Hc}. For an even field this is -delta Hc/delta q. The equations E = C v + b = 0 agree with primary preservation after v = u. Solve pivot rows for multipliers. Each left null vector l of C requires l b = 0.
+Retain only independent new equations. Differentiate them in time, including their spatial jets, and append the resulting equations for u. For Y(q,Dq), dot Y = Y_q u + Y_(D_i q) D_i u. On the constraint surface terms multiplying an existing zero row vanish.
+For a mixed bracket the last expression gives the operator {Y,P} acting on a test multiplier. For example {D_i q,p} acts by D_i on that multiplier. Reversing uses the negative formal adjoint for even rows. The adjoint of f D_i sends g to -D_i(f g), including the derivative of f.
+5. Count only after checking rank and tangency
+On a regular constraint surface take a nonsingular bracket minor for the second-class sector. Its rank is S. A null combination is first class only after checking closure. Each first-class constraint removes one phase coordinate and its gauge direction. Each second-class constraint removes one phase coordinate.
+Thus the reduced phase dimension is 2n - 2F - S. Divide by two for the local count. In graded calculations apply the count separately to each parity.</pre></details><details><summary>Derivation / fixed coframe</summary><pre tabindex="0">1. Recover the electric variables
+Use A_mu^a with color a. In the component names A0_1 denotes color 0, spatial slot 1. Take epsilon^123 = +1. For SU(2) take f^0_12 = +1 and extend by antisymmetry. U(1) has f = 0.
+F_ij^a = D_i A_j^a - D_j A_i^a + f^a_bc A_i^b A_j^c, where D_i here is the ordinary spatial derivative. Write nabla_i X = D_i X + [A_i,X].
+Collect dot A_1 in BF and the two ordered zeta terms. Its coefficient is B_23 - zeta_23 + zeta_32 = E^1. Solve for B_23. Cycle (1,2,3), reversing B_31 to -B_13 when required. Reinsert in the one-form. Only E^i dA_i survives.
+For 1 color component(s) the 3 pairs (p_A - E,p_E) have off-diagonal brackets -1 and +1. Eliminating them leaves canonical (A,E) and 41 auxiliary coordinates z with zero momenta.
+2. Reproduce the secondary equations and the inverse
+At fixed spatial A and E, differentiate each original coordinate with respect to z and then A_0. The columns give N. Check C N = 0. The unchanged coordinates supply an identity submatrix. The number of columns equals n - rank C.
+In the primary consistency equation multiply by -N^T. This gives S = -N^T b. Substitute B(E,z) including its spatial derivatives. The first auxiliary rows now have the form K z + h0. Find h0 by setting z = 0 and K by differentiating each row with respect to z.
+For instance z[0] = B0_01(x, y, z). Its stationary row before solving is -lam0_23(x, y, z) + Derivative(A0_2(x, y, z), z) - Derivative(A0_3(x, y, z), y) = 0.
+The first row of the inverse gives z[0] = (-(-1)) h0[8] + (-(-1/2)) h0[26] + (-(1/2)) h0[29].
+After substitution z[0] = Derivative(A0_2(x, y, z), z) - Derivative(A0_3(x, y, z), y). Reinsert this and the other rows in K z + h0. Every residual must vanish.
+To invert the bracket of (p_z,S_z), solve -K y = a, K x + D y = b in that order. This works even if D = {S_z,S_z} is differential. On p_z = 0 there is no p_z dz contribution to the reduced one-form.
+3. Derive the remaining dynamics
+After substitution collect squares. With j &gt; i the Hamiltonian density is E^2/4 + sum F_ij^2 + E^i nabla_i A_0 + sum A_i^2 - A_0^2.
+Integrating E^i nabla_i A_0 by parts gives -A_0 nabla_i E^i. Varying A_0 yields G = -delta H/delta A_0. Vary E to obtain dot A_i = E^i/2 + nabla_i A_0.
+Vary F_ij using delta F_ij = nabla_i delta A_j - nabla_j delta A_i. The magnetic part of dot E^j is 2 sum_i nabla_i F_ij. The temporal term adds [E^j,A_0].
+The mass term adds -2 A_j. Hence dot G = 2 u_0 - 2 div A. The double divergence of antisymmetric F vanishes. Therefore u_0 = div A.
+Solve G = 0 for A_0 = -div E/2. Completing the square in -A_0 div E - A_0^2 leaves +(div E)^2/4. The three spatial pairs remain unconstrained.</pre></details><details><summary>Action and Lagrangian density</summary><pre tabindex="0">Abelian Proca field · full constrained BF action · g=1, m^2=1
+SHA-256 of input = faec4d7cdb60c8ed0295423fce1fa88328496acad0b735a50f3995b1452bc74e
+spatial_coordinates[0] = x
+spatial_coordinates[1] = y
+spatial_coordinates[2] = z
+parameters = []
+L =
+A0_0**2 - A0_1**2 - A0_2**2 - A0_3**2 + B0_01*lam0_23 - B0_01*D(A0_2, z) + B0_01*D(A0_3, y) - B0_02*lam0_13 + B0_02*D(A0_1, z) - B0_02*D(A0_3, x) + B0_03*lam0_12 - B0_03*D(A0_1, y) + B0_03*D(A0_2, x) + B0_12*lam0_03 + B0_12*v_A0_3 - B0_12*D(A0_0, z) - B0_13*lam0_02 - B0_13*v_A0_2 + B0_13*D(A0_0, y) + B0_23*lam0_01 + B0_23*v_A0_1 - B0_23*D(A0_0, x) + 24*M0_00*zeta0_00 - 12*M0_01*lam0_23 + 24*M0_01*zeta0_01 + 12*M0_02*lam0_13 + 24*M0_02*zeta0_02 - 12*M0_03*lam0_12 + 24*M0_03*zeta0_03 + 12*M0_10*lam0_23 + 24*M0_10*zeta0_10 + 24*M0_11*zeta0_11 - 12*M0_12*lam0_03 + 24*M0_12*zeta0_12 + 12*M0_13*lam0_02 + 24*M0_13*zeta0_13 - 12*M0_20*lam0_13 + 24*M0_20*zeta0_20 + 12*M0_21*lam0_03 + 24*M0_21*zeta0_21 + 24*M0_22*zeta0_22 - 12*M0_23*lam0_01 + 24*M0_23*zeta0_23 + 12*M0_30*lam0_12 + 24*M0_30*zeta0_30 - 12*M0_31*lam0_02 + 24*M0_31*zeta0_31 + 12*M0_32*lam0_01 + 24*M0_32*zeta0_32 + 24*M0_33*zeta0_33 - v_A0_1*zeta0_23 + v_A0_1*zeta0_32 + v_A0_2*zeta0_13 - v_A0_2*zeta0_31 - v_A0_3*zeta0_12 + v_A0_3*zeta0_21 - zeta0_01*D(A0_2, z) + zeta0_01*D(A0_3, y) + zeta0_02*D(A0_1, z) - zeta0_02*D(A0_3, x) - zeta0_03*D(A0_1, y) + zeta0_03*D(A0_2, x) + zeta0_10*D(A0_2, z) - zeta0_10*D(A0_3, y) + zeta0_12*D(A0_0, z) - zeta0_13*D(A0_0, y) - zeta0_20*D(A0_1, z) + zeta0_20*D(A0_3, x) - zeta0_21*D(A0_0, z) + zeta0_23*D(A0_0, x) + zeta0_30*D(A0_1, y) - zeta0_30*D(A0_2, x) + zeta0_31*D(A0_0, y) - zeta0_32*D(A0_0, x)</pre></details><details><summary>Legendre map and primary constraints</summary><pre tabindex="0">a[i] = dL/dv[i] (right derivative for odd velocities). P[i] = p[i] - a[i].
+0   A0_0 = A0_0(x, y, z)    v = v_A0_0    P[0] = p[0] - (0)
+1   A0_1 = A0_1(x, y, z)    v = v_A0_1    P[1] = p[1] - (B0_23(x, y, z) - zeta0_23(x, y, z) + zeta0_32(x, y, z))
+2   A0_2 = A0_2(x, y, z)    v = v_A0_2    P[2] = p[2] - (-B0_13(x, y, z) + zeta0_13(x, y, z) - zeta0_31(x, y, z))
+3   A0_3 = A0_3(x, y, z)    v = v_A0_3    P[3] = p[3] - (B0_12(x, y, z) - zeta0_12(x, y, z) + zeta0_21(x, y, z))
+4   B0_01 = B0_01(x, y, z)    v = v_B0_01    P[4] = p[4] - (0)
+5   B0_02 = B0_02(x, y, z)    v = v_B0_02    P[5] = p[5] - (0)
+6   B0_03 = B0_03(x, y, z)    v = v_B0_03    P[6] = p[6] - (0)
+7   B0_12 = B0_12(x, y, z)    v = v_B0_12    P[7] = p[7] - (0)
+8   B0_13 = B0_13(x, y, z)    v = v_B0_13    P[8] = p[8] - (0)
+9   B0_23 = B0_23(x, y, z)    v = v_B0_23    P[9] = p[9] - (0)
+10   lam0_01 = lam0_01(x, y, z)    v = v_lam0_01    P[10] = p[10] - (0)
+11   lam0_02 = lam0_02(x, y, z)    v = v_lam0_02    P[11] = p[11] - (0)
+12   lam0_03 = lam0_03(x, y, z)    v = v_lam0_03    P[12] = p[12] - (0)
+13   lam0_12 = lam0_12(x, y, z)    v = v_lam0_12    P[13] = p[13] - (0)
+14   lam0_13 = lam0_13(x, y, z)    v = v_lam0_13    P[14] = p[14] - (0)
+15   lam0_23 = lam0_23(x, y, z)    v = v_lam0_23    P[15] = p[15] - (0)
+16   M0_00 = M0_00(x, y, z)    v = v_M0_00    P[16] = p[16] - (0)
+17   M0_01 = M0_01(x, y, z)    v = v_M0_01    P[17] = p[17] - (0)
+18   M0_02 = M0_02(x, y, z)    v = v_M0_02    P[18] = p[18] - (0)
+19   M0_03 = M0_03(x, y, z)    v = v_M0_03    P[19] = p[19] - (0)
+20   M0_10 = M0_10(x, y, z)    v = v_M0_10    P[20] = p[20] - (0)
+21   M0_11 = M0_11(x, y, z)    v = v_M0_11    P[21] = p[21] - (0)
+22   M0_12 = M0_12(x, y, z)    v = v_M0_12    P[22] = p[22] - (0)
+23   M0_13 = M0_13(x, y, z)    v = v_M0_13    P[23] = p[23] - (0)
+24   M0_20 = M0_20(x, y, z)    v = v_M0_20    P[24] = p[24] - (0)
+25   M0_21 = M0_21(x, y, z)    v = v_M0_21    P[25] = p[25] - (0)
+26   M0_22 = M0_22(x, y, z)    v = v_M0_22    P[26] = p[26] - (0)
+27   M0_23 = M0_23(x, y, z)    v = v_M0_23    P[27] = p[27] - (0)
+28   M0_30 = M0_30(x, y, z)    v = v_M0_30    P[28] = p[28] - (0)
+29   M0_31 = M0_31(x, y, z)    v = v_M0_31    P[29] = p[29] - (0)
+30   M0_32 = M0_32(x, y, z)    v = v_M0_32    P[30] = p[30] - (0)
+31   M0_33 = M0_33(x, y, z)    v = v_M0_33    P[31] = p[31] - (0)
+32   zeta0_00 = zeta0_00(x, y, z)    v = v_zeta0_00    P[32] = p[32] - (0)
+33   zeta0_01 = zeta0_01(x, y, z)    v = v_zeta0_01    P[33] = p[33] - (0)
+34   zeta0_02 = zeta0_02(x, y, z)    v = v_zeta0_02    P[34] = p[34] - (0)
+35   zeta0_03 = zeta0_03(x, y, z)    v = v_zeta0_03    P[35] = p[35] - (0)
+36   zeta0_10 = zeta0_10(x, y, z)    v = v_zeta0_10    P[36] = p[36] - (0)
+37   zeta0_11 = zeta0_11(x, y, z)    v = v_zeta0_11    P[37] = p[37] - (0)
+38   zeta0_12 = zeta0_12(x, y, z)    v = v_zeta0_12    P[38] = p[38] - (0)
+39   zeta0_13 = zeta0_13(x, y, z)    v = v_zeta0_13    P[39] = p[39] - (0)
+40   zeta0_20 = zeta0_20(x, y, z)    v = v_zeta0_20    P[40] = p[40] - (0)
+41   zeta0_21 = zeta0_21(x, y, z)    v = v_zeta0_21    P[41] = p[41] - (0)
+42   zeta0_22 = zeta0_22(x, y, z)    v = v_zeta0_22    P[42] = p[42] - (0)
+43   zeta0_23 = zeta0_23(x, y, z)    v = v_zeta0_23    P[43] = p[43] - (0)
+44   zeta0_30 = zeta0_30(x, y, z)    v = v_zeta0_30    P[44] = p[44] - (0)
+45   zeta0_31 = zeta0_31(x, y, z)    v = v_zeta0_31    P[45] = p[45] - (0)
+46   zeta0_32 = zeta0_32(x, y, z)    v = v_zeta0_32    P[46] = p[46] - (0)
+47   zeta0_33 = zeta0_33(x, y, z)    v = v_zeta0_33    P[47] = p[47] - (0)</pre></details><details><summary>Canonical and total Hamiltonians</summary><pre tabindex="0">Hc = integral h_c d^3x.  HT = Hc + integral sum_i P[i] u[i] d^3x (graded ordering).
+h_c = sum_i a[i] v[i] - L =
+-A0_0(x, y, z)**2 + A0_1(x, y, z)**2 + A0_2(x, y, z)**2 + A0_3(x, y, z)**2 - B0_01(x, y, z)*lam0_23(x, y, z) + B0_01(x, y, z)*Derivative(A0_2(x, y, z), z) - B0_01(x, y, z)*Derivative(A0_3(x, y, z), y) + B0_02(x, y, z)*lam0_13(x, y, z) - B0_02(x, y, z)*Derivative(A0_1(x, y, z), z) + B0_02(x, y, z)*Derivative(A0_3(x, y, z), x) - B0_03(x, y, z)*lam0_12(x, y, z) + B0_03(x, y, z)*Derivative(A0_1(x, y, z), y) - B0_03(x, y, z)*Derivative(A0_2(x, y, z), x) - B0_12(x, y, z)*lam0_03(x, y, z) + B0_12(x, y, z)*Derivative(A0_0(x, y, z), z) + B0_13(x, y, z)*lam0_02(x, y, z) - B0_13(x, y, z)*Derivative(A0_0(x, y, z), y) - B0_23(x, y, z)*lam0_01(x, y, z) + B0_23(x, y, z)*Derivative(A0_0(x, y, z), x) - 24*M0_00(x, y, z)*zeta0_00(x, y, z) + 12*M0_01(x, y, z)*lam0_23(x, y, z) - 24*M0_01(x, y, z)*zeta0_01(x, y, z) - 12*M0_02(x, y, z)*lam0_13(x, y, z) - 24*M0_02(x, y, z)*zeta0_02(x, y, z) + 12*M0_03(x, y, z)*lam0_12(x, y, z) - 24*M0_03(x, y, z)*zeta0_03(x, y, z) - 12*M0_10(x, y, z)*lam0_23(x, y, z) - 24*M0_10(x, y, z)*zeta0_10(x, y, z) - 24*M0_11(x, y, z)*zeta0_11(x, y, z) + 12*M0_12(x, y, z)*lam0_03(x, y, z) - 24*M0_12(x, y, z)*zeta0_12(x, y, z) - 12*M0_13(x, y, z)*lam0_02(x, y, z) - 24*M0_13(x, y, z)*zeta0_13(x, y, z) + 12*M0_20(x, y, z)*lam0_13(x, y, z) - 24*M0_20(x, y, z)*zeta0_20(x, y, z) - 12*M0_21(x, y, z)*lam0_03(x, y, z) - 24*M0_21(x, y, z)*zeta0_21(x, y, z) - 24*M0_22(x, y, z)*zeta0_22(x, y, z) + 12*M0_23(x, y, z)*lam0_01(x, y, z) - 24*M0_23(x, y, z)*zeta0_23(x, y, z) - 12*M0_30(x, y, z)*lam0_12(x, y, z) - 24*M0_30(x, y, z)*zeta0_30(x, y, z) + 12*M0_31(x, y, z)*lam0_02(x, y, z) - 24*M0_31(x, y, z)*zeta0_31(x, y, z) - 12*M0_32(x, y, z)*lam0_01(x, y, z) - 24*M0_32(x, y, z)*zeta0_32(x, y, z) - 24*M0_33(x, y, z)*zeta0_33(x, y, z) + zeta0_01(x, y, z)*Derivative(A0_2(x, y, z), z) - zeta0_01(x, y, z)*Derivative(A0_3(x, y, z), y) - zeta0_02(x, y, z)*Derivative(A0_1(x, y, z), z) + zeta0_02(x, y, z)*Derivative(A0_3(x, y, z), x) + zeta0_03(x, y, z)*Derivative(A0_1(x, y, z), y) - zeta0_03(x, y, z)*Derivative(A0_2(x, y, z), x) - zeta0_10(x, y, z)*Derivative(A0_2(x, y, z), z) + zeta0_10(x, y, z)*Derivative(A0_3(x, y, z), y) - zeta0_12(x, y, z)*Derivative(A0_0(x, y, z), z) + zeta0_13(x, y, z)*Derivative(A0_0(x, y, z), y) + zeta0_20(x, y, z)*Derivative(A0_1(x, y, z), z) - zeta0_20(x, y, z)*Derivative(A0_3(x, y, z), x) + zeta0_21(x, y, z)*Derivative(A0_0(x, y, z), z) - zeta0_23(x, y, z)*Derivative(A0_0(x, y, z), x) - zeta0_30(x, y, z)*Derivative(A0_1(x, y, z), y) + zeta0_30(x, y, z)*Derivative(A0_2(x, y, z), x) - zeta0_31(x, y, z)*Derivative(A0_0(x, y, z), y) + zeta0_32(x, y, z)*Derivative(A0_0(x, y, z), x)</pre></details><details><summary>Primary Poisson brackets</summary><pre tabindex="0">{q_i(x),p_j(y)} = delta_ij delta(x-y). Both {q,q} and {p,p} vanish.
+{A,B} = -(-1)^(parity(A) parity(B)) {B,A}. Write e_i for the parity of q_i.
+C[i,j] = (-1)^e_i d_L a[j]/dq_i - d_R a[i]/dq_j.
+C[i,j] = coefficient of delta(x-y). Omitted entries vanish.
+{P[9](x), P[1](y)} = (1) delta(x-y)
+{P[1](x), P[9](y)} = (-1) delta(x-y)
+{P[1](x), P[43](y)} = (1) delta(x-y)
+{P[1](x), P[46](y)} = (-1) delta(x-y)
+{P[43](x), P[1](y)} = (-1) delta(x-y)
+{P[46](x), P[1](y)} = (1) delta(x-y)
+{P[8](x), P[2](y)} = (-1) delta(x-y)
+{P[2](x), P[8](y)} = (1) delta(x-y)
+{P[2](x), P[45](y)} = (1) delta(x-y)
+{P[2](x), P[39](y)} = (-1) delta(x-y)
+{P[45](x), P[2](y)} = (-1) delta(x-y)
+{P[39](x), P[2](y)} = (1) delta(x-y)
+{P[41](x), P[3](y)} = (1) delta(x-y)
+{P[3](x), P[41](y)} = (-1) delta(x-y)
+{P[3](x), P[7](y)} = (-1) delta(x-y)
+{P[3](x), P[38](y)} = (1) delta(x-y)
+{P[7](x), P[3](y)} = (1) delta(x-y)
+{P[38](x), P[3](y)} = (-1) delta(x-y)</pre></details><details><summary>Hamiltonian brackets and consistency</summary><pre tabindex="0">Preserve P on the primary surface by solving b + C u = 0 in graded order.
+b[i] = -(-1)^e_i sum_alpha (-D)^alpha d_L h_c / d(D_alpha q_i).
+Spatial derivatives have been integrated by parts.
+b[0] = {P[0], Hc} = 2*A0_0(x, y, z) + Derivative(B0_12(x, y, z), z) - Derivative(B0_13(x, y, z), y) + Derivative(B0_23(x, y, z), x) - Derivative(zeta0_12(x, y, z), z) + Derivative(zeta0_13(x, y, z), y) + Derivative(zeta0_21(x, y, z), z) - Derivative(zeta0_23(x, y, z), x) - Derivative(zeta0_31(x, y, z), y) + Derivative(zeta0_32(x, y, z), x)
+b[1] = {P[1], Hc} = -2*A0_1(x, y, z) - Derivative(B0_02(x, y, z), z) + Derivative(B0_03(x, y, z), y) - Derivative(zeta0_02(x, y, z), z) + Derivative(zeta0_03(x, y, z), y) + Derivative(zeta0_20(x, y, z), z) - Derivative(zeta0_30(x, y, z), y)
+b[2] = {P[2], Hc} = -2*A0_2(x, y, z) + Derivative(B0_01(x, y, z), z) - Derivative(B0_03(x, y, z), x) + Derivative(zeta0_01(x, y, z), z) - Derivative(zeta0_03(x, y, z), x) - Derivative(zeta0_10(x, y, z), z) + Derivative(zeta0_30(x, y, z), x)
+b[3] = {P[3], Hc} = -2*A0_3(x, y, z) - Derivative(B0_01(x, y, z), y) + Derivative(B0_02(x, y, z), x) - Derivative(zeta0_01(x, y, z), y) + Derivative(zeta0_02(x, y, z), x) + Derivative(zeta0_10(x, y, z), y) - Derivative(zeta0_20(x, y, z), x)
+b[4] = {P[4], Hc} = lam0_23(x, y, z) - Derivative(A0_2(x, y, z), z) + Derivative(A0_3(x, y, z), y)
+b[5] = {P[5], Hc} = -lam0_13(x, y, z) + Derivative(A0_1(x, y, z), z) - Derivative(A0_3(x, y, z), x)
+b[6] = {P[6], Hc} = lam0_12(x, y, z) - Derivative(A0_1(x, y, z), y) + Derivative(A0_2(x, y, z), x)
+b[7] = {P[7], Hc} = lam0_03(x, y, z) - Derivative(A0_0(x, y, z), z)
+b[8] = {P[8], Hc} = -lam0_02(x, y, z) + Derivative(A0_0(x, y, z), y)
+b[9] = {P[9], Hc} = lam0_01(x, y, z) - Derivative(A0_0(x, y, z), x)
+b[10] = {P[10], Hc} = B0_23(x, y, z) - 12*M0_23(x, y, z) + 12*M0_32(x, y, z)
+b[11] = {P[11], Hc} = -B0_13(x, y, z) + 12*M0_13(x, y, z) - 12*M0_31(x, y, z)
+b[12] = {P[12], Hc} = B0_12(x, y, z) - 12*M0_12(x, y, z) + 12*M0_21(x, y, z)
+b[13] = {P[13], Hc} = B0_03(x, y, z) - 12*M0_03(x, y, z) + 12*M0_30(x, y, z)
+b[14] = {P[14], Hc} = -B0_02(x, y, z) + 12*M0_02(x, y, z) - 12*M0_20(x, y, z)
+b[15] = {P[15], Hc} = B0_01(x, y, z) - 12*M0_01(x, y, z) + 12*M0_10(x, y, z)
+b[16] = {P[16], Hc} = 24*zeta0_00(x, y, z)
+b[17] = {P[17], Hc} = -12*lam0_23(x, y, z) + 24*zeta0_01(x, y, z)
+b[18] = {P[18], Hc} = 12*lam0_13(x, y, z) + 24*zeta0_02(x, y, z)
+b[19] = {P[19], Hc} = -12*lam0_12(x, y, z) + 24*zeta0_03(x, y, z)
+b[20] = {P[20], Hc} = 12*lam0_23(x, y, z) + 24*zeta0_10(x, y, z)
+b[21] = {P[21], Hc} = 24*zeta0_11(x, y, z)
+b[22] = {P[22], Hc} = -12*lam0_03(x, y, z) + 24*zeta0_12(x, y, z)
+b[23] = {P[23], Hc} = 12*lam0_02(x, y, z) + 24*zeta0_13(x, y, z)
+b[24] = {P[24], Hc} = -12*lam0_13(x, y, z) + 24*zeta0_20(x, y, z)
+b[25] = {P[25], Hc} = 12*lam0_03(x, y, z) + 24*zeta0_21(x, y, z)
+b[26] = {P[26], Hc} = 24*zeta0_22(x, y, z)
+b[27] = {P[27], Hc} = -12*lam0_01(x, y, z) + 24*zeta0_23(x, y, z)
+b[28] = {P[28], Hc} = 12*lam0_12(x, y, z) + 24*zeta0_30(x, y, z)
+b[29] = {P[29], Hc} = -12*lam0_02(x, y, z) + 24*zeta0_31(x, y, z)
+b[30] = {P[30], Hc} = 12*lam0_01(x, y, z) + 24*zeta0_32(x, y, z)
+b[31] = {P[31], Hc} = 24*zeta0_33(x, y, z)
+b[32] = {P[32], Hc} = 24*M0_00(x, y, z)
+b[33] = {P[33], Hc} = 24*M0_01(x, y, z) - Derivative(A0_2(x, y, z), z) + Derivative(A0_3(x, y, z), y)
+b[34] = {P[34], Hc} = 24*M0_02(x, y, z) + Derivative(A0_1(x, y, z), z) - Derivative(A0_3(x, y, z), x)
+b[35] = {P[35], Hc} = 24*M0_03(x, y, z) - Derivative(A0_1(x, y, z), y) + Derivative(A0_2(x, y, z), x)
+b[36] = {P[36], Hc} = 24*M0_10(x, y, z) + Derivative(A0_2(x, y, z), z) - Derivative(A0_3(x, y, z), y)
+b[37] = {P[37], Hc} = 24*M0_11(x, y, z)
+b[38] = {P[38], Hc} = 24*M0_12(x, y, z) + Derivative(A0_0(x, y, z), z)
+b[39] = {P[39], Hc} = 24*M0_13(x, y, z) - Derivative(A0_0(x, y, z), y)
+b[40] = {P[40], Hc} = 24*M0_20(x, y, z) - Derivative(A0_1(x, y, z), z) + Derivative(A0_3(x, y, z), x)
+b[41] = {P[41], Hc} = 24*M0_21(x, y, z) - Derivative(A0_0(x, y, z), z)
+b[42] = {P[42], Hc} = 24*M0_22(x, y, z)
+b[43] = {P[43], Hc} = 24*M0_23(x, y, z) + Derivative(A0_0(x, y, z), x)
+b[44] = {P[44], Hc} = 24*M0_30(x, y, z) + Derivative(A0_1(x, y, z), y) - Derivative(A0_2(x, y, z), x)
+b[45] = {P[45], Hc} = 24*M0_31(x, y, z) + Derivative(A0_0(x, y, z), y)
+b[46] = {P[46], Hc} = 24*M0_32(x, y, z) - Derivative(A0_0(x, y, z), x)
+b[47] = {P[47], Hc} = 24*M0_33(x, y, z)</pre></details><details><summary>Primary kernel and secondary constraints</summary><pre tabindex="0">rank C = 6. The columns of N span ker C, dimension 42.
+Replace spatial B components by E = dL/d(dot A). The kinetic term becomes E dot A.
+det(dB/dE) = 1. N differentiates this change at fixed spatial A and E.
+change[B0_12(x, y, z)] = E0_3(x, y, z) + zeta0_12(x, y, z) - zeta0_21(x, y, z)
+change[B0_13(x, y, z)] = -E0_2(x, y, z) + zeta0_13(x, y, z) - zeta0_31(x, y, z)
+change[B0_23(x, y, z)] = E0_1(x, y, z) + zeta0_23(x, y, z) - zeta0_32(x, y, z)
+N triples = [field, null direction, coefficient]. Auxiliary columns precede temporal ones.
+N[0] = [0, 41, &#x27;1&#x27;]
+N[1] = [4, 0, &#x27;1&#x27;]
+N[2] = [5, 1, &#x27;1&#x27;]
+N[3] = [6, 2, &#x27;1&#x27;]
+N[4] = [7, 31, &#x27;1&#x27;]
+N[5] = [7, 34, &#x27;-1&#x27;]
+N[6] = [8, 32, &#x27;1&#x27;]
+N[7] = [8, 38, &#x27;-1&#x27;]
+N[8] = [9, 36, &#x27;1&#x27;]
+N[9] = [9, 39, &#x27;-1&#x27;]
+N[10] = [10, 3, &#x27;1&#x27;]
+N[11] = [11, 4, &#x27;1&#x27;]
+N[12] = [12, 5, &#x27;1&#x27;]
+N[13] = [13, 6, &#x27;1&#x27;]
+N[14] = [14, 7, &#x27;1&#x27;]
+N[15] = [15, 8, &#x27;1&#x27;]
+N[16] = [16, 9, &#x27;1&#x27;]
+N[17] = [17, 10, &#x27;1&#x27;]
+N[18] = [18, 11, &#x27;1&#x27;]
+N[19] = [19, 12, &#x27;1&#x27;]
+N[20] = [20, 13, &#x27;1&#x27;]
+N[21] = [21, 14, &#x27;1&#x27;]
+N[22] = [22, 15, &#x27;1&#x27;]
+N[23] = [23, 16, &#x27;1&#x27;]
+N[24] = [24, 17, &#x27;1&#x27;]
+N[25] = [25, 18, &#x27;1&#x27;]
+N[26] = [26, 19, &#x27;1&#x27;]
+N[27] = [27, 20, &#x27;1&#x27;]
+N[28] = [28, 21, &#x27;1&#x27;]
+N[29] = [29, 22, &#x27;1&#x27;]
+N[30] = [30, 23, &#x27;1&#x27;]
+N[31] = [31, 24, &#x27;1&#x27;]
+N[32] = [32, 25, &#x27;1&#x27;]
+N[33] = [33, 26, &#x27;1&#x27;]
+N[34] = [34, 27, &#x27;1&#x27;]
+N[35] = [35, 28, &#x27;1&#x27;]
+N[36] = [36, 29, &#x27;1&#x27;]
+N[37] = [37, 30, &#x27;1&#x27;]
+N[38] = [38, 31, &#x27;1&#x27;]
+N[39] = [39, 32, &#x27;1&#x27;]
+N[40] = [40, 33, &#x27;1&#x27;]
+N[41] = [41, 34, &#x27;1&#x27;]
+N[42] = [42, 35, &#x27;1&#x27;]
+N[43] = [43, 36, &#x27;1&#x27;]
+N[44] = [44, 37, &#x27;1&#x27;]
+N[45] = [45, 38, &#x27;1&#x27;]
+N[46] = [46, 39, &#x27;1&#x27;]
+N[47] = [47, 40, &#x27;1&#x27;]
+S = -N^T b = 0 follows from b + C u = 0. Components below use original fields.
+S[0] = -lam0_23(x, y, z) + Derivative(A0_2(x, y, z), z) - Derivative(A0_3(x, y, z), y)
+S[1] = lam0_13(x, y, z) - Derivative(A0_1(x, y, z), z) + Derivative(A0_3(x, y, z), x)
+S[2] = -lam0_12(x, y, z) + Derivative(A0_1(x, y, z), y) - Derivative(A0_2(x, y, z), x)
+S[3] = -B0_23(x, y, z) + 12*M0_23(x, y, z) - 12*M0_32(x, y, z)
+S[4] = B0_13(x, y, z) - 12*M0_13(x, y, z) + 12*M0_31(x, y, z)
+S[5] = -B0_12(x, y, z) + 12*M0_12(x, y, z) - 12*M0_21(x, y, z)
+S[6] = -B0_03(x, y, z) + 12*M0_03(x, y, z) - 12*M0_30(x, y, z)
+S[7] = B0_02(x, y, z) - 12*M0_02(x, y, z) + 12*M0_20(x, y, z)
+S[8] = -B0_01(x, y, z) + 12*M0_01(x, y, z) - 12*M0_10(x, y, z)
+S[9] = -24*zeta0_00(x, y, z)
+S[10] = 12*lam0_23(x, y, z) - 24*zeta0_01(x, y, z)
+S[11] = -12*lam0_13(x, y, z) - 24*zeta0_02(x, y, z)
+S[12] = 12*lam0_12(x, y, z) - 24*zeta0_03(x, y, z)
+S[13] = -12*lam0_23(x, y, z) - 24*zeta0_10(x, y, z)
+S[14] = -24*zeta0_11(x, y, z)
+S[15] = 12*lam0_03(x, y, z) - 24*zeta0_12(x, y, z)
+S[16] = -12*lam0_02(x, y, z) - 24*zeta0_13(x, y, z)
+S[17] = 12*lam0_13(x, y, z) - 24*zeta0_20(x, y, z)
+S[18] = -12*lam0_03(x, y, z) - 24*zeta0_21(x, y, z)
+S[19] = -24*zeta0_22(x, y, z)
+S[20] = 12*lam0_01(x, y, z) - 24*zeta0_23(x, y, z)
+S[21] = -12*lam0_12(x, y, z) - 24*zeta0_30(x, y, z)
+S[22] = 12*lam0_02(x, y, z) - 24*zeta0_31(x, y, z)
+S[23] = -12*lam0_01(x, y, z) - 24*zeta0_32(x, y, z)
+S[24] = -24*zeta0_33(x, y, z)
+S[25] = -24*M0_00(x, y, z)
+S[26] = -24*M0_01(x, y, z) + Derivative(A0_2(x, y, z), z) - Derivative(A0_3(x, y, z), y)
+S[27] = -24*M0_02(x, y, z) - Derivative(A0_1(x, y, z), z) + Derivative(A0_3(x, y, z), x)
+S[28] = -24*M0_03(x, y, z) + Derivative(A0_1(x, y, z), y) - Derivative(A0_2(x, y, z), x)
+S[29] = -24*M0_10(x, y, z) - Derivative(A0_2(x, y, z), z) + Derivative(A0_3(x, y, z), y)
+S[30] = -24*M0_11(x, y, z)
+S[31] = -24*M0_12(x, y, z) - lam0_03(x, y, z)
+S[32] = -24*M0_13(x, y, z) + lam0_02(x, y, z)
+S[33] = -24*M0_20(x, y, z) + Derivative(A0_1(x, y, z), z) - Derivative(A0_3(x, y, z), x)
+S[34] = -24*M0_21(x, y, z) + lam0_03(x, y, z)
+S[35] = -24*M0_22(x, y, z)
+S[36] = -24*M0_23(x, y, z) - lam0_01(x, y, z)
+S[37] = -24*M0_30(x, y, z) - Derivative(A0_1(x, y, z), y) + Derivative(A0_2(x, y, z), x)
+S[38] = -24*M0_31(x, y, z) - lam0_02(x, y, z)
+S[39] = -24*M0_32(x, y, z) + lam0_01(x, y, z)
+S[40] = -24*M0_33(x, y, z)
+S[41] = -2*A0_0(x, y, z) - Derivative(B0_12(x, y, z), z) + Derivative(B0_13(x, y, z), y) - Derivative(B0_23(x, y, z), x) + Derivative(zeta0_12(x, y, z), z) - Derivative(zeta0_13(x, y, z), y) - Derivative(zeta0_21(x, y, z), z) + Derivative(zeta0_23(x, y, z), x) + Derivative(zeta0_31(x, y, z), y) - Derivative(zeta0_32(x, y, z), x)</pre></details><details><summary>Auxiliary equations and canonical reduction</summary><pre tabindex="0">The first 41 secondary equations are dH/dz = 0 in the new coordinates.
+Constant Hessian K = d^2H/dz^2, dimension 41, determinant = 1174491077316531621708781808303195642929348608.
+z = -K^-1 (dH/dz at z = 0). All stationarity residuals vanish after substitution.
+The z momenta pair with these equations. Their preservation fixes dot z by the chain rule.
+z[B0_01(x, y, z)] = Derivative(A0_2(x, y, z), z) - Derivative(A0_3(x, y, z), y)
+z[B0_02(x, y, z)] = -Derivative(A0_1(x, y, z), z) + Derivative(A0_3(x, y, z), x)
+z[B0_03(x, y, z)] = Derivative(A0_1(x, y, z), y) - Derivative(A0_2(x, y, z), x)
+z[lam0_01(x, y, z)] = -E0_1(x, y, z)/2
+z[lam0_02(x, y, z)] = -E0_2(x, y, z)/2
+z[lam0_03(x, y, z)] = -E0_3(x, y, z)/2
+z[lam0_12(x, y, z)] = Derivative(A0_1(x, y, z), y) - Derivative(A0_2(x, y, z), x)
+z[lam0_13(x, y, z)] = Derivative(A0_1(x, y, z), z) - Derivative(A0_3(x, y, z), x)
+z[lam0_23(x, y, z)] = Derivative(A0_2(x, y, z), z) - Derivative(A0_3(x, y, z), y)
+z[M0_00(x, y, z)] = 0
+z[M0_01(x, y, z)] = Derivative(A0_2(x, y, z), z)/24 - Derivative(A0_3(x, y, z), y)/24
+z[M0_02(x, y, z)] = -Derivative(A0_1(x, y, z), z)/24 + Derivative(A0_3(x, y, z), x)/24
+z[M0_03(x, y, z)] = Derivative(A0_1(x, y, z), y)/24 - Derivative(A0_2(x, y, z), x)/24
+z[M0_10(x, y, z)] = -Derivative(A0_2(x, y, z), z)/24 + Derivative(A0_3(x, y, z), y)/24
+z[M0_11(x, y, z)] = 0
+z[M0_12(x, y, z)] = E0_3(x, y, z)/48
+z[M0_13(x, y, z)] = -E0_2(x, y, z)/48
+z[M0_20(x, y, z)] = Derivative(A0_1(x, y, z), z)/24 - Derivative(A0_3(x, y, z), x)/24
+z[M0_21(x, y, z)] = -E0_3(x, y, z)/48
+z[M0_22(x, y, z)] = 0
+z[M0_23(x, y, z)] = E0_1(x, y, z)/48
+z[M0_30(x, y, z)] = -Derivative(A0_1(x, y, z), y)/24 + Derivative(A0_2(x, y, z), x)/24
+z[M0_31(x, y, z)] = E0_2(x, y, z)/48
+z[M0_32(x, y, z)] = -E0_1(x, y, z)/48
+z[M0_33(x, y, z)] = 0
+z[zeta0_00(x, y, z)] = 0
+z[zeta0_01(x, y, z)] = Derivative(A0_2(x, y, z), z)/2 - Derivative(A0_3(x, y, z), y)/2
+z[zeta0_02(x, y, z)] = -Derivative(A0_1(x, y, z), z)/2 + Derivative(A0_3(x, y, z), x)/2
+z[zeta0_03(x, y, z)] = Derivative(A0_1(x, y, z), y)/2 - Derivative(A0_2(x, y, z), x)/2
+z[zeta0_10(x, y, z)] = -Derivative(A0_2(x, y, z), z)/2 + Derivative(A0_3(x, y, z), y)/2
+z[zeta0_11(x, y, z)] = 0
+z[zeta0_12(x, y, z)] = -E0_3(x, y, z)/4
+z[zeta0_13(x, y, z)] = E0_2(x, y, z)/4
+z[zeta0_20(x, y, z)] = Derivative(A0_1(x, y, z), z)/2 - Derivative(A0_3(x, y, z), x)/2
+z[zeta0_21(x, y, z)] = E0_3(x, y, z)/4
+z[zeta0_22(x, y, z)] = 0
+z[zeta0_23(x, y, z)] = -E0_1(x, y, z)/4
+z[zeta0_30(x, y, z)] = -Derivative(A0_1(x, y, z), y)/2 + Derivative(A0_2(x, y, z), x)/2
+z[zeta0_31(x, y, z)] = -E0_2(x, y, z)/4
+z[zeta0_32(x, y, z)] = E0_1(x, y, z)/4
+z[zeta0_33(x, y, z)] = 0
+After eliminating the kinetic pairs and z, {A_i^a,E_b^j}_D = delta_i^j delta_b^a delta(x-y).
+Reduced Hamiltonian density =
+-A0_0(x, y, z)**2 + A0_1(x, y, z)**2 + A0_2(x, y, z)**2 + A0_3(x, y, z)**2 + E0_1(x, y, z)**2/4 + E0_1(x, y, z)*Derivative(A0_0(x, y, z), x) + E0_2(x, y, z)**2/4 + E0_2(x, y, z)*Derivative(A0_0(x, y, z), y) + E0_3(x, y, z)**2/4 + E0_3(x, y, z)*Derivative(A0_0(x, y, z), z) + Derivative(A0_1(x, y, z), y)**2 - 2*Derivative(A0_1(x, y, z), y)*Derivative(A0_2(x, y, z), x) + Derivative(A0_1(x, y, z), z)**2 - 2*Derivative(A0_1(x, y, z), z)*Derivative(A0_3(x, y, z), x) + Derivative(A0_2(x, y, z), x)**2 + Derivative(A0_2(x, y, z), z)**2 - 2*Derivative(A0_2(x, y, z), z)*Derivative(A0_3(x, y, z), y) + Derivative(A0_3(x, y, z), x)**2 + Derivative(A0_3(x, y, z), y)**2</pre></details><details><summary>Temporal equations and stabilization</summary><pre tabindex="0">G = -delta H_red/delta A_0. The temporal momentum is primary in this reduced basis.
+G[0] = 2*A0_0(x, y, z) + Derivative(E0_1(x, y, z), x) + Derivative(E0_2(x, y, z), y) + Derivative(E0_3(x, y, z), z)
+T = dG/dA_0 = Matrix([[2]]). Thus {p_0^a,G_b} = -T_ba delta(x-y).
+Hamilton equations for the spatial pairs give the following time derivatives.
+dot[A0_1(x, y, z)] = E0_1(x, y, z)/2 + Derivative(A0_0(x, y, z), x)
+dot[A0_2(x, y, z)] = E0_2(x, y, z)/2 + Derivative(A0_0(x, y, z), y)
+dot[A0_3(x, y, z)] = E0_3(x, y, z)/2 + Derivative(A0_0(x, y, z), z)
+dot[E0_1(x, y, z)] = -2*A0_1(x, y, z) + 2*Derivative(A0_1(x, y, z), (y, 2)) + 2*Derivative(A0_1(x, y, z), (z, 2)) - 2*Derivative(A0_2(x, y, z), x, y) - 2*Derivative(A0_3(x, y, z), x, z)
+dot[E0_2(x, y, z)] = -2*A0_2(x, y, z) + 2*Derivative(A0_2(x, y, z), (x, 2)) + 2*Derivative(A0_2(x, y, z), (z, 2)) - 2*Derivative(A0_1(x, y, z), x, y) - 2*Derivative(A0_3(x, y, z), y, z)
+dot[E0_3(x, y, z)] = -2*A0_3(x, y, z) + 2*Derivative(A0_3(x, y, z), (x, 2)) + 2*Derivative(A0_3(x, y, z), (y, 2)) - 2*Derivative(A0_1(x, y, z), x, z) - 2*Derivative(A0_2(x, y, z), y, z)
+dot G = drift + T u_temporal. Spatial derivatives commute with the time derivative.
+drift[0] = -2*Derivative(A0_1(x, y, z), x) - 2*Derivative(A0_2(x, y, z), y) - 2*Derivative(A0_3(x, y, z), z)
+u_temporal = Derivative(A0_1(x, y, z), x) + Derivative(A0_2(x, y, z), y) + Derivative(A0_3(x, y, z), z)
+The nonzero temporal bracket fixes the multiplier. No tertiary constraint remains.
+The massless limit changes rank. This count requires m^2 = 1 in the declared normalization.</pre></details><details><summary>Independence and classification</summary><pre tabindex="0">The primary momentum Jacobian is the identity. The auxiliary Hessian supplies independent pivots.
+After reduction the temporal pair is tested by T and the Gauss algebra above.
+Second class = rank C + 2 dim(z) + 2 rank T = 6 + 2*41 + 2*1.
+First class = 2 (colors - rank T) = 2*(1 - 1).
+Lift reduced first-class rows F by F - {F,B}{B,B}^-1 B for the eliminated second-class rows B.
+Independent rows = 48 primaries + 42 secondaries. No local reducibility on this chart.</pre></details><details><summary>Complete Poisson matrix in original fields</summary><pre tabindex="0">Phi[0..47] = P, then Phi[48+j] = S[j]. Matrix dimension 90.
+216 nonzero entries. Omitted entries vanish. D[a,b,c] acts on delta in x,y,z order.
+The mixed blocks use the full spatial derivative operator and its negative formal adjoint.
+{Phi[0], Phi[89]} = (2) D[0, 0, 0] delta
+{Phi[1], Phi[9]} = (-1) D[0, 0, 0] delta
+{Phi[1], Phi[43]} = (1) D[0, 0, 0] delta
+{Phi[1], Phi[46]} = (-1) D[0, 0, 0] delta
+{Phi[1], Phi[49]} = (-1) D[0, 0, 1] delta
+{Phi[1], Phi[50]} = (1) D[0, 1, 0] delta
+{Phi[1], Phi[75]} = (-1) D[0, 0, 1] delta
+{Phi[1], Phi[76]} = (1) D[0, 1, 0] delta
+{Phi[1], Phi[81]} = (1) D[0, 0, 1] delta
+{Phi[1], Phi[85]} = (-1) D[0, 1, 0] delta
+{Phi[2], Phi[8]} = (1) D[0, 0, 0] delta
+{Phi[2], Phi[39]} = (-1) D[0, 0, 0] delta
+{Phi[2], Phi[45]} = (1) D[0, 0, 0] delta
+{Phi[2], Phi[48]} = (1) D[0, 0, 1] delta
+{Phi[2], Phi[50]} = (-1) D[1, 0, 0] delta
+{Phi[2], Phi[74]} = (1) D[0, 0, 1] delta
+{Phi[2], Phi[76]} = (-1) D[1, 0, 0] delta
+{Phi[2], Phi[77]} = (-1) D[0, 0, 1] delta
+{Phi[2], Phi[85]} = (1) D[1, 0, 0] delta
+{Phi[3], Phi[7]} = (-1) D[0, 0, 0] delta
+{Phi[3], Phi[38]} = (1) D[0, 0, 0] delta
+{Phi[3], Phi[41]} = (-1) D[0, 0, 0] delta
+{Phi[3], Phi[48]} = (-1) D[0, 1, 0] delta
+{Phi[3], Phi[49]} = (1) D[1, 0, 0] delta
+{Phi[3], Phi[74]} = (-1) D[0, 1, 0] delta
+{Phi[3], Phi[75]} = (1) D[1, 0, 0] delta
+{Phi[3], Phi[77]} = (1) D[0, 1, 0] delta
+{Phi[3], Phi[81]} = (-1) D[1, 0, 0] delta
+{Phi[4], Phi[56]} = (1) D[0, 0, 0] delta
+{Phi[5], Phi[55]} = (-1) D[0, 0, 0] delta
+{Phi[6], Phi[54]} = (1) D[0, 0, 0] delta
+{Phi[7], Phi[3]} = (1) D[0, 0, 0] delta
+{Phi[7], Phi[53]} = (1) D[0, 0, 0] delta
+{Phi[7], Phi[89]} = (-1) D[0, 0, 1] delta
+{Phi[8], Phi[2]} = (-1) D[0, 0, 0] delta
+{Phi[8], Phi[52]} = (-1) D[0, 0, 0] delta
+{Phi[8], Phi[89]} = (1) D[0, 1, 0] delta
+{Phi[9], Phi[1]} = (1) D[0, 0, 0] delta
+{Phi[9], Phi[51]} = (1) D[0, 0, 0] delta
+{Phi[9], Phi[89]} = (-1) D[1, 0, 0] delta
+{Phi[10], Phi[68]} = (-12) D[0, 0, 0] delta
+{Phi[10], Phi[71]} = (12) D[0, 0, 0] delta
+{Phi[10], Phi[84]} = (1) D[0, 0, 0] delta
+{Phi[10], Phi[87]} = (-1) D[0, 0, 0] delta
+{Phi[11], Phi[64]} = (12) D[0, 0, 0] delta
+{Phi[11], Phi[70]} = (-12) D[0, 0, 0] delta
+{Phi[11], Phi[80]} = (-1) D[0, 0, 0] delta
+{Phi[11], Phi[86]} = (1) D[0, 0, 0] delta
+{Phi[12], Phi[63]} = (-12) D[0, 0, 0] delta
+{Phi[12], Phi[66]} = (12) D[0, 0, 0] delta
+{Phi[12], Phi[79]} = (1) D[0, 0, 0] delta
+{Phi[12], Phi[82]} = (-1) D[0, 0, 0] delta
+{Phi[13], Phi[50]} = (1) D[0, 0, 0] delta
+{Phi[13], Phi[60]} = (-12) D[0, 0, 0] delta
+{Phi[13], Phi[69]} = (12) D[0, 0, 0] delta
+{Phi[14], Phi[49]} = (-1) D[0, 0, 0] delta
+{Phi[14], Phi[59]} = (12) D[0, 0, 0] delta
+{Phi[14], Phi[65]} = (-12) D[0, 0, 0] delta
+{Phi[15], Phi[48]} = (1) D[0, 0, 0] delta
+{Phi[15], Phi[58]} = (-12) D[0, 0, 0] delta
+{Phi[15], Phi[61]} = (12) D[0, 0, 0] delta
+{Phi[16], Phi[73]} = (24) D[0, 0, 0] delta
+{Phi[17], Phi[56]} = (-12) D[0, 0, 0] delta
+{Phi[17], Phi[74]} = (24) D[0, 0, 0] delta
+{Phi[18], Phi[55]} = (12) D[0, 0, 0] delta
+{Phi[18], Phi[75]} = (24) D[0, 0, 0] delta
+{Phi[19], Phi[54]} = (-12) D[0, 0, 0] delta
+{Phi[19], Phi[76]} = (24) D[0, 0, 0] delta
+{Phi[20], Phi[56]} = (12) D[0, 0, 0] delta
+{Phi[20], Phi[77]} = (24) D[0, 0, 0] delta
+{Phi[21], Phi[78]} = (24) D[0, 0, 0] delta
+{Phi[22], Phi[53]} = (-12) D[0, 0, 0] delta
+{Phi[22], Phi[79]} = (24) D[0, 0, 0] delta
+{Phi[23], Phi[52]} = (12) D[0, 0, 0] delta
+{Phi[23], Phi[80]} = (24) D[0, 0, 0] delta
+{Phi[24], Phi[55]} = (-12) D[0, 0, 0] delta
+{Phi[24], Phi[81]} = (24) D[0, 0, 0] delta
+{Phi[25], Phi[53]} = (12) D[0, 0, 0] delta
+{Phi[25], Phi[82]} = (24) D[0, 0, 0] delta
+{Phi[26], Phi[83]} = (24) D[0, 0, 0] delta
+{Phi[27], Phi[51]} = (-12) D[0, 0, 0] delta
+{Phi[27], Phi[84]} = (24) D[0, 0, 0] delta
+{Phi[28], Phi[54]} = (12) D[0, 0, 0] delta
+{Phi[28], Phi[85]} = (24) D[0, 0, 0] delta
+{Phi[29], Phi[52]} = (-12) D[0, 0, 0] delta
+{Phi[29], Phi[86]} = (24) D[0, 0, 0] delta
+{Phi[30], Phi[51]} = (12) D[0, 0, 0] delta
+{Phi[30], Phi[87]} = (24) D[0, 0, 0] delta
+{Phi[31], Phi[88]} = (24) D[0, 0, 0] delta
+{Phi[32], Phi[57]} = (24) D[0, 0, 0] delta
+{Phi[33], Phi[58]} = (24) D[0, 0, 0] delta
+{Phi[34], Phi[59]} = (24) D[0, 0, 0] delta
+{Phi[35], Phi[60]} = (24) D[0, 0, 0] delta
+{Phi[36], Phi[61]} = (24) D[0, 0, 0] delta
+{Phi[37], Phi[62]} = (24) D[0, 0, 0] delta
+{Phi[38], Phi[3]} = (-1) D[0, 0, 0] delta
+{Phi[38], Phi[63]} = (24) D[0, 0, 0] delta
+{Phi[38], Phi[89]} = (1) D[0, 0, 1] delta
+{Phi[39], Phi[2]} = (1) D[0, 0, 0] delta
+{Phi[39], Phi[64]} = (24) D[0, 0, 0] delta
+{Phi[39], Phi[89]} = (-1) D[0, 1, 0] delta
+{Phi[40], Phi[65]} = (24) D[0, 0, 0] delta
+{Phi[41], Phi[3]} = (1) D[0, 0, 0] delta
+{Phi[41], Phi[66]} = (24) D[0, 0, 0] delta
+{Phi[41], Phi[89]} = (-1) D[0, 0, 1] delta
+{Phi[42], Phi[67]} = (24) D[0, 0, 0] delta
+{Phi[43], Phi[1]} = (-1) D[0, 0, 0] delta
+{Phi[43], Phi[68]} = (24) D[0, 0, 0] delta
+{Phi[43], Phi[89]} = (1) D[1, 0, 0] delta
+{Phi[44], Phi[69]} = (24) D[0, 0, 0] delta
+{Phi[45], Phi[2]} = (-1) D[0, 0, 0] delta
+{Phi[45], Phi[70]} = (24) D[0, 0, 0] delta
+{Phi[45], Phi[89]} = (1) D[0, 1, 0] delta
+{Phi[46], Phi[1]} = (1) D[0, 0, 0] delta
+{Phi[46], Phi[71]} = (24) D[0, 0, 0] delta
+{Phi[46], Phi[89]} = (-1) D[1, 0, 0] delta
+{Phi[47], Phi[72]} = (24) D[0, 0, 0] delta
+{Phi[48], Phi[2]} = (1) D[0, 0, 1] delta
+{Phi[48], Phi[3]} = (-1) D[0, 1, 0] delta
+{Phi[48], Phi[15]} = (-1) D[0, 0, 0] delta
+{Phi[49], Phi[1]} = (-1) D[0, 0, 1] delta
+{Phi[49], Phi[3]} = (1) D[1, 0, 0] delta
+{Phi[49], Phi[14]} = (1) D[0, 0, 0] delta
+{Phi[50], Phi[1]} = (1) D[0, 1, 0] delta
+{Phi[50], Phi[2]} = (-1) D[1, 0, 0] delta
+{Phi[50], Phi[13]} = (-1) D[0, 0, 0] delta
+{Phi[51], Phi[9]} = (-1) D[0, 0, 0] delta
+{Phi[51], Phi[27]} = (12) D[0, 0, 0] delta
+{Phi[51], Phi[30]} = (-12) D[0, 0, 0] delta
+{Phi[52], Phi[8]} = (1) D[0, 0, 0] delta
+{Phi[52], Phi[23]} = (-12) D[0, 0, 0] delta
+{Phi[52], Phi[29]} = (12) D[0, 0, 0] delta
+{Phi[53], Phi[7]} = (-1) D[0, 0, 0] delta
+{Phi[53], Phi[22]} = (12) D[0, 0, 0] delta
+{Phi[53], Phi[25]} = (-12) D[0, 0, 0] delta
+{Phi[54], Phi[6]} = (-1) D[0, 0, 0] delta
+{Phi[54], Phi[19]} = (12) D[0, 0, 0] delta
+{Phi[54], Phi[28]} = (-12) D[0, 0, 0] delta
+{Phi[55], Phi[5]} = (1) D[0, 0, 0] delta
+{Phi[55], Phi[18]} = (-12) D[0, 0, 0] delta
+{Phi[55], Phi[24]} = (12) D[0, 0, 0] delta
+{Phi[56], Phi[4]} = (-1) D[0, 0, 0] delta
+{Phi[56], Phi[17]} = (12) D[0, 0, 0] delta
+{Phi[56], Phi[20]} = (-12) D[0, 0, 0] delta
+{Phi[57], Phi[32]} = (-24) D[0, 0, 0] delta
+{Phi[58], Phi[15]} = (12) D[0, 0, 0] delta
+{Phi[58], Phi[33]} = (-24) D[0, 0, 0] delta
+{Phi[59], Phi[14]} = (-12) D[0, 0, 0] delta
+{Phi[59], Phi[34]} = (-24) D[0, 0, 0] delta
+{Phi[60], Phi[13]} = (12) D[0, 0, 0] delta
+{Phi[60], Phi[35]} = (-24) D[0, 0, 0] delta
+{Phi[61], Phi[15]} = (-12) D[0, 0, 0] delta
+{Phi[61], Phi[36]} = (-24) D[0, 0, 0] delta
+{Phi[62], Phi[37]} = (-24) D[0, 0, 0] delta
+{Phi[63], Phi[12]} = (12) D[0, 0, 0] delta
+{Phi[63], Phi[38]} = (-24) D[0, 0, 0] delta
+{Phi[64], Phi[11]} = (-12) D[0, 0, 0] delta
+{Phi[64], Phi[39]} = (-24) D[0, 0, 0] delta
+{Phi[65], Phi[14]} = (12) D[0, 0, 0] delta
+{Phi[65], Phi[40]} = (-24) D[0, 0, 0] delta
+{Phi[66], Phi[12]} = (-12) D[0, 0, 0] delta
+{Phi[66], Phi[41]} = (-24) D[0, 0, 0] delta
+{Phi[67], Phi[42]} = (-24) D[0, 0, 0] delta
+{Phi[68], Phi[10]} = (12) D[0, 0, 0] delta
+{Phi[68], Phi[43]} = (-24) D[0, 0, 0] delta
+{Phi[69], Phi[13]} = (-12) D[0, 0, 0] delta
+{Phi[69], Phi[44]} = (-24) D[0, 0, 0] delta
+{Phi[70], Phi[11]} = (12) D[0, 0, 0] delta
+{Phi[70], Phi[45]} = (-24) D[0, 0, 0] delta
+{Phi[71], Phi[10]} = (-12) D[0, 0, 0] delta
+{Phi[71], Phi[46]} = (-24) D[0, 0, 0] delta
+{Phi[72], Phi[47]} = (-24) D[0, 0, 0] delta
+{Phi[73], Phi[16]} = (-24) D[0, 0, 0] delta
+{Phi[74], Phi[2]} = (1) D[0, 0, 1] delta
+{Phi[74], Phi[3]} = (-1) D[0, 1, 0] delta
+{Phi[74], Phi[17]} = (-24) D[0, 0, 0] delta
+{Phi[75], Phi[1]} = (-1) D[0, 0, 1] delta
+{Phi[75], Phi[3]} = (1) D[1, 0, 0] delta
+{Phi[75], Phi[18]} = (-24) D[0, 0, 0] delta
+{Phi[76], Phi[1]} = (1) D[0, 1, 0] delta
+{Phi[76], Phi[2]} = (-1) D[1, 0, 0] delta
+{Phi[76], Phi[19]} = (-24) D[0, 0, 0] delta
+{Phi[77], Phi[2]} = (-1) D[0, 0, 1] delta
+{Phi[77], Phi[3]} = (1) D[0, 1, 0] delta
+{Phi[77], Phi[20]} = (-24) D[0, 0, 0] delta
+{Phi[78], Phi[21]} = (-24) D[0, 0, 0] delta
+{Phi[79], Phi[12]} = (-1) D[0, 0, 0] delta
+{Phi[79], Phi[22]} = (-24) D[0, 0, 0] delta
+{Phi[80], Phi[11]} = (1) D[0, 0, 0] delta
+{Phi[80], Phi[23]} = (-24) D[0, 0, 0] delta
+{Phi[81], Phi[1]} = (1) D[0, 0, 1] delta
+{Phi[81], Phi[3]} = (-1) D[1, 0, 0] delta
+{Phi[81], Phi[24]} = (-24) D[0, 0, 0] delta
+{Phi[82], Phi[12]} = (1) D[0, 0, 0] delta
+{Phi[82], Phi[25]} = (-24) D[0, 0, 0] delta
+{Phi[83], Phi[26]} = (-24) D[0, 0, 0] delta
+{Phi[84], Phi[10]} = (-1) D[0, 0, 0] delta
+{Phi[84], Phi[27]} = (-24) D[0, 0, 0] delta
+{Phi[85], Phi[1]} = (-1) D[0, 1, 0] delta
+{Phi[85], Phi[2]} = (1) D[1, 0, 0] delta
+{Phi[85], Phi[28]} = (-24) D[0, 0, 0] delta
+{Phi[86], Phi[11]} = (-1) D[0, 0, 0] delta
+{Phi[86], Phi[29]} = (-24) D[0, 0, 0] delta
+{Phi[87], Phi[10]} = (1) D[0, 0, 0] delta
+{Phi[87], Phi[30]} = (-24) D[0, 0, 0] delta
+{Phi[88], Phi[31]} = (-24) D[0, 0, 0] delta
+{Phi[89], Phi[0]} = (-2) D[0, 0, 0] delta
+{Phi[89], Phi[7]} = (-1) D[0, 0, 1] delta
+{Phi[89], Phi[8]} = (1) D[0, 1, 0] delta
+{Phi[89], Phi[9]} = (-1) D[1, 0, 0] delta
+{Phi[89], Phi[38]} = (1) D[0, 0, 1] delta
+{Phi[89], Phi[39]} = (-1) D[0, 1, 0] delta
+{Phi[89], Phi[41]} = (-1) D[0, 0, 1] delta
+{Phi[89], Phi[43]} = (1) D[1, 0, 0] delta
+{Phi[89], Phi[45]} = (1) D[0, 1, 0] delta
+{Phi[89], Phi[46]} = (-1) D[1, 0, 0] delta</pre></details><details><summary>Auxiliary linear system and inverse</summary><pre tabindex="0">Order z and the stationary rows as below. K z = -h0. Omitted matrix entries are zero.
+z[0] = B0_01(x, y, z)    h0[0] = Derivative(A0_2(x, y, z), z) - Derivative(A0_3(x, y, z), y)
+z[1] = B0_02(x, y, z)    h0[1] = -Derivative(A0_1(x, y, z), z) + Derivative(A0_3(x, y, z), x)
+z[2] = B0_03(x, y, z)    h0[2] = Derivative(A0_1(x, y, z), y) - Derivative(A0_2(x, y, z), x)
+z[3] = lam0_01(x, y, z)    h0[3] = -E0_1(x, y, z)
+z[4] = lam0_02(x, y, z)    h0[4] = -E0_2(x, y, z)
+z[5] = lam0_03(x, y, z)    h0[5] = -E0_3(x, y, z)
+z[6] = lam0_12(x, y, z)    h0[6] = 0
+z[7] = lam0_13(x, y, z)    h0[7] = 0
+z[8] = lam0_23(x, y, z)    h0[8] = 0
+z[9] = M0_00(x, y, z)    h0[9] = 0
+z[10] = M0_01(x, y, z)    h0[10] = 0
+z[11] = M0_02(x, y, z)    h0[11] = 0
+z[12] = M0_03(x, y, z)    h0[12] = 0
+z[13] = M0_10(x, y, z)    h0[13] = 0
+z[14] = M0_11(x, y, z)    h0[14] = 0
+z[15] = M0_12(x, y, z)    h0[15] = 0
+z[16] = M0_13(x, y, z)    h0[16] = 0
+z[17] = M0_20(x, y, z)    h0[17] = 0
+z[18] = M0_21(x, y, z)    h0[18] = 0
+z[19] = M0_22(x, y, z)    h0[19] = 0
+z[20] = M0_23(x, y, z)    h0[20] = 0
+z[21] = M0_30(x, y, z)    h0[21] = 0
+z[22] = M0_31(x, y, z)    h0[22] = 0
+z[23] = M0_32(x, y, z)    h0[23] = 0
+z[24] = M0_33(x, y, z)    h0[24] = 0
+z[25] = zeta0_00(x, y, z)    h0[25] = 0
+z[26] = zeta0_01(x, y, z)    h0[26] = Derivative(A0_2(x, y, z), z) - Derivative(A0_3(x, y, z), y)
+z[27] = zeta0_02(x, y, z)    h0[27] = -Derivative(A0_1(x, y, z), z) + Derivative(A0_3(x, y, z), x)
+z[28] = zeta0_03(x, y, z)    h0[28] = Derivative(A0_1(x, y, z), y) - Derivative(A0_2(x, y, z), x)
+z[29] = zeta0_10(x, y, z)    h0[29] = -Derivative(A0_2(x, y, z), z) + Derivative(A0_3(x, y, z), y)
+z[30] = zeta0_11(x, y, z)    h0[30] = 0
+z[31] = zeta0_12(x, y, z)    h0[31] = 0
+z[32] = zeta0_13(x, y, z)    h0[32] = 0
+z[33] = zeta0_20(x, y, z)    h0[33] = Derivative(A0_1(x, y, z), z) - Derivative(A0_3(x, y, z), x)
+z[34] = zeta0_21(x, y, z)    h0[34] = 0
+z[35] = zeta0_22(x, y, z)    h0[35] = 0
+z[36] = zeta0_23(x, y, z)    h0[36] = 0
+z[37] = zeta0_30(x, y, z)    h0[37] = -Derivative(A0_1(x, y, z), y) + Derivative(A0_2(x, y, z), x)
+z[38] = zeta0_31(x, y, z)    h0[38] = 0
+z[39] = zeta0_32(x, y, z)    h0[39] = 0
+z[40] = zeta0_33(x, y, z)    h0[40] = 0
+K[0,8] = -1
+K[1,7] = 1
+K[2,6] = -1
+K[3,20] = 12
+K[3,23] = -12
+K[3,36] = -1
+K[3,39] = 1
+K[4,16] = -12
+K[4,22] = 12
+K[4,32] = 1
+K[4,38] = -1
+K[5,15] = 12
+K[5,18] = -12
+K[5,31] = -1
+K[5,34] = 1
+K[6,2] = -1
+K[6,12] = 12
+K[6,21] = -12
+K[7,1] = 1
+K[7,11] = -12
+K[7,17] = 12
+K[8,0] = -1
+K[8,10] = 12
+K[8,13] = -12
+K[9,25] = -24
+K[10,8] = 12
+K[10,26] = -24
+K[11,7] = -12
+K[11,27] = -24
+K[12,6] = 12
+K[12,28] = -24
+K[13,8] = -12
+K[13,29] = -24
+K[14,30] = -24
+K[15,5] = 12
+K[15,31] = -24
+K[16,4] = -12
+K[16,32] = -24
+K[17,7] = 12
+K[17,33] = -24
+K[18,5] = -12
+K[18,34] = -24
+K[19,35] = -24
+K[20,3] = 12
+K[20,36] = -24
+K[21,6] = -12
+K[21,37] = -24
+K[22,4] = 12
+K[22,38] = -24
+K[23,3] = -12
+K[23,39] = -24
+K[24,40] = -24
+K[25,9] = -24
+K[26,10] = -24
+K[27,11] = -24
+K[28,12] = -24
+K[29,13] = -24
+K[30,14] = -24
+K[31,5] = -1
+K[31,15] = -24
+K[32,4] = 1
+K[32,16] = -24
+K[33,17] = -24
+K[34,5] = 1
+K[34,18] = -24
+K[35,19] = -24
+K[36,3] = -1
+K[36,20] = -24
+K[37,21] = -24
+K[38,4] = -1
+K[38,22] = -24
+K[39,3] = 1
+K[39,23] = -24
+K[40,24] = -24
+K_inv[0,8] = -1
+K_inv[0,26] = -1/2
+K_inv[0,29] = 1/2
+K_inv[1,7] = 1
+K_inv[1,27] = -1/2
+K_inv[1,33] = 1/2
+K_inv[2,6] = -1
+K_inv[2,28] = -1/2
+K_inv[2,37] = 1/2
+K_inv[3,3] = -1/2
+K_inv[3,20] = 1/48
+K_inv[3,23] = -1/48
+K_inv[3,36] = -1/4
+K_inv[3,39] = 1/4
+K_inv[4,4] = -1/2
+K_inv[4,16] = -1/48
+K_inv[4,22] = 1/48
+K_inv[4,32] = 1/4
+K_inv[4,38] = -1/4
+K_inv[5,5] = -1/2
+K_inv[5,15] = 1/48
+K_inv[5,18] = -1/48
+K_inv[5,31] = -1/4
+K_inv[5,34] = 1/4
+K_inv[6,2] = -1
+K_inv[7,1] = 1
+K_inv[8,0] = -1
+K_inv[9,25] = -1/24
+K_inv[10,26] = -1/24
+K_inv[11,27] = -1/24
+K_inv[12,28] = -1/24
+K_inv[13,29] = -1/24
+K_inv[14,30] = -1/24
+K_inv[15,5] = 1/48
+K_inv[15,15] = -1/1152
+K_inv[15,18] = 1/1152
+K_inv[15,31] = -1/32
+K_inv[15,34] = -1/96
+K_inv[16,4] = -1/48
+K_inv[16,16] = -1/1152
+K_inv[16,22] = 1/1152
+K_inv[16,32] = -1/32
+K_inv[16,38] = -1/96
+K_inv[17,33] = -1/24
+K_inv[18,5] = -1/48
+K_inv[18,15] = 1/1152
+K_inv[18,18] = -1/1152
+K_inv[18,31] = -1/96
+K_inv[18,34] = -1/32
+K_inv[19,35] = -1/24
+K_inv[20,3] = 1/48
+K_inv[20,20] = -1/1152
+K_inv[20,23] = 1/1152
+K_inv[20,36] = -1/32
+K_inv[20,39] = -1/96
+K_inv[21,37] = -1/24
+K_inv[22,4] = 1/48
+K_inv[22,16] = 1/1152
+K_inv[22,22] = -1/1152
+K_inv[22,32] = -1/96
+K_inv[22,38] = -1/32
+K_inv[23,3] = -1/48
+K_inv[23,20] = 1/1152
+K_inv[23,23] = -1/1152
+K_inv[23,36] = -1/96
+K_inv[23,39] = -1/32
+K_inv[24,40] = -1/24
+K_inv[25,9] = -1/24
+K_inv[26,0] = -1/2
+K_inv[26,10] = -1/24
+K_inv[27,1] = -1/2
+K_inv[27,11] = -1/24
+K_inv[28,2] = -1/2
+K_inv[28,12] = -1/24
+K_inv[29,0] = 1/2
+K_inv[29,13] = -1/24
+K_inv[30,14] = -1/24
+K_inv[31,5] = -1/4
+K_inv[31,15] = -1/32
+K_inv[31,18] = -1/96
+K_inv[31,31] = -1/8
+K_inv[31,34] = 1/8
+K_inv[32,4] = 1/4
+K_inv[32,16] = -1/32
+K_inv[32,22] = -1/96
+K_inv[32,32] = -1/8
+K_inv[32,38] = 1/8
+K_inv[33,1] = 1/2
+K_inv[33,17] = -1/24
+K_inv[34,5] = 1/4
+K_inv[34,15] = -1/96
+K_inv[34,18] = -1/32
+K_inv[34,31] = 1/8
+K_inv[34,34] = -1/8
+K_inv[35,19] = -1/24
+K_inv[36,3] = -1/4
+K_inv[36,20] = -1/32
+K_inv[36,23] = -1/96
+K_inv[36,36] = -1/8
+K_inv[36,39] = 1/8
+K_inv[37,2] = 1/2
+K_inv[37,21] = -1/24
+K_inv[38,4] = -1/4
+K_inv[38,16] = -1/96
+K_inv[38,22] = -1/32
+K_inv[38,32] = 1/8
+K_inv[38,38] = -1/8
+K_inv[39,3] = 1/4
+K_inv[39,20] = -1/96
+K_inv[39,23] = -1/32
+K_inv[39,36] = 1/8
+K_inv[39,39] = -1/8
+K_inv[40,24] = -1/24
+Multiply K by K_inv. Every diagonal entry must be 1 and every off-diagonal entry zero.</pre></details><footer><a href="source.tar.gz">Source &amp; local calculator</a> · <a href="LICENSE.txt">GPL-3.0-or-later</a> · <a href="notices.txt">Credits</a> · <a href="references.html">References</a></footer></main></body></html>

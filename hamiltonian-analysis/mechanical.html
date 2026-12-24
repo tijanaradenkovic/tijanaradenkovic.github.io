@@ -1,0 +1,224 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Singular mechanical system · Hamiltonian Analysis</title>
+<link rel="stylesheet" href="gallery.css"><body><main>
+<nav><a href="../blog.html#hamiltonian-analysis">← Tijana Radenković · Blog</a> · <a href="index.html">Hamiltonian Analysis</a> · <a href="source.tar.gz">Source &amp; local calculator</a> · <a href="LICENSE.txt">GPL-3.0-or-later</a> · <a href="notices.txt">Credits</a> · <a href="references.html">References</a></nav>
+<h1>Singular mechanical system</h1><strong>DoF · 0</strong><p>conditional</p><p>Per parity, dim Γ = 2N − 2F − S and local DoF = dim Γ / 2. N counts configuration components, F and S independent first- and second-class constraints. Odd DoF is half the Grassmann dimension over the declared algebra. Keep the two sectors separate. No boundary or global modes are counted.</p><a href="mechanical.pdf">Read PDF</a> · <a download href="mechanical.input.json">Run input</a> · <a download href="mechanical.json">Calculation JSON</a> · <a download href="mechanical.tex">TeX report</a><p>Load the run input in the local calculator and select Run Hamiltonian analysis. Saved evidence and new solver jobs are independent.</p><p>Finite-dimensional backend: at most quadratic velocities, generic constant-rank sector. Exceptional parameter sectors and general nonlinear independence are not certified.</p><details><summary>Submitted input</summary><pre tabindex="0">{
+  &quot;mode&quot;: &quot;mechanical&quot;,
+  &quot;specification&quot;: {
+    &quot;name&quot;: &quot;mechanical&quot;,
+    &quot;coordinates&quot;: [
+      &quot;q1&quot;,
+      &quot;q2&quot;
+    ],
+    &quot;velocities&quot;: [
+      &quot;v1&quot;,
+      &quot;v2&quot;
+    ],
+    &quot;parameters&quot;: [],
+    &quot;lagrangian&quot;: &quot;(v1-q2)**2/2&quot;
+  }
+}</pre></details><h2>Starting action and declarations</h2><div tabindex="0" class="formula"><math><mrow><mfrac><msup><mrow><mo>(</mo><mrow><mrow><mo>-</mo><msub><mi>q</mi><mn>2</mn></msub></mrow><mo>+</mo><msub><mi>v</mi><mn>1</mn></msub></mrow><mo>)</mo></mrow><mn>2</mn></msup><mn>2</mn></mfrac></mrow></math></div><details><summary>Starting action and declarations · available</summary><pre tabindex="0">The submitted Lagrangian or component density.
+(-q2 + v1)**2/2</pre></details><details><summary>Time and spatial decomposition · not_applicable</summary><pre tabindex="0">Finite-dimensional system: no spatial split applies.</pre></details><details><summary>Definitions and index conventions · not_applicable</summary><pre tabindex="0">No connection or curvature declaration was supplied; no curvature is inferred from field names.</pre></details><h2>First variation</h2><div tabindex="0" class="formula"><math><mrow><mrow><mi>δ</mi><mi>ℒ</mi></mrow><mo>=</mo><mrow><msub><mi>∑</mi><mi>J,A</mi></msub><mfrac><mrow><mi>∂</mi><mi>ℒ</mi></mrow><mrow><mi>∂</mi><mrow><mo>(</mo><msub><mi>∂</mi><mi>J</mi></msub><msup><mi>q</mi><mi>A</mi></msup><mo>)</mo></mrow></mrow></mfrac><mi>δ</mi><mrow><mo>(</mo><msub><mi>∂</mi><mi>J</mi></msub><msup><mi>q</mi><mi>A</mi></msup><mo>)</mo></mrow><mo>+</mo><msub><mrow><mi>π</mi><mrow><mo>(</mo><mi>q</mi><mo>)</mo></mrow></mrow><mi>A</mi></msub><mi>δ</mi><mrow><mo>(</mo><msub><mi>∂</mi><mi>0</mi></msub><msup><mi>q</mi><mi>A</mi></msup><mo>)</mo></mrow></mrow></mrow></math></div><details><summary>First variation · available</summary><pre tabindex="0">Exact local chain rule before integration by parts. Delta symbols denote independent variations of fields, velocities and spatial jets.
+Eq(delta_1, variation(q2))
+Eq(delta_2, variation(v1))
+Eq(delta_L, delta_1*(q2 - v1) + delta_2*(-q2 + v1))</pre></details><h2>Derivation of canonical momenta</h2><div tabindex="0" class="formula"><math><mrow><msub><mrow><mi>π</mi><mrow><mo>(</mo><mi>q</mi><mo>)</mo></mrow></mrow><mi>A</mi></msub><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>ℒ</mi></mrow><mrow><mi>∂</mi><mrow><mo>(</mo><msub><mi>∂</mi><mi>0</mi></msub><msup><mi>q</mi><mi>A</mi></msup><mo>)</mo></mrow></mrow></mfrac></mrow></math></div><div tabindex="0" class="formula"><math><mrow><msub><mrow><mi>π</mi><mrow><mo>(</mo><mi>q</mi><mo>)</mo></mrow></mrow><mi>A</mi></msub><mo>=</mo><msub><mi>M</mi><mi>A</mi></msub></mrow></math></div><details><summary>Derivation of canonical momenta · available</summary><pre tabindex="0">Each momentum follows from differentiation with respect to the corresponding velocity.
+Eq(p_q1, Derivative(L, v1))
+Eq(p_q2, Derivative(L, v2))
+Eq(p_q1, -q2 + v1)
+Eq(p_q2, 0)</pre></details><h2>Primary constraints</h2><div tabindex="0" class="formula"><math><mrow><msubsup><mi>Φ</mi><mi>I</mi><mi>(1)</mi></msubsup><mo>=</mo><msubsup><mi>C</mi><mi>I</mi><mi>(1)</mi></msubsup><mo>≈</mo><mn>0</mn></mrow></math></div><details><summary>Primary constraints · available</summary><pre tabindex="0">Hessian rank: 1
+Matrix([
+[1, 0],
+[0, 0]])
+Eq(phi_1, p_q2)</pre></details><h2>Canonical and total Hamiltonian</h2><div tabindex="0" class="formula"><math><mrow><msub><mi>ℋ</mi><mi>c</mi></msub><mo>=</mo><msub><mrow><mrow><msub><mrow><mi>π</mi><mrow><mo>(</mo><mi>q</mi><mo>)</mo></mrow></mrow><mi>A</mi></msub><msub><mi>∂</mi><mi>0</mi></msub><msup><mi>q</mi><mi>A</mi></msup><mo>−</mo><mi>ℒ</mi></mrow><mo>|</mo></mrow><mrow><mrow><msub><mi>P</mi><mi>I</mi></msub><mo>=</mo><mn>0</mn></mrow></mrow></msub></mrow></math></div><div tabindex="0" class="formula"><math><mrow><msub><mi>H</mi><mi>T</mi></msub><mo>=</mo><mrow><msub><mi>H</mi><mi>c</mi></msub><mo>+</mo><msup><mi>u</mi><mi>I</mi></msup><msub><mi>P</mi><mi>I</mi></msub></mrow></mrow></math></div><details><summary>Canonical and total Hamiltonian · available</summary><pre tabindex="0">The total Hamiltonian adds primary constraints with undetermined multipliers.
+p_q1*(p_q1 + 2*q2)/2
+p_q1**2/2 + p_q1*q2 + p_q2*u_1</pre></details><details><summary>Constraint generations</summary><pre tabindex="0">[1] p_q2   Legendre map
+[2] -p_q1   consistency of p_q2</pre></details><details><summary>Generation Evidence</summary><pre tabindex="0">[
+  {
+    &quot;generation&quot;: 1,
+    &quot;stored_rows&quot;: 1,
+    &quot;scope&quot;: &quot;Original computed component rows&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;constraint&quot;: &quot;c1&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Legendre map&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      }
+    ]
+  },
+  {
+    &quot;generation&quot;: 2,
+    &quot;stored_rows&quot;: 1,
+    &quot;scope&quot;: &quot;Original computed component rows&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;constraint&quot;: &quot;c2&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;consistency of p_q2&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [
+          &quot;c1&quot;
+        ],
+        &quot;status&quot;: &quot;consistency_replayed&quot;
+      }
+    ]
+  }
+]</pre></details><details><summary>Consistency Steps</summary><pre tabindex="0">[
+  {
+    &quot;constraint&quot;: &quot;c1&quot;,
+    &quot;raw&quot;: {
+      &quot;text&quot;: &quot;-p_q1&quot;,
+      &quot;latex&quot;: &quot;- p_{q_{1}}&quot;,
+      &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;msub&gt;&lt;mi&gt;q&lt;/mi&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/msub&gt;&lt;/msub&gt;&lt;/mrow&gt;&quot;
+    },
+    &quot;reduced&quot;: {
+      &quot;text&quot;: &quot;-p_q1&quot;,
+      &quot;latex&quot;: &quot;- p_{q_{1}}&quot;,
+      &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;msub&gt;&lt;mi&gt;q&lt;/mi&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/msub&gt;&lt;/msub&gt;&lt;/mrow&gt;&quot;
+    },
+    &quot;outcome&quot;: &quot;new_constraint&quot;,
+    &quot;children&quot;: [
+      &quot;c2&quot;
+    ],
+    &quot;reduction_scope&quot;: &quot;Replay with primaries and previously generated constraints only&quot;
+  },
+  {
+    &quot;constraint&quot;: &quot;c2&quot;,
+    &quot;raw&quot;: {
+      &quot;text&quot;: &quot;0&quot;,
+      &quot;latex&quot;: &quot;0&quot;,
+      &quot;mathml&quot;: &quot;&lt;mn&gt;0&lt;/mn&gt;&quot;
+    },
+    &quot;reduced&quot;: {
+      &quot;text&quot;: &quot;0&quot;,
+      &quot;latex&quot;: &quot;0&quot;,
+      &quot;mathml&quot;: &quot;&lt;mn&gt;0&lt;/mn&gt;&quot;
+    },
+    &quot;outcome&quot;: &quot;preserved&quot;,
+    &quot;children&quot;: [],
+    &quot;reduction_scope&quot;: &quot;Replay with primaries and previously generated constraints only&quot;
+  }
+]</pre></details><details><summary>Lineage</summary><pre tabindex="0">{
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;c1&quot;,
+      &quot;label&quot;: &quot;phi_1&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Legendre map&quot;,
+      &quot;equation&quot;: {
+        &quot;text&quot;: &quot;p_q2&quot;,
+        &quot;latex&quot;: &quot;p_{q_{2}}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;msub&gt;&lt;mi&gt;q&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msub&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c2&quot;,
+      &quot;label&quot;: &quot;phi_2&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;consistency of p_q2&quot;,
+      &quot;equation&quot;: {
+        &quot;text&quot;: &quot;-p_q1&quot;,
+        &quot;latex&quot;: &quot;- p_{q_{1}}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;msub&gt;&lt;mi&gt;q&lt;/mi&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/msub&gt;&lt;/msub&gt;&lt;/mrow&gt;&quot;
+      }
+    }
+  ],
+  &quot;edges&quot;: [
+    {
+      &quot;source&quot;: &quot;c1&quot;,
+      &quot;target&quot;: &quot;c2&quot;,
+      &quot;label&quot;: &quot;Consistency condition&quot;,
+      &quot;basis&quot;: &quot;exact recorded origin&quot;
+    }
+  ],
+  &quot;unresolved&quot;: [],
+  &quot;scope&quot;: &quot;Arrows follow exact recorded origins. Missing arrows do not certify closure.&quot;
+}</pre></details><details><summary>Consistency and later constraint generations · recorded_computation</summary><pre tabindex="0">Mechanical rows include a replay of raw brackets and reduction on the constraints available at that step. Other modes retain recorded origins; unrecorded terminal consistency is not reconstructed. Computed additions and raw brackets are linked in the audit.
+Eq(phi_2, -p_q1)</pre></details><details><summary>Bianchi and Noether identities · not_recorded</summary><pre tabindex="0">This backend has not computed or stored this section; no missing derivation is inferred.</pre></details><h2>Poisson brackets</h2><div tabindex="0" class="formula"><math><mrow><mrow><msubsup><mi>ℙ</mi><mi>AB</mi><mi>0</mi></msubsup><mrow><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></mrow></mrow><mo>=</mo><msubsup><mi>C</mi><mi>AB</mi><mi>0</mi></msubsup></mrow></math></div><details><summary>Poisson brackets · computed</summary><pre tabindex="0">Computed Poisson blocks retain the phase space and proof scope specified for each block.</pre></details><details><summary>Constraint matrix returned by the selected backend</summary><pre tabindex="0">{
+  &quot;rows&quot;: 2,
+  &quot;columns&quot;: 2,
+  &quot;scope&quot;: &quot;Constraint matrix returned by the selected backend&quot;,
+  &quot;entries&quot;: [
+    [
+      {
+        &quot;text&quot;: &quot;0&quot;,
+        &quot;latex&quot;: &quot;0&quot;,
+        &quot;mathml&quot;: &quot;&lt;mn&gt;0&lt;/mn&gt;&quot;
+      },
+      {
+        &quot;text&quot;: &quot;0&quot;,
+        &quot;latex&quot;: &quot;0&quot;,
+        &quot;mathml&quot;: &quot;&lt;mn&gt;0&lt;/mn&gt;&quot;
+      }
+    ],
+    [
+      {
+        &quot;text&quot;: &quot;0&quot;,
+        &quot;latex&quot;: &quot;0&quot;,
+        &quot;mathml&quot;: &quot;&lt;mn&gt;0&lt;/mn&gt;&quot;
+      },
+      {
+        &quot;text&quot;: &quot;0&quot;,
+        &quot;latex&quot;: &quot;0&quot;,
+        &quot;mathml&quot;: &quot;&lt;mn&gt;0&lt;/mn&gt;&quot;
+      }
+    ]
+  ]
+}</pre></details><details><summary>First- and second-class classification · backend_scope</summary><pre tabindex="0">First class: 2; second class: 0. Counts do not assign an individual class to every displayed constraint.</pre></details><details><summary>Relations between constraints and regularity · available</summary><pre tabindex="0">Identities and nonzero chart factors returned by the backend.</pre></details><details><summary>Independent counting and physical degrees of freedom · conditional</summary><pre tabindex="0">Finite-dimensional backend: at most quadratic velocities, generic constant-rank sector. Exceptional parameter sectors and general nonlinear independence are not certified. Raw rows and independent counts are distinct; identities are not counted as independent solely by their number.
+Eq(N_phys, -F + N_q - S/2)
+Eq(N_q, 2)
+Eq(F, 2)
+Eq(S, 0)
+Eq(N_phys, 0)</pre></details><details><summary>Recorded consistency rounds and termination · partial_record</summary><pre tabindex="0">All returned mechanical constraints replayed on the generic polynomial surface. Independence and exceptional sectors remain conditional.</pre></details><details><summary>Termination</summary><pre tabindex="0">{
+  &quot;status&quot;: &quot;closed_generic_replay&quot;,
+  &quot;closed_on_chart&quot;: true,
+  &quot;unresolved_multiplier_system&quot;: false,
+  &quot;obstruction&quot;: null,
+  &quot;scope&quot;: &quot;All returned mechanical constraints replayed on the generic polynomial surface. Independence and exceptional sectors remain conditional.&quot;,
+  &quot;multiplier_branches&quot;: [
+    {
+      &quot;assignments&quot;: [],
+      &quot;residuals&quot;: [
+        {
+          &quot;text&quot;: &quot;0&quot;,
+          &quot;latex&quot;: &quot;0&quot;,
+          &quot;mathml&quot;: &quot;&lt;mn&gt;0&lt;/mn&gt;&quot;
+        },
+        {
+          &quot;text&quot;: &quot;0&quot;,
+          &quot;latex&quot;: &quot;0&quot;,
+          &quot;mathml&quot;: &quot;&lt;mn&gt;0&lt;/mn&gt;&quot;
+        }
+      ],
+      &quot;regularity&quot;: [],
+      &quot;preserved&quot;: true
+    }
+  ],
+  &quot;pending_constraints&quot;: [],
+  &quot;budgets&quot;: {
+    &quot;max_generations&quot;: 8
+  },
+  &quot;full_round_trace_recorded&quot;: false
+}</pre></details><details><summary>Certification</summary><pre tabindex="0">{
+  &quot;level&quot;: &quot;conditional&quot;,
+  &quot;scope&quot;: &quot;Finite-dimensional backend: at most quadratic velocities, generic constant-rank sector. Exceptional parameter sectors and general nonlinear independence are not certified.&quot;,
+  &quot;closure&quot;: &quot;closed_generic_replay&quot;,
+  &quot;classification&quot;: &quot;available_in_backend_scope&quot;,
+  &quot;independence&quot;: &quot;conditional&quot;,
+  &quot;blockers&quot;: [],
+  &quot;budgets&quot;: {
+    &quot;max_generations&quot;: 8
+  },
+  &quot;global_modes_certified&quot;: false
+}</pre></details><details><summary>Counts</summary><pre tabindex="0">{
+  &quot;configuration&quot;: 2,
+  &quot;primary&quot;: 1,
+  &quot;secondary&quot;: 1,
+  &quot;first_class&quot;: 2,
+  &quot;second_class&quot;: 0,
+  &quot;degrees_of_freedom&quot;: &quot;0&quot;,
+  &quot;recorded_higher_rows&quot;: 0
+}</pre></details><footer><a href="source.tar.gz">Source &amp; local calculator</a> · <a href="LICENSE.txt">GPL-3.0-or-later</a> · <a href="notices.txt">Credits</a> · <a href="references.html">References</a></footer></main></body></html>

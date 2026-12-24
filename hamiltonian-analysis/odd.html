@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odd canonical pair · Hamiltonian Analysis</title>
+<link rel="stylesheet" href="gallery.css"><body><main>
+<nav><a href="../blog.html#hamiltonian-analysis">← Tijana Radenković · Blog</a> · <a href="index.html">Hamiltonian Analysis</a> · <a href="source.tar.gz">Source &amp; local calculator</a> · <a href="LICENSE.txt">GPL-3.0-or-later</a> · <a href="notices.txt">Credits</a> · <a href="references.html">References</a></nav>
+<h1>Odd canonical pair</h1><strong>DoF · even 0 (dim Γ = 0) · odd 1 (dim Γ = 2)</strong><p>exact primary closure</p><p>Per parity, dim Γ = 2N − 2F − S and local DoF = dim Γ / 2. N counts configuration components, F and S independent first- and second-class constraints. Odd DoF is half the Grassmann dimension over the declared algebra. Keep the two sectors separate. No boundary or global modes are counted.</p><a href="odd.pdf">Read PDF</a> · <a download href="odd.input.json">Run input</a> · <a download href="odd.json">Calculation JSON</a> · <a download href="odd.tex">TeX report</a><p>Load the run input in the local calculator and select Run Hamiltonian analysis. Saved evidence and new solver jobs are independent.</p><p>Local bulk canonical super-phase-space component dimensions over the declared coefficient algebra. Both Dirac DoF values are half their respective phase dimensions; the odd half is not a canonical-pair decomposition. Even canonical pairs are asserted only in the ultralocal finite symplectic case. This is not a particle, helicity or real Majorana mode count; reality and boundary conditions require separate audits. No body rank alone certifies a count.</p><details><summary>Submitted input</summary><pre tabindex="0">{
+  &quot;mode&quot;: &quot;graded_affine&quot;,
+  &quot;specification&quot;: {
+    &quot;name&quot;: &quot;Odd canonical pair&quot;,
+    &quot;fields&quot;: [
+      &quot;theta&quot;,
+      &quot;bar&quot;
+    ],
+    &quot;velocities&quot;: [
+      &quot;vtheta&quot;,
+      &quot;vbar&quot;
+    ],
+    &quot;spatial_coordinates&quot;: [
+      &quot;x&quot;
+    ],
+    &quot;parities&quot;: [
+      1,
+      1
+    ],
+    &quot;parameters&quot;: [],
+    &quot;density&quot;: &quot;bar*vtheta&quot;
+  }
+}</pre></details><details open><summary>Starting graded action · computed</summary><pre tabindex="0">Exact ordered component density.
+bar*vtheta</pre></details><details><summary>Canonical momenta · computed</summary><pre tabindex="0">Right derivative with respect to declared velocities.
+bar
+0</pre></details><details><summary>Primary constraints · computed</summary><pre tabindex="0">Independent graph constraints p-a(q).
+-bar + pi_theta
+pi_bar</pre></details><details><summary>Canonical Hamiltonian density · computed</summary><pre tabindex="0">Velocity-free after Legendre subtraction.
+0</pre></details><details><summary>Constraint generations</summary><pre tabindex="0">[1] -bar + pi_theta   Right Legendre derivative; parity 1
+[1] pi_bar   Right Legendre derivative; parity 1</pre></details><details><summary>Primary graded brackets · computed</summary><pre tabindex="0">Exact graded row reduction audited by replay. Pivot counts are not terminal class counts.</pre></details><details><summary>Exact ultralocal primary graded bracket (not terminal classification).</summary><pre tabindex="0">{
+  &quot;rows&quot;: 2,
+  &quot;columns&quot;: 2,
+  &quot;scope&quot;: &quot;Exact ultralocal primary graded bracket (not terminal classification).&quot;,
+  &quot;representation&quot;: &quot;sparse_operator&quot;,
+  &quot;coordinates&quot;: [
+    &quot;x&quot;
+  ],
+  &quot;entries&quot;: [
+    {
+      &quot;row&quot;: 0,
+      &quot;column&quot;: 1,
+      &quot;terms&quot;: [
+        {
+          &quot;powers&quot;: [
+            0
+          ],
+          &quot;coefficient&quot;: {
+            &quot;text&quot;: &quot;-1&quot;,
+            &quot;latex&quot;: &quot;\\text{-1}&quot;,
+            &quot;mathml&quot;: &quot;&lt;math&gt;&lt;mtext&gt;-1&lt;/mtext&gt;&lt;/math&gt;&quot;,
+            &quot;grassmann_terms&quot;: [
+              {
+                &quot;coefficient&quot;: &quot;Integer(-1)&quot;,
+                &quot;odd_monomial&quot;: []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      &quot;row&quot;: 1,
+      &quot;column&quot;: 0,
+      &quot;terms&quot;: [
+        {
+          &quot;powers&quot;: [
+            0
+          ],
+          &quot;coefficient&quot;: {
+            &quot;text&quot;: &quot;-1&quot;,
+            &quot;latex&quot;: &quot;\\text{-1}&quot;,
+            &quot;mathml&quot;: &quot;&lt;math&gt;&lt;mtext&gt;-1&lt;/mtext&gt;&lt;/math&gt;&quot;,
+            &quot;grassmann_terms&quot;: [
+              {
+                &quot;coefficient&quot;: &quot;Integer(-1)&quot;,
+                &quot;odd_monomial&quot;: []
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}</pre></details><details><summary>First- and second-class classification · certified</summary><pre tabindex="0">Constant primary matrix; every left-kernel source identically vanishes.</pre></details><details><summary>Physical phase dimensions and Dirac degrees of freedom by parity · certified</summary><pre tabindex="0">Local bulk canonical super-phase-space component dimensions over the declared coefficient algebra. Both Dirac DoF values are half their respective phase dimensions; the odd half is not a canonical-pair decomposition. Even canonical pairs are asserted only in the ultralocal finite symplectic case. This is not a particle, helicity or real Majorana mode count; reality and boundary conditions require separate audits. No body rank alone certifies a count.</pre></details><details><summary>Recorded termination · certified</summary><pre tabindex="0">Constant primary matrix; every left-kernel source identically vanishes.
+0
+0</pre></details><details><summary>Certification</summary><pre tabindex="0">{
+  &quot;level&quot;: &quot;exact_primary_closure&quot;,
+  &quot;scope&quot;: &quot;Local bulk canonical super-phase-space component dimensions over the declared coefficient algebra. Both Dirac DoF values are half their respective phase dimensions; the odd half is not a canonical-pair decomposition. Even canonical pairs are asserted only in the ultralocal finite symplectic case. This is not a particle, helicity or real Majorana mode count; reality and boundary conditions require separate audits. No body rank alone certifies a count.&quot;,
+  &quot;closure&quot;: &quot;proved&quot;
+}</pre></details><details><summary>Counts</summary><pre tabindex="0">{
+  &quot;configuration_even&quot;: 0,
+  &quot;configuration_odd&quot;: 2,
+  &quot;primary_even&quot;: 0,
+  &quot;primary_odd&quot;: 2,
+  &quot;primary_body_rank_even&quot;: 0,
+  &quot;primary_body_rank_odd&quot;: 2,
+  &quot;nonzero_compatibility_rows&quot;: 0,
+  &quot;pending_multiplier_rows&quot;: 0,
+  &quot;first_class_even&quot;: 0,
+  &quot;first_class_odd&quot;: 0,
+  &quot;second_class_even&quot;: 0,
+  &quot;second_class_odd&quot;: 2,
+  &quot;reduced_phase_dimension_even&quot;: 0,
+  &quot;reduced_phase_dimension_odd&quot;: 2,
+  &quot;bosonic_canonical_pairs&quot;: 0,
+  &quot;even_dirac_dof&quot;: &quot;0&quot;,
+  &quot;odd_dirac_dof&quot;: &quot;1&quot;,
+  &quot;odd_canonical_pair_equivalents&quot;: &quot;1&quot;,
+  &quot;first_class&quot;: 0,
+  &quot;second_class&quot;: 2,
+  &quot;degrees_of_freedom&quot;: null
+}</pre></details><footer><a href="source.tar.gz">Source &amp; local calculator</a> · <a href="LICENSE.txt">GPL-3.0-or-later</a> · <a href="notices.txt">Credits</a> · <a href="references.html">References</a></footer></main></body></html>

@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,longtable,array}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{graphicx}
+\allowdisplaybreaks
+\usepackage{graphicx}\begin{document}
+\section*{Hamiltonian Analysis}
+\noindent\textbf{DoF: 1}\par
+conditional  /  regular sector  /  general solver\par
+\section*{Symbolic tensor presentation}
+\textit{The component calculations and their proof scopes follow below.}
+i,j,k label the declared spatial coordinates; $\mu $=(0,i) adds time. A labels the independently declared fields or coordinates; I labels primary constraints. C\_I\textasciicircum{}(n) denotes the exact stored constraint-density table, with I ranging over the displayed multiplicity. M\_A denotes the computed momentum table. These indexed lookup definitions are not covariant identities. Their explicit formulas remain in the component audit. No covariance or antisymmetry is inferred from names such as q1 or omega12.
+\subsection*{Action}
+\noindent -m**2*q(x)**2/2 + vq*p(x) - p(x)**2/2 - Derivative(q(x), x)**2/2\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle - \frac{m^{2} q^{2}{\left(x \right)}}{2} + vq p{\left(x \right)} - \frac{p^{2}{\left(x \right)}}{2} - \frac{\left(\frac{d}{d x} q{\left(x \right)}\right)^{2}}{2}$}\]
+\subsection*{Time and spatial decomposition}
+\noindent Exact ordinary-velocity decomposition of the computed density\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle \mathcal{L}={\mathcal{L}}_{velocity}+{\mathcal{L}}_{0}$}\]
+\noindent Zero ordinary velocities; spatial jets and temporal connection terms remain\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\mathcal{L}}_{0}={\mathcal{L}|}_{{\partial }_{0}{q}^{A}=0}$}\]
+\noindent $\mu $=(0,i); spatial coordinates are those of the declaration\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\partial }_{\mu }=({\partial }_{0},{\partial }_{i})$}\]
+\subsection*{First variation}
+\noindent Finite chain rule: J runs over exactly the spatial jets in the density, including J=empty for q\textasciicircum{}A; time velocities are separate. In a mechanical system J is empty and $\partial $\_0=d/dt.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle \delta \mathcal{L}={\sum }_{J,A}\frac{\partial \mathcal{L}}{\partial ({\partial }_{J}{q}^{A})}\delta ({\partial }_{J}{q}^{A})+{\pi (q)}_{A}\delta ({\partial }_{0}{q}^{A})$}\]
+\subsection*{Canonical momenta}
+\noindent A enumerates the independently declared fields; no spacetime tensor type is assumed\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\pi (q)}_{A}=\frac{\partial \mathcal{L}}{\partial ({\partial }_{0}{q}^{A})}$}\]
+\noindent M\_A is the exact computed Legendre momentum table, inspectable in the component audit\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\pi (q)}_{A}={M}_{A}$}\]
+\subsection*{Primary constraints}
+\noindent Exact component-density lookup family; I=1,...,2\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\Phi }_{I}^{(1)}={C}_{I}^{(1)}\approx 0$}\]
+\subsection*{Hamiltonians}
+\noindent Exact velocity-affine Hamiltonian\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\mathcal{H}}_{c}=-{\mathcal{L}}_{0}$}\]
+\noindent Total Hamiltonian over the recorded independent primary component list\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {H}_{T}={H}_{c}+\int {d}^{1}x{u}^{I}{P}_{I}$}\]
+\clearpage\section*{Component calculation and recorded proofs}
+\section*{Canonical field pair}
+Each stage reports its own certified scope. Intermediate row counts are
+not asserted to be independent constraints. A partial checkpoint does not
+certify full Dirac closure or first/second-class classification.
+\subsection*{Input}
+Spatial coordinates: x\par
+Fields:\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q{\left(x \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$p{\left(x \right)}$}\]
+Velocities: vq, vp\par
+Parameters: m\par
+\begin{align*}
+\mathcal L &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{m^{2} q^{2}{\left(x \right)}}{2} + vq p{\left(x \right)} - \frac{p^{2}{\left(x \right)}}{2}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{\left(\frac{d}{d x} q{\left(x \right)}\right)^{2}}{2}\right)$}\\
+\end{align*}
+\subsection*{Original affine Legendre map}
+Action-derived primary constraints: 2.\par
+Later consistency and classification are not supplied by the Legendre map.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\mathcal H_C = \frac{m^{2} q^{2}{\left(x \right)}}{2} + \frac{p^{2}{\left(x \right)}}{2} + \frac{\left(\frac{d}{d x} q{\left(x \right)}\right)^{2}}{2}$}\]
+Primary P0: Legendre map.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{q}{\left(x \right)} = p{\left(x \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{0} = - p{\left(x \right)} + \pi_{q}{\left(x \right)}\approx0$}\]
+Primary P1: Legendre map.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{p}{\left(x \right)} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$P_{1} = \pi_{p}{\left(x \right)}\approx0$}\]
+\[H_T=\int d^d x\,\left(\mathcal H_C+\sum_i u^iP_i\right).\]
+\subsection*{First/second-class classification}
+No complete classification certificate is provided by these saved stages. Verified subsets, when supplied, are listed above; remaining class assignments and total counts are unconfirmed.\par
+The full bracket matrix of all later constraints has not been supplied to this report.\par
+\subsection*{Degrees of freedom}
+\[N_{\mathrm{phys}}=\frac{2N-2F-S}{2}\]
+Here N is the number of canonical pairs, F and S are independent first- and second-class counts. No numerical value is certified by this checkpoint.\par
+\subsection*{Regularity and poles}
+No explicit chart conditions were recorded by these stages.\par
+\subsection*{Unfinished work}
+Exact raw-action calculation on the recorded local regular sector. All nonzero chart conditions remain required. Singular sectors, boundary and global modes are outside this result. Generic local bulk QQ(D); exceptional symbols, boundary/global modes and singular/nonlinear sectors excluded\par
+Derived constraints in the recorded canonical frame of the count certificate. These equations are not relabelled as original-frame Dirac generations.\par
+\newpage
+\section*{Derivation steps and recorded constraint lineage}
+\subsection*{1. Action and declarations}
+The submitted Lagrangian or component density.\par
+\[S[\Phi]=\int dt\,d^d x\,\mathcal L(\Phi,\partial_t\Phi,\partial_i\Phi).\]
+\begin{longtable}{lll}Configuration variable & Velocity & Momentum\\\hline
+$q{\left(x \right)}$ & $vq$ & $\pi_{q}{\left(x\right)}$\\
+$p{\left(x \right)}$ & $vp$ & $\pi_{p}{\left(x\right)}$\\
+\end{longtable}
+The following expression is the full submitted Lagrangian density $\mathcal L$.
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$- \frac{m^{2} q^{2}{\left(x \right)}}{2} + vq p{\left(x \right)} - \frac{p^{2}{\left(x \right)}}{2} - \frac{\left(\frac{d}{d x} q{\left(x \right)}\right)^{2}}{2}$}\]
+\subsection*{Time and spatial decomposition}
+Exact separation L=L\_velocity+L\_zero\_velocity. Ordinary velocities are set to zero; spatial derivatives and temporal connection terms remain. This is not a gauge choice.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$L_{velocity} = vq p{\left(x \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$L_{zero,velocity} = - \frac{m^{2} q^{2}{\left(x \right)}}{2} - \frac{p^{2}{\left(x \right)}}{2} - \frac{\left(\frac{d}{d x} q{\left(x \right)}\right)^{2}}{2}$}\]
+\subsection*{First variation of the starting Lagrangian}
+Exact local chain rule before integration by parts. Delta symbols denote independent variations of fields, velocities and spatial jets.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\delta_{1} = \operatorname{variation}{\left(q{\left(x \right)} \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\delta_{2} = \operatorname{variation}{\left(p{\left(x \right)} \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\delta_{3} = \operatorname{variation}{\left(vq \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\delta_{4} = \operatorname{variation}{\left(\frac{d}{d x} q{\left(x \right)} \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\delta_{L} = - \delta_{1} m^{2} q{\left(x \right)} + \delta_{2} \left(vq - p{\left(x \right)}\right) + \delta_{3} p{\left(x \right)} - \delta_{4} \frac{d}{d x} q{\left(x \right)}$}\]
+\subsection*{2. Canonical momenta}
+Each momentum follows from differentiation with respect to the corresponding velocity.\par
+\[\pi_A:=\frac{\partial\mathcal L}{\partial(\partial_t\Phi^A)}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{q}{\left(x\right)} = \frac{d}{d vq} L$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{p}{\left(x\right)} = \frac{d}{d vp} L$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{q}{\left(x\right)} = p{\left(x \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{p}{\left(x\right)} = 0$}\]
+\subsection*{3. Legendre map and primary constraints}
+Velocity-affine Legendre map; later classification is not inferred.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\phi_{1} = - p{\left(x \right)} + \pi_{q}{\left(x\right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\phi_{2} = \pi_{p}{\left(x\right)}$}\]
+\subsection*{4. Canonical and total Hamiltonian}
+The total Hamiltonian adds primary constraints with undetermined multipliers. Constructed directly from the displayed primary constraints in the unreduced frame.\par
+\[H_T=\int d^d x\left(\mathcal H_c+\sum_{a\in\mathrm{primary}}u_a\phi_a\right).\]
+Explicit canonical expression, followed by the total expression (density for field modes):\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{m^{2} q^{2}{\left(x \right)}}{2} + \frac{p^{2}{\left(x \right)}}{2} + \frac{\left(\frac{d}{d x} q{\left(x \right)}\right)^{2}}{2}$}\]
+\allowdisplaybreaks
+\begin{align*}
+& \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{m^{2} q^{2}{\left(x \right)}}{2} + \frac{p^{2}{\left(x \right)}}{2} - p{\left(x \right)} u_{1}{\left(x\right)}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\pi_{p}{\left(x\right)} u_{2}{\left(x\right)} + \pi_{q}{\left(x\right)} u_{1}{\left(x\right)} + \frac{\left(\frac{d}{d x} q{\left(x \right)}\right)^{2}}{2}\right)$}\\
+\end{align*}
+\subsection*{5. Consistency and later generations}
+Mechanical rows include a replay of raw brackets and reduction on the constraints available at that step. Other modes retain recorded origins; unrecorded terminal consistency is not reconstructed.\par
+\[\dot\phi_a=\partial_t\phi_a+\{\phi_a,H_T\}\approx0.\]
+\subsubsection*{Primary constraints: generation 1}
+\noindent $\phi_{1}\approx0$. Origin: affine Legendre map\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$- p{\left(x \right)} + \pi_{q}{\left(x\right)}$}\]
+\noindent $\phi_{2}\approx0$. Origin: affine Legendre map\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\pi_{p}{\left(x\right)}$}\]
+\subsection*{6. Constraint brackets and classification}
+First class: 0; second class: 2. Counts do not assign an individual class to every displayed constraint.\par
+\subsection*{7. Reducibility and regularity}
+Identities and nonzero chart factors returned by the backend.\par
+\subsection*{8. Physical degrees of freedom}
+N\_phys = 2 - 0 - 2/2 = 1\par
+\subsection*{Recorded parent-child relations}
+Arrows follow exact recorded origins. Missing arrows do not certify closure.\par
+Graph IDs c1, c2, ... refer to the first, second, ... returned constraints (core report indices 0, 1, ...).
+\begin{longtable}{lll}
+Parent & Child & Transition\\\hline
+\end{longtable}
+\section*{Common Dirac procedure contract}
+\subsection*{Saved raw-action computation phases}
+legendre: 0.005 seconds; next: primary\_stability\par
+primary\_stability: 0.028 seconds; next: configuration\_reduction\par
+configuration\_reduction: 0.002 seconds; next: configuration\_reduction\par
+configuration\_reduction: 0.000 seconds; next: configuration\_evolution\par
+configuration\_evolution: 0.006 seconds; next: configuration\_evolution\par
+configuration\_evolution: 0.000 seconds; next: algebraic\_preparation\par
+algebraic\_preparation: 0.000 seconds; next: stabilization\par
+stabilization: 0.007 seconds; next: stabilization\par
+stabilization: 0.000 seconds; next: stabilization\par
+stabilization: 0.000 seconds; next: weak\_division\par
+weak\_division: 0.008 seconds; next: weak\_division\par
+weak\_division: 0.000 seconds; next: weak\_division\par
+weak\_division: 0.000 seconds; next: weak\_division\par
+weak\_division: 0.000 seconds; next: weak\_division\par
+weak\_division: 0.000 seconds; next: weak\_division\par
+weak\_division: 0.000 seconds; next: weak\_sparse\par
+weak\_sparse: 0.000 seconds; next: weak\_differential\par
+weak\_differential: 0.000 seconds; next: weak\_refinement\par
+weak\_refinement: 0.000 seconds; next: normalize\_sources\par
+normalize\_sources: 0.000 seconds; next: choose\_continuation\par
+choose\_continuation: 0.000 seconds; next: ordinary\_classification\par
+ordinary\_classification: 0.068 seconds; next: complete\par
+\noindent Starting action and declarations: available\par
+The submitted Lagrangian or component density.\par
+\noindent Time and spatial decomposition: computed\par
+Exact separation L=L\_velocity+L\_zero\_velocity. Ordinary velocities are set to zero; spatial derivatives and temporal connection terms remain. This is not a gauge choice.\par
+\noindent Definitions and index conventions: not\_applicable\par
+No connection or curvature declaration was supplied; no curvature is inferred from field names.\par
+\noindent First variation: available\par
+Exact local chain rule before integration by parts. Delta symbols denote independent variations of fields, velocities and spatial jets.\par
+\noindent Derivation of canonical momenta: available\par
+Each momentum follows from differentiation with respect to the corresponding velocity.\par
+\noindent Primary constraints: available\par
+Velocity-affine Legendre map; later classification is not inferred.\par
+\noindent Canonical and total Hamiltonian: available\par
+The total Hamiltonian adds primary constraints with undetermined multipliers. Constructed directly from the displayed primary constraints in the unreduced frame.\par
+\noindent Consistency and later constraint generations: certified\_equivalent\_family\par
+Derived constraints in the recorded canonical frame of the count certificate. These equations are not relabelled as original-frame Dirac generations.\par
+\noindent Bianchi and Noether identities: not\_recorded\par
+This backend has not computed or stored this section; no missing derivation is inferred.\par
+\noindent Poisson brackets: not\_expanded\par
+Closure and classification use the exact saved canonical block certificates. A full expanded Poisson matrix is not reconstructed by the web adapter.\par
+\noindent First- and second-class classification: conditional\par
+Exact raw-action calculation on the recorded local regular sector. All nonzero chart conditions remain required. Singular sectors, boundary and global modes are outside this result. Classification comes from the saved raw-action certificate; no legacy classification is substituted.\par
+\noindent Relations between constraints and regularity: available\par
+Identities and nonzero chart factors returned by the backend.\par
+\noindent Independent counting and physical degrees of freedom: conditional\par
+Exact raw-action calculation on the recorded local regular sector. All nonzero chart conditions remain required. Singular sectors, boundary and global modes are outside this result. Generic local bulk QQ(D); exceptional symbols, boundary/global modes and singular/nonlinear sectors excluded Raw rows and independent counts are distinct; identities are not counted as independent solely by their number.\par
+\noindent Recorded consistency rounds and termination: saved\_phase\_history\par
+Saved raw-action computation phases, with exact proof boundaries. These phase names are not original Dirac generation labels. Exact raw-action calculation on the recorded local regular sector. All nonzero chart conditions remain required. Singular sectors, boundary and global modes are outside this result. Generic local bulk QQ(D); exceptional symbols, boundary/global modes and singular/nonlinear sectors excluded\par
+\subsection*{Independent counting}
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$N_{phys} = - F + N_{q} - \frac{S}{2}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$N_{q} = 2$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$F = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$S = 2$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$N_{phys} = 1$}\]
+\subsection*{Termination}
+verified\_on\_chart; closed on stated chart: True\par
+Recorded computation limits: \{'max\_columns': 8192, 'max\_rows': 160000, 'support\_rounds': 2, 'use\_projection\_transport': True\}\par
+\subsection*{Generation provenance}
+Generation 1: \{'legendre\_recorded': 2\}\par
+No full chronological round trace is recorded; counts do not reconstruct it.\par
+\end{document}

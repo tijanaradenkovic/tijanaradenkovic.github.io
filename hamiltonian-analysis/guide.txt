@@ -1,0 +1,112 @@
+Hamiltonian Analysis | Guide for the academic edition
+=====================================================
+
+Read a saved result
+-------------------
+Open Saved calculations. Start with Canonical field pair. Each page gives
+the count and proof scope first. Read PDF opens the typeset record. Expand
+individual derivation sections for exact expressions and scroll wide blocks
+sideways. Use Calculation JSON for evidence and Run input for a new job.
+The public pages serve files only. No account or computation is required.
+
+Run the calculator on your computer
+-----------------------------------
+Download Source & local calculator from the public gallery and extract it.
+On Linux, macOS or WSL with Python 3.10+ use the following commands in the
+extracted hamiltonian-analysis directory.
+
+    python3 -m venv .venv
+    . .venv/bin/activate
+    python -m pip install .
+    hamiltonian-analysis-web --port 8765
+
+Visit http://127.0.0.1:8765/ in that computer's browser. Keep the terminal
+running. Optional acceleration is available with pip install '.[fast]'.
+Choose the environment before starting a long run. New PDF exports require
+pdflatex with AMS packages, geometry and graphicx. The archive PDFs work
+without TeX. Only run actions and compile TeX from sources you trust.
+
+Reproduce or modify a model
+---------------------------
+Use Load an input JSON file with a downloaded .input.json, then Run
+Hamiltonian analysis. A preset selects its complete bundled model, including
+any geometric construction. A field action opens in the editor. For editable
+components of the ten indexed models copy just the declaration object from
+Calculation JSON into the matching custom JSON editor. A fresh general run
+may require different resources or stop before the archived proof. To repeat
+the indexed proof route see docs/regular_form_flow.md and docs/proca_bf.md.
+The local Completed analyses reader also searches by section or expression.
+
+Choose Custom velocity-affine field action, select JSON and paste this object.
+
+{
+  "name": "Canonical field pair",
+  "spatial_coordinates": ["x"],
+  "fields": ["q", "p"],
+  "velocities": ["vq", "vp"],
+  "parameters": ["m"],
+  "density": "p*vq - (p**2 + D(q,x)**2 + m**2*q**2)/2"
+}
+
+The nth velocity belongs to the nth field. Declare one even or odd variable
+per component and all independent constants, here m. Use D(q,x) for a spatial
+derivative, * for multiplication and ** for powers. Keep this density affine
+in time derivatives. The Fields tab takes comma-separated names. Set m to
+zero by deleting the mass term and emptying parameters. Save input JSON
+before starting. Both versions have two primary second-class constraints
+and one local degree of freedom. Compare the hand calculation on the saved
+pair page. For mechanics use coordinates and lagrangian in place of fields
+and density and omit spatial_coordinates. The four-generation example
+shows how later constraints arise.
+
+For Custom graded velocity-affine action use JSON. The ordered parities
+array has one entry for each field. 0 means even, 1 means Grassmann odd.
+The matching velocity has the same parity. Preserve the order of odd
+factors. For example, try the following even density.
+
+{
+  "name": "Odd canonical pair",
+  "spatial_coordinates": ["x"],
+  "fields": ["theta", "bar"],
+  "velocities": ["vtheta", "vbar"],
+  "parities": [1, 1],
+  "parameters": [],
+  "density": "bar*vtheta"
+}
+
+Pause and continue
+------------------
+For durable field jobs choose Pause and save calculation. Wait for the pause
+to finish, then choose Resume saved calculation. Use the same browser origin,
+working directory, source and Python environment after a restart. The browser
+remembers a job ID. The server keeps trusted state in .hamiltonian-analysis-runs/
+or HAMILTONIAN_ANALYSIS_RUN_DIR. Keep that folder private. Never load someone
+else's checkpoint. A changed runtime can require a new run. An interrupted
+atomic phase can repeat. The default field budget is one hour per invocation.
+A proof obstruction may require new mathematics or a new search budget.
+Cancel on transient jobs ends the job. A downloaded result cannot resume it.
+
+Read and export
+---------------
+Follow L, the momenta and primary constraints, H_c and H_T, then each
+consistency equation {C,H_T} ≈ 0. Check which multipliers it fixes and
+which independent constraints survive. ≈ means equality on the constraint
+surface. Check the stated phase space of each bracket block, identity and
+rank. Missing entries imply zero only when the block explicitly says so.
+Some reference records retain equations without every multiplier round.
+Use indexed expressions for families and the component records for signs,
+orders and exact rows. A chart requires its nonzero pivots and regularity
+conditions. A linearized rank is specific to its background and covector.
+
+For each parity compute 2N - 2F - S from configuration count N and independent
+first- and second-class counts F and S after reducibility. Divide by two for
+the Dirac count. Half the odd Grassmann phase dimension can be fractional.
+Keep even and odd answers separate. A partial result leaves the unresolved
+count open. Inspect the last generation, pending equations and termination
+reason. Abstract 3BF gives a conditional formula while stabilization remains
+open. For the linearized gravity example only the linearized count is given.
+
+Use the report tab for TeX, PDF when available, and result JSON. Opening a
+saved calculation does not reverify a proof. Large expressions may appear
+as wrapped TeX source to preserve every term. Keep the scope with any quoted
+number. Cite the revision and the action, including regularity assumptions.

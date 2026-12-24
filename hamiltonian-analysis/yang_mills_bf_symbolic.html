@@ -1,0 +1,2077 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yang–Mills · symbolic group · full constrained BF action · Hamiltonian Analysis</title>
+<link rel="stylesheet" href="gallery.css"><body><main>
+<nav><a href="../blog.html#hamiltonian-analysis">← Tijana Radenković · Blog</a> · <a href="index.html">Hamiltonian Analysis</a> · <a href="source.tar.gz">Source &amp; local calculator</a> · <a href="LICENSE.txt">GPL-3.0-or-later</a> · <a href="notices.txt">Credits</a> · <a href="references.html">References</a></nav>
+<h1>Yang–Mills · symbolic group · full constrained BF action</h1><strong>DoF · 2*r</strong><p>conditional</p><p>Per parity, dim Γ = 2N − 2F − S and local DoF = dim Γ / 2. N counts configuration components, F and S independent first- and second-class constraints. Odd DoF is half the Grassmann dimension over the declared algebra. Keep the two sectors separate. No boundary or global modes are counted.</p><a href="yang_mills_bf_symbolic.pdf">Read PDF</a> · <a download href="yang_mills_bf_symbolic.input.json">Run input</a> · <a download href="yang_mills_bf_symbolic.json">Calculation JSON</a> · <a download href="yang_mills_bf_symbolic.tex">TeX report</a><p>Load the run input in the local calculator and select Run Hamiltonian analysis. Saved evidence and new solver jobs are independent.</p><p>Indexed certificate for regular quadratic curvature actions with algebraic auxiliaries. Jacobi and a symmetric, ad-invariant, nondegenerate internal metric are assumed; g != 0 and a fixed background coframe. Local bulk count only; boundary and global modes are outside scope.</p><details><summary>Submitted input</summary><pre tabindex="0">{
+  &quot;mode&quot;: &quot;yang_mills_bf_symbolic&quot;
+}</pre></details><details open><summary>Starting action and declarations · certified_metric_lie_local_bulk</summary><pre tabindex="0">Original quadratic BF density with every bilinear contracted by kappa_IJ; repeated I,J are summed. M and zeta retain all 16 ordered components each.
+Eq(L, B[I, 0, 1]*F[J, 2, 3]*kappa[I, J] + B[I, 0, 1]*kappa[I, J]*lam[J, 2, 3] - B[I, 0, 2]*F[J, 1, 3]*kappa[I, J] - B[I, 0, 2]*kappa[I, J]*lam[J, 1, 3] + B[I, 0, 3]*F[J, 1, 2]*kappa[I, J] + B[I, 0, 3]*kappa[I, J]*lam[J, 1, 2] + B[I, 1, 2]*F[J, 0, 3]*kappa[I, J] + B[I, 1, 2]*kappa[I, J]*lam[J, 0, 3] - B[I, 1, 3]*F[J, 0, 2]*kappa[I, J] - B[I, 1, 3]*kappa[I, J]*lam[J, 0, 2] + B[I, 2, 3]*F[J, 0, 1]*kappa[I, J] + B[I, 2, 3]*kappa[I, J]*lam[J, 0, 1] - F[J, 0, 1]*kappa[I, J]*zeta[I, 2, 3] + F[J, 0, 1]*kappa[I, J]*zeta[I, 3, 2] + F[J, 0, 2]*kappa[I, J]*zeta[I, 1, 3] - F[J, 0, 2]*kappa[I, J]*zeta[I, 3, 1] - F[J, 0, 3]*kappa[I, J]*zeta[I, 1, 2] + F[J, 0, 3]*kappa[I, J]*zeta[I, 2, 1] + F[J, 1, 2]*kappa[I, J]*zeta[I, 0, 3] - F[J, 1, 2]*kappa[I, J]*zeta[I, 3, 0] - F[J, 1, 3]*kappa[I, J]*zeta[I, 0, 2] + F[J, 1, 3]*kappa[I, J]*zeta[I, 2, 0] + F[J, 2, 3]*kappa[I, J]*zeta[I, 0, 1] - F[J, 2, 3]*kappa[I, J]*zeta[I, 1, 0] + 24*M[I, 0, 0]*kappa[I, J]*zeta[J, 0, 0] + 24*M[I, 0, 1]*kappa[I, J]*zeta[J, 0, 1] + 24*M[I, 0, 2]*kappa[I, J]*zeta[J, 0, 2] + 24*M[I, 0, 3]*kappa[I, J]*zeta[J, 0, 3] + 24*M[I, 1, 0]*kappa[I, J]*zeta[J, 1, 0] + 24*M[I, 1, 1]*kappa[I, J]*zeta[J, 1, 1] + 24*M[I, 1, 2]*kappa[I, J]*zeta[J, 1, 2] + 24*M[I, 1, 3]*kappa[I, J]*zeta[J, 1, 3] + 24*M[I, 2, 0]*kappa[I, J]*zeta[J, 2, 0] + 24*M[I, 2, 1]*kappa[I, J]*zeta[J, 2, 1] + 24*M[I, 2, 2]*kappa[I, J]*zeta[J, 2, 2] + 24*M[I, 2, 3]*kappa[I, J]*zeta[J, 2, 3] + 24*M[I, 3, 0]*kappa[I, J]*zeta[J, 3, 0] + 24*M[I, 3, 1]*kappa[I, J]*zeta[J, 3, 1] + 24*M[I, 3, 2]*kappa[I, J]*zeta[J, 3, 2] + 24*M[I, 3, 3]*kappa[I, J]*zeta[J, 3, 3] - 12*M[J, 0, 1]*kappa[I, J]*lam[I, 2, 3]/g + 12*M[J, 0, 2]*kappa[I, J]*lam[I, 1, 3]/g - 12*M[J, 0, 3]*kappa[I, J]*lam[I, 1, 2]/g + 12*M[J, 1, 0]*kappa[I, J]*lam[I, 2, 3]/g - 12*M[J, 1, 2]*kappa[I, J]*lam[I, 0, 3]/g + 12*M[J, 1, 3]*kappa[I, J]*lam[I, 0, 2]/g - 12*M[J, 2, 0]*kappa[I, J]*lam[I, 1, 3]/g + 12*M[J, 2, 1]*kappa[I, J]*lam[I, 0, 3]/g - 12*M[J, 2, 3]*kappa[I, J]*lam[I, 0, 1]/g + 12*M[J, 3, 0]*kappa[I, J]*lam[I, 1, 2]/g - 12*M[J, 3, 1]*kappa[I, J]*lam[I, 0, 2]/g + 12*M[J, 3, 2]*kappa[I, J]*lam[I, 0, 1]/g)</pre></details><h2>Time and spatial decomposition</h2><div tabindex="0" class="formula"><math><mrow><mi>ℒ</mi><mo>=</mo><mrow><msub><mi>ℒ</mi><mi>velocity</mi></msub><mo>+</mo><msub><mi>ℒ</mi><mi>0</mi></msub></mrow></mrow></math></div><div tabindex="0" class="formula"><math><mrow><msub><mi>ℒ</mi><mi>0</mi></msub><mo>=</mo><msub><mrow><mi>ℒ</mi><mo>|</mo></mrow><mrow><mrow><msub><mi>∂</mi><mi>0</mi></msub><msup><mi>q</mi><mi>A</mi></msup><mo>=</mo><mn>0</mn></mrow></mrow></msub></mrow></math></div><div tabindex="0" class="formula"><math><mrow><msub><mi>∂</mi><mi>μ</mi></msub><mo>=</mo><mrow><mo>(</mo><msub><mi>∂</mi><mi>0</mi></msub><mo>,</mo><msub><mi>∂</mi><mi>i</mi></msub><mo>)</mo></mrow></mrow></math></div><details><summary>Time and spatial decomposition · certified_metric_lie_local_bulk</summary><pre tabindex="0">Scalar contraction template: each quadratic product denotes the invariant internal pairing, not a choice of abelian group. F_0i = dot(A_i) - (D_i A_0).
+Eq(L_template, B_01*F_23 + B_01*lam_23 - B_02*F_13 - B_02*lam_13 + B_03*F_12 + B_03*lam_12 + B_12*F_03 + B_12*lam_03 - B_13*F_02 - B_13*lam_02 + B_23*F_01 + B_23*lam_01 - F_01*zeta_23 + F_01*zeta_32 + F_02*zeta_13 - F_02*zeta_31 - F_03*zeta_12 + F_03*zeta_21 + F_12*zeta_03 - F_12*zeta_30 - F_13*zeta_02 + F_13*zeta_20 + F_23*zeta_01 - F_23*zeta_10 + 24*M_00*zeta_00 + 24*M_01*zeta_01 - 12*M_01*lam_23/g + 24*M_02*zeta_02 + 12*M_02*lam_13/g + 24*M_03*zeta_03 - 12*M_03*lam_12/g + 24*M_10*zeta_10 + 12*M_10*lam_23/g + 24*M_11*zeta_11 + 24*M_12*zeta_12 - 12*M_12*lam_03/g + 24*M_13*zeta_13 + 12*M_13*lam_02/g + 24*M_20*zeta_20 - 12*M_20*lam_13/g + 24*M_21*zeta_21 + 12*M_21*lam_03/g + 24*M_22*zeta_22 + 24*M_23*zeta_23 - 12*M_23*lam_01/g + 24*M_30*zeta_30 + 12*M_30*lam_12/g + 24*M_31*zeta_31 - 12*M_31*lam_02/g + 24*M_32*zeta_32 + 12*M_32*lam_01/g + 24*M_33*zeta_33)</pre></details><h2>Definitions and index conventions</h2><div tabindex="0" class="formula"><math><mrow><msubsup><mi>F</mi><mi>μν</mi><mi>I</mi></msubsup><mo>=</mo><mrow><msub><mi>∂</mi><mi>μ</mi></msub><msubsup><mi>A</mi><mi>ν</mi><mi>I</mi></msubsup><mo>−</mo><msub><mi>∂</mi><mi>ν</mi></msub><msubsup><mi>A</mi><mi>μ</mi><mi>I</mi></msubsup><mo>+</mo><msubsup><mi>f</mi><mi>JK</mi><mi>I</mi></msubsup><msubsup><mi>A</mi><mi>μ</mi><mi>J</mi></msubsup><msubsup><mi>A</mi><mi>ν</mi><mi>K</mi></msubsup></mrow></mrow></math></div><div tabindex="0" class="formula"><math><mrow><msub><mi>G</mi><mi>I</mi></msub><mo>=</mo><mrow><msub><mi>∂</mi><mi>i</mi></msub><msubsup><mi>π</mi><mi>I</mi><mi>i</mi></msubsup><mo>−</mo><msubsup><mi>f</mi><mi>KI</mi><mi>J</mi></msubsup><msubsup><mi>A</mi><mi>i</mi><mi>K</mi></msubsup><msubsup><mi>π</mi><mi>J</mi><mi>i</mi></msubsup></mrow></mrow></math></div><div tabindex="0" class="formula"><math><mrow><msub><mi>G</mi><mi>full,I</mi></msub><mo>=</mo><mrow><msub><mi>G</mi><mi>I</mi></msub><mo>+</mo><msubsup><mi>f</mi><mi>IK</mi><mi>J</mi></msubsup><msub><mi>∑</mi><mi>α</mi></msub><msubsup><mi>φ</mi><mi>α</mi><mi>K</mi></msubsup><msub><mi>p</mi><mi>α,J</mi></msub></mrow></mrow></math></div><details><summary>Definitions and index conventions · certified_metric_lie_local_bulk</summary><pre tabindex="0">Indexed certificate for regular quadratic curvature actions with algebraic auxiliaries. Jacobi and a symmetric, ad-invariant, nondegenerate internal metric are assumed; g != 0 and a fixed background coframe. Local bulk count only; boundary and global modes are outside scope.
+Non-Abelian curvature; repeated internal indices are contracted
+Gauss density on the second-class-reduced canonical space</pre></details><details><summary>First variation · certified_metric_lie_local_bulk</summary><pre tabindex="0">Auxiliary Euler equations are differentiated from the raw scalar contraction template. Solutions reconstruct the original density by a checked completed square.
+Eq(F_23 + lam_23, 0)
+Eq(-F_13 - lam_13, 0)
+Eq(F_12 + lam_12, 0)
+Eq(F_03 + lam_03, 0)
+Eq(-F_02 - lam_02, 0)
+Eq(F_01 + lam_01, 0)
+Eq(B_23 - 12*M_23/g + 12*M_32/g, 0)
+Eq(-B_13 + 12*M_13/g - 12*M_31/g, 0)
+Eq(B_12 - 12*M_12/g + 12*M_21/g, 0)
+Eq(B_03 - 12*M_03/g + 12*M_30/g, 0)
+Eq(-B_02 + 12*M_02/g - 12*M_20/g, 0)
+Eq(B_01 - 12*M_01/g + 12*M_10/g, 0)
+Eq(24*zeta_00, 0)
+Eq(24*zeta_01 - 12*lam_23/g, 0)
+Eq(24*zeta_02 + 12*lam_13/g, 0)
+Eq(24*zeta_03 - 12*lam_12/g, 0)
+Eq(24*zeta_10 + 12*lam_23/g, 0)
+Eq(24*zeta_11, 0)
+Eq(24*zeta_12 - 12*lam_03/g, 0)
+Eq(24*zeta_13 + 12*lam_02/g, 0)
+Eq(24*zeta_20 - 12*lam_13/g, 0)
+Eq(24*zeta_21 + 12*lam_03/g, 0)
+Eq(24*zeta_22, 0)
+Eq(24*zeta_23 - 12*lam_01/g, 0)
+Eq(24*zeta_30 + 12*lam_12/g, 0)
+Eq(24*zeta_31 - 12*lam_02/g, 0)
+Eq(24*zeta_32 + 12*lam_01/g, 0)
+Eq(24*zeta_33, 0)
+Eq(24*M_00, 0)
+Eq(F_23 + 24*M_01, 0)
+Eq(-F_13 + 24*M_02, 0)
+Eq(F_12 + 24*M_03, 0)
+Eq(-F_23 + 24*M_10, 0)
+Eq(24*M_11, 0)
+Eq(-F_03 + 24*M_12, 0)
+Eq(F_02 + 24*M_13, 0)
+Eq(F_13 + 24*M_20, 0)
+Eq(F_03 + 24*M_21, 0)
+Eq(24*M_22, 0)
+Eq(-F_01 + 24*M_23, 0)
+Eq(-F_12 + 24*M_30, 0)
+Eq(-F_02 + 24*M_31, 0)
+Eq(F_01 + 24*M_32, 0)
+Eq(24*M_33, 0)
+Eq(B_01, -F_23/g)
+Eq(B_02, F_13/g)
+Eq(B_03, -F_12/g)
+Eq(B_12, F_03/g)
+Eq(B_13, -F_02/g)
+Eq(B_23, F_01/g)
+Eq(lam_01, -F_01)
+Eq(lam_02, -F_02)
+Eq(lam_03, -F_03)
+Eq(lam_12, -F_12)
+Eq(lam_13, -F_13)
+Eq(lam_23, -F_23)
+Eq(M_00, 0)
+Eq(M_01, -F_23/24)
+Eq(M_02, F_13/24)
+Eq(M_03, -F_12/24)
+Eq(M_10, F_23/24)
+Eq(M_11, 0)
+Eq(M_12, F_03/24)
+Eq(M_13, -F_02/24)
+Eq(M_20, -F_13/24)
+Eq(M_21, -F_03/24)
+Eq(M_22, 0)
+Eq(M_23, F_01/24)
+Eq(M_30, F_12/24)
+Eq(M_31, F_02/24)
+Eq(M_32, -F_01/24)
+Eq(M_33, 0)
+Eq(zeta_00, 0)
+Eq(zeta_01, -F_23/(2*g))
+Eq(zeta_02, F_13/(2*g))
+Eq(zeta_03, -F_12/(2*g))
+Eq(zeta_10, F_23/(2*g))
+Eq(zeta_11, 0)
+Eq(zeta_12, -F_03/(2*g))
+Eq(zeta_13, F_02/(2*g))
+Eq(zeta_20, -F_13/(2*g))
+Eq(zeta_21, F_03/(2*g))
+Eq(zeta_22, 0)
+Eq(zeta_23, -F_01/(2*g))
+Eq(zeta_30, F_12/(2*g))
+Eq(zeta_31, -F_02/(2*g))
+Eq(zeta_32, F_01/(2*g))
+Eq(zeta_33, 0)
+Exact reduced density after auxiliary elimination
+Eq(completed_square_residual, 0)</pre></details><h2>Derivation of canonical momenta</h2><div tabindex="0" class="formula"><math><mrow><msubsup><mi>π</mi><mi>I</mi><mi>i</mi></msubsup><mo>=</mo><mrow><mfrac><mn>2</mn><mi>g</mi></mfrac><msub><mi>κ</mi><mi>IJ</mi></msub><msubsup><mi>F</mi><mi>0i</mi><mi>J</mi></msubsup></mrow></mrow></math></div><details><summary>Derivation of canonical momenta · certified_metric_lie_local_bulk</summary><pre tabindex="0">Original affine Legendre rows and the electric momentum after second-class elimination are shown in their stated phase spaces.
+Reduced electric canonical momentum
+44r auxiliary primary constraints
+r temporal primary constraints
+3r electric momentum constraints; derivative uses metric-identified slots</pre></details><h2>Primary constraints</h2><div tabindex="0" class="formula"><math><mrow><msub><mi>p</mi><mi>α,I</mi></msub><mo>≈</mo><mn>0</mn></mrow></math></div><div tabindex="0" class="formula"><math><mrow><msubsup><mi>π</mi><mi>I</mi><mi>0</mi></msubsup><mo>≈</mo><mn>0</mn></mrow></math></div><div tabindex="0" class="formula"><math><mrow><msub><mi>Φ</mi><mi>i,I</mi></msub><mo>=</mo><mrow><msubsup><mi>π</mi><mi>I</mi><mi>i</mi></msubsup><mo>−</mo><mfrac><mrow><mi>∂</mi><mi>ℒ</mi></mrow><mrow><mi>∂</mi><msubsup><mi>F</mi><mi>0i</mi><mi>I</mi></msubsup></mrow></mfrac></mrow><mo>≈</mo><mn>0</mn></mrow></math></div><details><summary>Primary constraints · certified_metric_lie_local_bulk</summary><pre tabindex="0">48r primaries; I remains unassigned.
+44r auxiliary primary constraints
+r temporal primary constraints
+3r electric momentum constraints; derivative uses metric-identified slots</pre></details><h2>Canonical and total Hamiltonian</h2><div tabindex="0" class="formula"><math><mrow><msub><mi>ℋ</mi><mi>c</mi></msub><mo>=</mo><mrow><mrow><mfrac><mi>g</mi><mn>4</mn></mfrac><msup><mi>κ</mi><mi>IJ</mi></msup><msubsup><mi>π</mi><mi>I</mi><mi>i</mi></msubsup><msubsup><mi>π</mi><mi>J</mi><mi>i</mi></msubsup><mo>+</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>g</mi></mrow></mfrac><msub><mi>κ</mi><mi>IJ</mi></msub><msubsup><mi>F</mi><mi>ij</mi><mi>I</mi></msubsup><msubsup><mi>F</mi><mi>ij</mi><mi>J</mi></msubsup></mrow><mo>−</mo><msubsup><mi>A</mi><mi>0</mi><mi>I</mi></msubsup><msub><mi>G</mi><mi>I</mi></msub></mrow></mrow></math></div><div tabindex="0" class="formula"><math><mrow><msub><mi>ℋ</mi><mi>T</mi></msub><mo>=</mo><mrow><msub><mi>ℋ</mi><mi>c</mi></msub><mo>+</mo><msup><mi>v</mi><mi>I</mi></msup><msubsup><mi>π</mi><mi>I</mi><mi>0</mi></msubsup></mrow></mrow></math></div><details><summary>Canonical and total Hamiltonian · certified_metric_lie_local_bulk</summary><pre tabindex="0">Hamiltonians refer to the second-class-reduced canonical space. The scalar template records the exact electric Legendre transform.
+Canonical density on the second-class-reduced space
+Reduced total Hamiltonian density
+Eq(H0_template, F_12**2/g + F_13**2/g + F_23**2/g + P_1**2*g/4 + P_2**2*g/4 + P_3**2*g/4)</pre></details><details><summary>Constraint generations</summary><pre tabindex="0">[1] p_B_01[I]   Auxiliary Legendre momentum
+[1] p_B_02[I]   Auxiliary Legendre momentum
+[1] p_B_03[I]   Auxiliary Legendre momentum
+[1] p_B_12[I]   Auxiliary Legendre momentum
+[1] p_B_13[I]   Auxiliary Legendre momentum
+[1] p_B_23[I]   Auxiliary Legendre momentum
+[1] p_lam_01[I]   Auxiliary Legendre momentum
+[1] p_lam_02[I]   Auxiliary Legendre momentum
+[1] p_lam_03[I]   Auxiliary Legendre momentum
+[1] p_lam_12[I]   Auxiliary Legendre momentum
+[1] p_lam_13[I]   Auxiliary Legendre momentum
+[1] p_lam_23[I]   Auxiliary Legendre momentum
+[1] p_M_00[I]   Auxiliary Legendre momentum
+[1] p_M_01[I]   Auxiliary Legendre momentum
+[1] p_M_02[I]   Auxiliary Legendre momentum
+[1] p_M_03[I]   Auxiliary Legendre momentum
+[1] p_M_10[I]   Auxiliary Legendre momentum
+[1] p_M_11[I]   Auxiliary Legendre momentum
+[1] p_M_12[I]   Auxiliary Legendre momentum
+[1] p_M_13[I]   Auxiliary Legendre momentum
+[1] p_M_20[I]   Auxiliary Legendre momentum
+[1] p_M_21[I]   Auxiliary Legendre momentum
+[1] p_M_22[I]   Auxiliary Legendre momentum
+[1] p_M_23[I]   Auxiliary Legendre momentum
+[1] p_M_30[I]   Auxiliary Legendre momentum
+[1] p_M_31[I]   Auxiliary Legendre momentum
+[1] p_M_32[I]   Auxiliary Legendre momentum
+[1] p_M_33[I]   Auxiliary Legendre momentum
+[1] p_zeta_00[I]   Auxiliary Legendre momentum
+[1] p_zeta_01[I]   Auxiliary Legendre momentum
+[1] p_zeta_02[I]   Auxiliary Legendre momentum
+[1] p_zeta_03[I]   Auxiliary Legendre momentum
+[1] p_zeta_10[I]   Auxiliary Legendre momentum
+[1] p_zeta_11[I]   Auxiliary Legendre momentum
+[1] p_zeta_12[I]   Auxiliary Legendre momentum
+[1] p_zeta_13[I]   Auxiliary Legendre momentum
+[1] p_zeta_20[I]   Auxiliary Legendre momentum
+[1] p_zeta_21[I]   Auxiliary Legendre momentum
+[1] p_zeta_22[I]   Auxiliary Legendre momentum
+[1] p_zeta_23[I]   Auxiliary Legendre momentum
+[1] p_zeta_30[I]   Auxiliary Legendre momentum
+[1] p_zeta_31[I]   Auxiliary Legendre momentum
+[1] p_zeta_32[I]   Auxiliary Legendre momentum
+[1] p_zeta_33[I]   Auxiliary Legendre momentum
+[1] p_A[I, 0]   Temporal connection momentum
+[1] -B[I, 2, 3] + p_A[I, 1] + zeta[I, 2, 3] - zeta[I, 3, 2]   Affine electric momentum map
+[1] B[I, 1, 3] + p_A[I, 2] - zeta[I, 1, 3] + zeta[I, 3, 1]   Affine electric momentum map
+[1] -B[I, 1, 2] + p_A[I, 3] + zeta[I, 1, 2] - zeta[I, 2, 1]   Affine electric momentum map
+[2] F[I, 2, 3] + lam[I, 2, 3]   Projected auxiliary consistency equation
+[2] -F[I, 1, 3] - lam[I, 1, 3]   Projected auxiliary consistency equation
+[2] F[I, 1, 2] + lam[I, 1, 2]   Projected auxiliary consistency equation
+[2] B[I, 2, 3] - 12*M[I, 2, 3]/g + 12*M[I, 3, 2]/g   Projected auxiliary consistency equation
+[2] -B[I, 1, 3] + 12*M[I, 1, 3]/g - 12*M[I, 3, 1]/g   Projected auxiliary consistency equation
+[2] B[I, 1, 2] - 12*M[I, 1, 2]/g + 12*M[I, 2, 1]/g   Projected auxiliary consistency equation
+[2] B[I, 0, 3] - 12*M[I, 0, 3]/g + 12*M[I, 3, 0]/g   Projected auxiliary consistency equation
+[2] -B[I, 0, 2] + 12*M[I, 0, 2]/g - 12*M[I, 2, 0]/g   Projected auxiliary consistency equation
+[2] B[I, 0, 1] - 12*M[I, 0, 1]/g + 12*M[I, 1, 0]/g   Projected auxiliary consistency equation
+[2] 24*zeta[I, 0, 0]   Projected auxiliary consistency equation
+[2] 24*zeta[I, 0, 1] - 12*lam[I, 2, 3]/g   Projected auxiliary consistency equation
+[2] 24*zeta[I, 0, 2] + 12*lam[I, 1, 3]/g   Projected auxiliary consistency equation
+[2] 24*zeta[I, 0, 3] - 12*lam[I, 1, 2]/g   Projected auxiliary consistency equation
+[2] 24*zeta[I, 1, 0] + 12*lam[I, 2, 3]/g   Projected auxiliary consistency equation
+[2] 24*zeta[I, 1, 1]   Projected auxiliary consistency equation
+[2] 24*zeta[I, 1, 2] - 12*lam[I, 0, 3]/g   Projected auxiliary consistency equation
+[2] 24*zeta[I, 1, 3] + 12*lam[I, 0, 2]/g   Projected auxiliary consistency equation
+[2] 24*zeta[I, 2, 0] - 12*lam[I, 1, 3]/g   Projected auxiliary consistency equation
+[2] 24*zeta[I, 2, 1] + 12*lam[I, 0, 3]/g   Projected auxiliary consistency equation
+[2] 24*zeta[I, 2, 2]   Projected auxiliary consistency equation
+[2] 24*zeta[I, 2, 3] - 12*lam[I, 0, 1]/g   Projected auxiliary consistency equation
+[2] 24*zeta[I, 3, 0] + 12*lam[I, 1, 2]/g   Projected auxiliary consistency equation
+[2] 24*zeta[I, 3, 1] - 12*lam[I, 0, 2]/g   Projected auxiliary consistency equation
+[2] 24*zeta[I, 3, 2] + 12*lam[I, 0, 1]/g   Projected auxiliary consistency equation
+[2] 24*zeta[I, 3, 3]   Projected auxiliary consistency equation
+[2] 24*M[I, 0, 0]   Projected auxiliary consistency equation
+[2] F[I, 2, 3] + 24*M[I, 0, 1]   Projected auxiliary consistency equation
+[2] -F[I, 1, 3] + 24*M[I, 0, 2]   Projected auxiliary consistency equation
+[2] F[I, 1, 2] + 24*M[I, 0, 3]   Projected auxiliary consistency equation
+[2] -F[I, 2, 3] + 24*M[I, 1, 0]   Projected auxiliary consistency equation
+[2] 24*M[I, 1, 1]   Projected auxiliary consistency equation
+[2] 24*M[I, 1, 2] + lam[I, 0, 3]   Projected auxiliary consistency equation
+[2] 24*M[I, 1, 3] - lam[I, 0, 2]   Projected auxiliary consistency equation
+[2] F[I, 1, 3] + 24*M[I, 2, 0]   Projected auxiliary consistency equation
+[2] 24*M[I, 2, 1] - lam[I, 0, 3]   Projected auxiliary consistency equation
+[2] 24*M[I, 2, 2]   Projected auxiliary consistency equation
+[2] 24*M[I, 2, 3] + lam[I, 0, 1]   Projected auxiliary consistency equation
+[2] -F[I, 1, 2] + 24*M[I, 3, 0]   Projected auxiliary consistency equation
+[2] 24*M[I, 3, 1] + lam[I, 0, 2]   Projected auxiliary consistency equation
+[2] 24*M[I, 3, 2] - lam[I, 0, 1]   Projected auxiliary consistency equation
+[2] 24*M[I, 3, 3]   Projected auxiliary consistency equation
+[2] Full Gauss constraint   Temporal momentum preservation; full auxiliary charge completion</pre></details><details><summary>Generation Evidence</summary><pre tabindex="0">[
+  {
+    &quot;generation&quot;: 1,
+    &quot;stored_rows&quot;: 48,
+    &quot;scope&quot;: &quot;Original computed component rows&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;constraint&quot;: &quot;c1&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c2&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c3&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c4&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c5&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c6&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c7&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c8&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c9&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c10&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c11&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c12&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c13&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c14&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c15&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c16&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c17&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c18&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c19&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c20&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c21&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c22&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c23&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c24&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c25&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c26&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c27&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c28&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c29&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c30&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c31&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c32&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c33&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c34&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c35&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c36&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c37&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c38&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c39&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c40&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c41&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c42&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c43&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c44&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c45&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Temporal connection momentum&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c46&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Affine electric momentum map&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c47&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Affine electric momentum map&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c48&quot;,
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Affine electric momentum map&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;legendre_recorded&quot;
+      }
+    ]
+  },
+  {
+    &quot;generation&quot;: 2,
+    &quot;stored_rows&quot;: 42,
+    &quot;scope&quot;: &quot;Original computed component rows&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;constraint&quot;: &quot;c49&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c50&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c51&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c52&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c53&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c54&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c55&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c56&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c57&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c58&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c59&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c60&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c61&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c62&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c63&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c64&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c65&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c66&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c67&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c68&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c69&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c70&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c71&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c72&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c73&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c74&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c75&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c76&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c77&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c78&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c79&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c80&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c81&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c82&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c83&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c84&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c85&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c86&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c87&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c88&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c89&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      },
+      {
+        &quot;constraint&quot;: &quot;c90&quot;,
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Temporal momentum preservation; full auxiliary charge completion&quot;,
+        &quot;rounds&quot;: [],
+        &quot;sources&quot;: [],
+        &quot;status&quot;: &quot;origin_only&quot;
+      }
+    ]
+  }
+]</pre></details><details><summary>Lineage</summary><pre tabindex="0">{
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;c1&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_B_01[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{B,01}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;01&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c2&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_B_02[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{B,02}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;02&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c3&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_B_03[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{B,03}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;03&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c4&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_B_12[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{B,12}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;12&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c5&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_B_13[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{B,13}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;13&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c6&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_B_23[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{B,23}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;23&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c7&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_lam_01[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{lam,01}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;lam&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;01&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c8&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_lam_02[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{lam,02}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;lam&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;02&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c9&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_lam_03[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{lam,03}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;lam&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;03&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c10&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_lam_12[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{lam,12}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;lam&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;12&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c11&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_lam_13[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{lam,13}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;lam&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;13&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c12&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_lam_23[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{lam,23}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;lam&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;23&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c13&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_M_00[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{M,00}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;00&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c14&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_M_01[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{M,01}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;01&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c15&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_M_02[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{M,02}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;02&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c16&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_M_03[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{M,03}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;03&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c17&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_M_10[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{M,10}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;10&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c18&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_M_11[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{M,11}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;11&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c19&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_M_12[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{M,12}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;12&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c20&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_M_13[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{M,13}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;13&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c21&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_M_20[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{M,20}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;20&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c22&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_M_21[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{M,21}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;21&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c23&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_M_22[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{M,22}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;22&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c24&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_M_23[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{M,23}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;23&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c25&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_M_30[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{M,30}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;30&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c26&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_M_31[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{M,31}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;31&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c27&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_M_32[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{M,32}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;32&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c28&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_M_33[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{M,33}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;33&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c29&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_zeta_00[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{\\zeta,00}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;00&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c30&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_zeta_01[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{\\zeta,01}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;01&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c31&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_zeta_02[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{\\zeta,02}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;02&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c32&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_zeta_03[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{\\zeta,03}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;03&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c33&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_zeta_10[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{\\zeta,10}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;10&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c34&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_zeta_11[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{\\zeta,11}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;11&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c35&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_zeta_12[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{\\zeta,12}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;12&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c36&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_zeta_13[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{\\zeta,13}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;13&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c37&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_zeta_20[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{\\zeta,20}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;20&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c38&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_zeta_21[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{\\zeta,21}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;21&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c39&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_zeta_22[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{\\zeta,22}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;22&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c40&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_zeta_23[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{\\zeta,23}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;23&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c41&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_zeta_30[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{\\zeta,30}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;30&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c42&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_zeta_31[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{\\zeta,31}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;31&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c43&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_zeta_32[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{\\zeta,32}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;32&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c44&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Auxiliary Legendre momentum&quot;,
+        &quot;text&quot;: &quot;p_zeta_33[I]&quot;,
+        &quot;latex&quot;: &quot;{p_{\\zeta,33}}_{I}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;33&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c45&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Temporal connection momentum&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Temporal connection momentum&quot;,
+        &quot;text&quot;: &quot;p_A[I, 0]&quot;,
+        &quot;latex&quot;: &quot;{p_{A}}_{I,0}&quot;,
+        &quot;mathml&quot;: &quot;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/msub&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c46&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Affine electric momentum map&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Affine electric momentum map&quot;,
+        &quot;text&quot;: &quot;-B[I, 2, 3] + p_A[I, 1] + zeta[I, 2, 3] - zeta[I, 3, 2]&quot;,
+        &quot;latex&quot;: &quot;- {B}_{I,2,3} + {p_{A}}_{I,1} + {\\zeta}_{I,2,3} - {\\zeta}_{I,3,2}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mrow&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/msub&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c47&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Affine electric momentum map&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Affine electric momentum map&quot;,
+        &quot;text&quot;: &quot;B[I, 1, 3] + p_A[I, 2] - zeta[I, 1, 3] + zeta[I, 3, 1]&quot;,
+        &quot;latex&quot;: &quot;{B}_{I,1,3} + {p_{A}}_{I,2} - {\\zeta}_{I,1,3} + {\\zeta}_{I,3,1}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/msub&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c48&quot;,
+      &quot;generation&quot;: 1,
+      &quot;origin&quot;: &quot;Affine electric momentum map&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 1,
+        &quot;origin&quot;: &quot;Affine electric momentum map&quot;,
+        &quot;text&quot;: &quot;-B[I, 1, 2] + p_A[I, 3] + zeta[I, 1, 2] - zeta[I, 2, 1]&quot;,
+        &quot;latex&quot;: &quot;- {B}_{I,1,2} + {p_{A}}_{I,3} + {\\zeta}_{I,1,2} - {\\zeta}_{I,2,1}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mrow&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;msub&gt;&lt;msub&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/msub&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c49&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;F[I, 2, 3] + lam[I, 2, 3]&quot;,
+        &quot;latex&quot;: &quot;{F}_{I,2,3} + {lam}_{I,2,3}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;F&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;lam&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c50&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;-F[I, 1, 3] - lam[I, 1, 3]&quot;,
+        &quot;latex&quot;: &quot;- {F}_{I,1,3} - {lam}_{I,1,3}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mrow&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;F&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;lam&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c51&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;F[I, 1, 2] + lam[I, 1, 2]&quot;,
+        &quot;latex&quot;: &quot;{F}_{I,1,2} + {lam}_{I,1,2}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;F&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;lam&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c52&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;B[I, 2, 3] - 12*M[I, 2, 3]/g + 12*M[I, 3, 2]/g&quot;,
+        &quot;latex&quot;: &quot;{B}_{I,2,3} - \\frac{12 {M}_{I,2,3}}{g} + \\frac{12 {M}_{I,3,2}}{g}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;mrow&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mn&gt;12&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mi&gt;g&lt;/mi&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mrow&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mn&gt;12&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mi&gt;g&lt;/mi&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c53&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;-B[I, 1, 3] + 12*M[I, 1, 3]/g - 12*M[I, 3, 1]/g&quot;,
+        &quot;latex&quot;: &quot;- {B}_{I,1,3} + \\frac{12 {M}_{I,1,3}}{g} - \\frac{12 {M}_{I,3,1}}{g}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mrow&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mrow&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mn&gt;12&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mi&gt;g&lt;/mi&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;mrow&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mn&gt;12&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mi&gt;g&lt;/mi&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c54&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;B[I, 1, 2] - 12*M[I, 1, 2]/g + 12*M[I, 2, 1]/g&quot;,
+        &quot;latex&quot;: &quot;{B}_{I,1,2} - \\frac{12 {M}_{I,1,2}}{g} + \\frac{12 {M}_{I,2,1}}{g}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;mrow&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mn&gt;12&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mi&gt;g&lt;/mi&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mrow&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mn&gt;12&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mi&gt;g&lt;/mi&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c55&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;B[I, 0, 3] - 12*M[I, 0, 3]/g + 12*M[I, 3, 0]/g&quot;,
+        &quot;latex&quot;: &quot;{B}_{I,0,3} - \\frac{12 {M}_{I,0,3}}{g} + \\frac{12 {M}_{I,3,0}}{g}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;mrow&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mn&gt;12&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mi&gt;g&lt;/mi&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mrow&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mn&gt;12&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mi&gt;g&lt;/mi&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c56&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;-B[I, 0, 2] + 12*M[I, 0, 2]/g - 12*M[I, 2, 0]/g&quot;,
+        &quot;latex&quot;: &quot;- {B}_{I,0,2} + \\frac{12 {M}_{I,0,2}}{g} - \\frac{12 {M}_{I,2,0}}{g}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mrow&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mrow&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mn&gt;12&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mi&gt;g&lt;/mi&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;mrow&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mn&gt;12&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mi&gt;g&lt;/mi&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c57&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;B[I, 0, 1] - 12*M[I, 0, 1]/g + 12*M[I, 1, 0]/g&quot;,
+        &quot;latex&quot;: &quot;{B}_{I,0,1} - \\frac{12 {M}_{I,0,1}}{g} + \\frac{12 {M}_{I,1,0}}{g}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;mrow&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mn&gt;12&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mi&gt;g&lt;/mi&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mrow&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mn&gt;12&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mi&gt;g&lt;/mi&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c58&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;24*zeta[I, 0, 0]&quot;,
+        &quot;latex&quot;: &quot;24 {\\zeta}_{I,0,0}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c59&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;24*zeta[I, 0, 1] - 12*lam[I, 2, 3]/g&quot;,
+        &quot;latex&quot;: &quot;24 {\\zeta}_{I,0,1} - \\frac{12 {lam}_{I,2,3}}{g}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;mrow&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mn&gt;12&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;lam&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mi&gt;g&lt;/mi&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c60&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;24*zeta[I, 0, 2] + 12*lam[I, 1, 3]/g&quot;,
+        &quot;latex&quot;: &quot;24 {\\zeta}_{I,0,2} + \\frac{12 {lam}_{I,1,3}}{g}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mrow&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mn&gt;12&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;lam&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mi&gt;g&lt;/mi&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c61&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;24*zeta[I, 0, 3] - 12*lam[I, 1, 2]/g&quot;,
+        &quot;latex&quot;: &quot;24 {\\zeta}_{I,0,3} - \\frac{12 {lam}_{I,1,2}}{g}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;mrow&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mn&gt;12&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;lam&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mi&gt;g&lt;/mi&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c62&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;24*zeta[I, 1, 0] + 12*lam[I, 2, 3]/g&quot;,
+        &quot;latex&quot;: &quot;24 {\\zeta}_{I,1,0} + \\frac{12 {lam}_{I,2,3}}{g}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mrow&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mn&gt;12&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;lam&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mi&gt;g&lt;/mi&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c63&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;24*zeta[I, 1, 1]&quot;,
+        &quot;latex&quot;: &quot;24 {\\zeta}_{I,1,1}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c64&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;24*zeta[I, 1, 2] - 12*lam[I, 0, 3]/g&quot;,
+        &quot;latex&quot;: &quot;24 {\\zeta}_{I,1,2} - \\frac{12 {lam}_{I,0,3}}{g}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;mrow&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mn&gt;12&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;lam&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mi&gt;g&lt;/mi&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c65&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;24*zeta[I, 1, 3] + 12*lam[I, 0, 2]/g&quot;,
+        &quot;latex&quot;: &quot;24 {\\zeta}_{I,1,3} + \\frac{12 {lam}_{I,0,2}}{g}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mrow&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mn&gt;12&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;lam&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mi&gt;g&lt;/mi&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c66&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;24*zeta[I, 2, 0] - 12*lam[I, 1, 3]/g&quot;,
+        &quot;latex&quot;: &quot;24 {\\zeta}_{I,2,0} - \\frac{12 {lam}_{I,1,3}}{g}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;mrow&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mn&gt;12&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;lam&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mi&gt;g&lt;/mi&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c67&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;24*zeta[I, 2, 1] + 12*lam[I, 0, 3]/g&quot;,
+        &quot;latex&quot;: &quot;24 {\\zeta}_{I,2,1} + \\frac{12 {lam}_{I,0,3}}{g}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mrow&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mn&gt;12&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;lam&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mi&gt;g&lt;/mi&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c68&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;24*zeta[I, 2, 2]&quot;,
+        &quot;latex&quot;: &quot;24 {\\zeta}_{I,2,2}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c69&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;24*zeta[I, 2, 3] - 12*lam[I, 0, 1]/g&quot;,
+        &quot;latex&quot;: &quot;24 {\\zeta}_{I,2,3} - \\frac{12 {lam}_{I,0,1}}{g}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;mrow&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mn&gt;12&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;lam&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mi&gt;g&lt;/mi&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c70&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;24*zeta[I, 3, 0] + 12*lam[I, 1, 2]/g&quot;,
+        &quot;latex&quot;: &quot;24 {\\zeta}_{I,3,0} + \\frac{12 {lam}_{I,1,2}}{g}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mrow&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mn&gt;12&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;lam&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mi&gt;g&lt;/mi&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c71&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;24*zeta[I, 3, 1] - 12*lam[I, 0, 2]/g&quot;,
+        &quot;latex&quot;: &quot;24 {\\zeta}_{I,3,1} - \\frac{12 {lam}_{I,0,2}}{g}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;mrow&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mn&gt;12&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;lam&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mi&gt;g&lt;/mi&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c72&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;24*zeta[I, 3, 2] + 12*lam[I, 0, 1]/g&quot;,
+        &quot;latex&quot;: &quot;24 {\\zeta}_{I,3,2} + \\frac{12 {lam}_{I,0,1}}{g}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mrow&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mn&gt;12&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;lam&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mi&gt;g&lt;/mi&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c73&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;24*zeta[I, 3, 3]&quot;,
+        &quot;latex&quot;: &quot;24 {\\zeta}_{I,3,3}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;&amp;#950;&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c74&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;24*M[I, 0, 0]&quot;,
+        &quot;latex&quot;: &quot;24 {M}_{I,0,0}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c75&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;F[I, 2, 3] + 24*M[I, 0, 1]&quot;,
+        &quot;latex&quot;: &quot;{F}_{I,2,3} + 24 {M}_{I,0,1}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;F&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c76&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;-F[I, 1, 3] + 24*M[I, 0, 2]&quot;,
+        &quot;latex&quot;: &quot;- {F}_{I,1,3} + 24 {M}_{I,0,2}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mrow&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;F&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c77&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;F[I, 1, 2] + 24*M[I, 0, 3]&quot;,
+        &quot;latex&quot;: &quot;{F}_{I,1,2} + 24 {M}_{I,0,3}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;F&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c78&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;-F[I, 2, 3] + 24*M[I, 1, 0]&quot;,
+        &quot;latex&quot;: &quot;- {F}_{I,2,3} + 24 {M}_{I,1,0}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mrow&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;F&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c79&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;24*M[I, 1, 1]&quot;,
+        &quot;latex&quot;: &quot;24 {M}_{I,1,1}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c80&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;24*M[I, 1, 2] + lam[I, 0, 3]&quot;,
+        &quot;latex&quot;: &quot;24 {M}_{I,1,2} + {lam}_{I,0,3}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;lam&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c81&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;24*M[I, 1, 3] - lam[I, 0, 2]&quot;,
+        &quot;latex&quot;: &quot;24 {M}_{I,1,3} - {lam}_{I,0,2}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;lam&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c82&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;F[I, 1, 3] + 24*M[I, 2, 0]&quot;,
+        &quot;latex&quot;: &quot;{F}_{I,1,3} + 24 {M}_{I,2,0}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;F&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c83&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;24*M[I, 2, 1] - lam[I, 0, 3]&quot;,
+        &quot;latex&quot;: &quot;24 {M}_{I,2,1} - {lam}_{I,0,3}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;lam&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c84&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;24*M[I, 2, 2]&quot;,
+        &quot;latex&quot;: &quot;24 {M}_{I,2,2}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c85&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;24*M[I, 2, 3] + lam[I, 0, 1]&quot;,
+        &quot;latex&quot;: &quot;24 {M}_{I,2,3} + {lam}_{I,0,1}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;lam&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c86&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;-F[I, 1, 2] + 24*M[I, 3, 0]&quot;,
+        &quot;latex&quot;: &quot;- {F}_{I,1,2} + 24 {M}_{I,3,0}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mrow&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;F&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c87&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;24*M[I, 3, 1] + lam[I, 0, 2]&quot;,
+        &quot;latex&quot;: &quot;24 {M}_{I,3,1} + {lam}_{I,0,2}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;lam&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c88&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;24*M[I, 3, 2] - lam[I, 0, 1]&quot;,
+        &quot;latex&quot;: &quot;24 {M}_{I,3,2} - {lam}_{I,0,1}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;mo&gt;-&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;lam&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c89&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Projected auxiliary consistency equation&quot;,
+        &quot;text&quot;: &quot;24*M[I, 3, 3]&quot;,
+        &quot;latex&quot;: &quot;24 {M}_{I,3,3}&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mn&gt;24&lt;/mn&gt;&lt;mo&gt;⁢&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;M&lt;/mi&gt;&lt;mrow&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mn&gt;3&lt;/mn&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;/mrow&gt;&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;c90&quot;,
+      &quot;generation&quot;: 2,
+      &quot;origin&quot;: &quot;Temporal momentum preservation; full auxiliary charge completion&quot;,
+      &quot;equation&quot;: {
+        &quot;generation&quot;: 2,
+        &quot;origin&quot;: &quot;Temporal momentum preservation; full auxiliary charge completion&quot;,
+        &quot;text&quot;: &quot;Full Gauss constraint&quot;,
+        &quot;latex&quot;: &quot;{G}_{full,I}\\approx 0&quot;,
+        &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;G&lt;/mi&gt;&lt;mi&gt;full,I&lt;/mi&gt;&lt;/msub&gt;&lt;mo&gt;≈&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;/mrow&gt;&quot;,
+        &quot;relation_included&quot;: true
+      }
+    }
+  ],
+  &quot;edges&quot;: [],
+  &quot;unresolved&quot;: [],
+  &quot;scope&quot;: &quot;Free-index spacetime-slot representatives. Closure follows the indexed certificate; no chronological component round trace is claimed.&quot;
+}</pre></details><details><summary>Consistency and later constraint generations · recorded_constraints_only</summary><pre tabindex="0">Temporal momentum gives Gauss; the computed kernel Z projects the auxiliary Euler equations. Invertible second-class blocks fix auxiliary multipliers. No tertiary constraints. Stored generations have no full chronological round trace in this adapter; their origins do not certify terminal closure.
+41r auxiliary secondary constraints; E is the auxiliary Euler gradient
+Full Gauss constraint
+Original-space Gauss completion; alpha runs over all 44 auxiliary slots</pre></details><details><summary>Bianchi and Noether identities · not_recorded</summary><pre tabindex="0">This backend has not computed or stored this section; no missing derivation is inferred.</pre></details><h2>Poisson brackets</h2><div tabindex="0" class="formula"><math><mrow><mrow><mo>{</mo><mi>G</mi><mrow><mo>(</mo><mi>ε</mi><mo>)</mo></mrow><mo>,</mo><mi>G</mi><mrow><mo>(</mo><mi>η</mi><mo>)</mo></mrow><mo>}</mo></mrow><mo>=</mo><mrow><mi>G</mi><mrow><mo>(</mo><mo>[</mo><mi>ε</mi><mo>,</mo><mi>η</mi><mo>]</mo><mo>)</mo></mrow></mrow></mrow></math></div><div tabindex="0" class="formula"><math><mrow><mrow><mo>{</mo><mi>G</mi><mrow><mo>(</mo><mi>ε</mi><mo>)</mo></mrow><mo>,</mo><msub><mi>H</mi><mi>0</mi></msub><mo>}</mo></mrow><mo>=</mo><mn>0</mn></mrow></math></div><details><summary>Poisson brackets · certified_metric_lie_local_bulk</summary><pre tabindex="0">Nine formal nonlinear residuals are recomputed and reduced by exact rational Jacobi/metric witnesses. Temporal momentum brackets vanish. SC inverses are checked in both multiplication orders.
+Smeared canonical Gauss bracket; checked using explicit Jacobi/metric witnesses
+Gauge invariance of the reduced Hamiltonian
+Eq(connection_commutator_remainder, 0)
+Eq(momentum_commutator_remainder, 0)
+Eq(curvature_covariance_remainder, 0)
+Eq(gauss_covariance_remainder, 0)
+Eq(quadratic_hamiltonian_invariance_remainder, 0)
+Eq(smeared_gauss_poisson_closure_remainder, 0)
+Eq(canonical_connection_gradient_remainder, 0)
+Eq(canonical_momentum_gradient_remainder, 0)
+Eq(gauss_integration_by_parts_remainder, 0)</pre></details><details><summary>First- and second-class classification · certified_metric_lie_local_bulk</summary><pre tabindex="0">Indexed certificate for regular quadratic curvature actions with algebraic auxiliaries. Jacobi and a symmetric, ad-invariant, nondegenerate internal metric are assumed; g != 0 and a fixed background coframe. Local bulk count only; boundary and global modes are outside scope.
+Eq(F_count, 2*r)
+Eq(S_count, 88*r)</pre></details><details><summary>Relations between constraints and regularity · certified_metric_lie_local_bulk</summary><pre tabindex="0">H is the 44-slot auxiliary Hessian, K = Z^T H Z is its 41-slot restriction. Tensoring with nondegenerate kappa gives the internal ranks. Gauss independence uses its identity leading differential coefficient; nonlinear closure is a separate proof.
+Eq(det_H, 146811384664566452713597726037899455366168576)
+Eq(det_K, -1174491077316531621708781808303195642929348608/g**3)
+Eq(rank_C, 3)</pre></details><details><summary>Independent counting and physical degrees of freedom · conditional</summary><pre tabindex="0">Indexed certificate for regular quadratic curvature actions with algebraic auxiliaries. Jacobi and a symmetric, ad-invariant, nondegenerate internal metric are assumed; g != 0 and a fixed background coframe. Local bulk count only; boundary and global modes are outside scope. Raw rows and independent counts are distinct; identities are not counted as independent solely by their number.
+Eq(N_phys, -F + N_q - S/2)
+Eq(N_q, 48*r)
+Eq(F, 2*r)
+Eq(S, 88*r)
+Eq(N_phys, 2*r)</pre></details><details><summary>Recorded consistency rounds and termination · partial_record</summary><pre tabindex="0">Indexed action elimination, ordered SC inverses and nonlinear metric-Lie gauge witnesses certify closure. No full chronological component round trace is stored.</pre></details><details><summary>Regularity</summary><pre tabindex="0">[
+  {
+    &quot;text&quot;: &quot;Ne(g, 0)&quot;,
+    &quot;latex&quot;: &quot;g \\neq 0&quot;,
+    &quot;mathml&quot;: &quot;&lt;mrow&gt;&lt;mi&gt;g&lt;/mi&gt;&lt;mo&gt;&amp;#x2260;&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;/mrow&gt;&quot;
+  }
+]</pre></details><details><summary>Termination</summary><pre tabindex="0">{
+  &quot;status&quot;: &quot;certified_metric_lie_local_bulk&quot;,
+  &quot;closed_on_chart&quot;: true,
+  &quot;unresolved_multiplier_system&quot;: false,
+  &quot;obstruction&quot;: null,
+  &quot;scope&quot;: &quot;Indexed action elimination, ordered SC inverses and nonlinear metric-Lie gauge witnesses certify closure. No full chronological component round trace is stored.&quot;,
+  &quot;full_round_trace_recorded&quot;: false
+}</pre></details><details><summary>Certification</summary><pre tabindex="0">{
+  &quot;level&quot;: &quot;conditional&quot;,
+  &quot;scope&quot;: &quot;Indexed certificate for regular quadratic curvature actions with algebraic auxiliaries. Jacobi and a symmetric, ad-invariant, nondegenerate internal metric are assumed; g != 0 and a fixed background coframe. Local bulk count only; boundary and global modes are outside scope.&quot;,
+  &quot;closure&quot;: &quot;certified_metric_lie_local_bulk&quot;,
+  &quot;classification&quot;: &quot;available_in_backend_scope&quot;,
+  &quot;independence&quot;: &quot;conditional&quot;,
+  &quot;blockers&quot;: [],
+  &quot;budgets&quot;: {},
+  &quot;global_modes_certified&quot;: false
+}</pre></details><details><summary>Counts</summary><pre tabindex="0">{
+  &quot;configuration&quot;: &quot;48*r&quot;,
+  &quot;primary&quot;: &quot;48*r&quot;,
+  &quot;secondary&quot;: &quot;42*r&quot;,
+  &quot;first_class&quot;: &quot;2*r&quot;,
+  &quot;second_class&quot;: &quot;88*r&quot;,
+  &quot;degrees_of_freedom&quot;: &quot;2*r&quot;,
+  &quot;recorded_higher_rows&quot;: 0
+}</pre></details><footer><a href="source.tar.gz">Source &amp; local calculator</a> · <a href="LICENSE.txt">GPL-3.0-or-later</a> · <a href="notices.txt">Credits</a> · <a href="references.html">References</a></footer></main></body></html>

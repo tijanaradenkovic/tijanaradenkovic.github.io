@@ -1,0 +1,16 @@
+{
+  "mode": "mechanical",
+  "specification": {
+    "name": "mechanical",
+    "coordinates": [
+      "q1",
+      "q2"
+    ],
+    "velocities": [
+      "v1",
+      "v2"
+    ],
+    "parameters": [],
+    "lagrangian": "(v1-q2)**2/2"
+  }
+}

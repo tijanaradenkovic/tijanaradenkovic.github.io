@@ -1,0 +1,268 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}\usepackage{amsmath,amssymb,graphicx}
+\usepackage[margin=20mm]{geometry}
+\usepackage{graphicx}\begin{document}
+\section*{Hamiltonian Analysis}
+\noindent\textbf{DoF: 2*r}\par
+conditional\par
+\section*{Symbolic tensor presentation}
+\textit{The component calculations and their proof scopes follow below.}
+Indexed certificate for regular quadratic curvature actions with algebraic auxiliaries. Jacobi and a symmetric, ad-invariant, nondegenerate internal metric are assumed; g != 0 and a fixed background coframe. Local bulk count only; boundary and global modes are outside scope.
+\subsection*{Definitions}
+\noindent Non-Abelian curvature; repeated internal indices are contracted\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {F}_{\mu \nu }^{I}={\partial }_{\mu }{A}_{\nu }^{I}-{\partial }_{\nu }{A}_{\mu }^{I}+{f}_{JK}^{I}{A}_{\mu }^{J}{A}_{\nu }^{K}$}\]
+\noindent Gauss density on the second-class-reduced canonical space\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {G}_{I}={\partial }_{i}{\pi }_{I}^{i}-{f}_{KI}^{J}{A}_{i}^{K}{\pi }_{J}^{i}$}\]
+\noindent Original-space Gauss completion; alpha runs over all 44 auxiliary slots\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {G}_{full,I}={G}_{I}+{f}_{IK}^{J}{\sum }_{\alpha }{\phi }_{\alpha }^{K}{p}_{\alpha ,J}$}\]
+\subsection*{Time and spatial decomposition}
+\noindent Exact ordinary-velocity decomposition of the computed density\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle \mathcal{L}={\mathcal{L}}_{velocity}+{\mathcal{L}}_{0}$}\]
+\noindent Zero ordinary velocities; spatial jets and temporal connection terms remain\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\mathcal{L}}_{0}={\mathcal{L}|}_{{\partial }_{0}{q}^{A}=0}$}\]
+\noindent $\mu $=(0,i); spatial coordinates are those of the declaration\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\partial }_{\mu }=({\partial }_{0},{\partial }_{i})$}\]
+\subsection*{Canonical momenta}
+\noindent Reduced electric canonical momentum\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\pi }_{I}^{i}=\frac{2}{g}{\kappa }_{IJ}{F}_{0i}^{J}$}\]
+\subsection*{Primary constraints}
+\noindent 44r auxiliary primary constraints\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {p}_{\alpha ,I}\approx 0$}\]
+\noindent r temporal primary constraints\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\pi }_{I}^{0}\approx 0$}\]
+\noindent 3r electric momentum constraints; derivative uses metric-identified slots\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\Phi }_{i,I}={\pi }_{I}^{i}-\frac{\partial \mathcal{L}}{\partial {F}_{0i}^{I}}\approx 0$}\]
+\subsection*{Later constraint families}
+\noindent 41r auxiliary secondary constraints; E is the auxiliary Euler gradient\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\chi }_{a,I}={Z}_{\alpha a}{E}_{\alpha ,I}\approx 0$}\]
+\noindent Full Gauss constraint\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {G}_{full,I}\approx 0$}\]
+\noindent Original-space Gauss completion; alpha runs over all 44 auxiliary slots\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {G}_{full,I}={G}_{I}+{f}_{IK}^{J}{\sum }_{\alpha }{\phi }_{\alpha }^{K}{p}_{\alpha ,J}$}\]
+\subsection*{Hamiltonians}
+\noindent Canonical density on the second-class-reduced space\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\mathcal{H}}_{c}=\frac{g}{4}{\kappa }^{IJ}{\pi }_{I}^{i}{\pi }_{J}^{i}+\frac{1}{2g}{\kappa }_{IJ}{F}_{ij}^{I}{F}_{ij}^{J}-{A}_{0}^{I}{G}_{I}$}\]
+\noindent Reduced total Hamiltonian density\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\mathcal{H}}_{T}={\mathcal{H}}_{c}+{v}^{I}{\pi }_{I}^{0}$}\]
+\clearpage\section*{Component calculation and recorded proofs}
+\section*{Symbolic Yang--Mills constrained BF action}
+Indexed certificate for regular quadratic curvature actions with algebraic auxiliaries. Jacobi and a symmetric, ad-invariant, nondegenerate internal metric are assumed; g != 0 and a fixed background coframe. Local bulk count only; boundary and global modes are outside scope.
+\subsection*{action}
+Original quadratic BF density with every bilinear contracted by kappa\_IJ; repeated I,J are summed. M and zeta retain all 16 ordered components each.\par
+\allowdisplaybreaks
+\begin{align*}
+L &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left({B}_{I,0,1} {F}_{J,2,3} {\kappa}_{I,J} + {B}_{I,0,1} {\kappa}_{I,J} {lam}_{J,2,3} - {B}_{I,0,2} {F}_{J,1,3} {\kappa}_{I,J}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- {B}_{I,0,2} {\kappa}_{I,J} {lam}_{J,1,3} + {B}_{I,0,3} {F}_{J,1,2} {\kappa}_{I,J} + {B}_{I,0,3} {\kappa}_{I,J} {lam}_{J,1,2}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left({B}_{I,1,2} {F}_{J,0,3} {\kappa}_{I,J} + {B}_{I,1,2} {\kappa}_{I,J} {lam}_{J,0,3} - {B}_{I,1,3} {F}_{J,0,2} {\kappa}_{I,J}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- {B}_{I,1,3} {\kappa}_{I,J} {lam}_{J,0,2} + {B}_{I,2,3} {F}_{J,0,1} {\kappa}_{I,J} + {B}_{I,2,3} {\kappa}_{I,J} {lam}_{J,0,1}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- {F}_{J,0,1} {\kappa}_{I,J} {\zeta}_{I,2,3} + {F}_{J,0,1} {\kappa}_{I,J} {\zeta}_{I,3,2} + {F}_{J,0,2} {\kappa}_{I,J} {\zeta}_{I,1,3}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- {F}_{J,0,2} {\kappa}_{I,J} {\zeta}_{I,3,1} - {F}_{J,0,3} {\kappa}_{I,J} {\zeta}_{I,1,2} + {F}_{J,0,3} {\kappa}_{I,J} {\zeta}_{I,2,1}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left({F}_{J,1,2} {\kappa}_{I,J} {\zeta}_{I,0,3} - {F}_{J,1,2} {\kappa}_{I,J} {\zeta}_{I,3,0} - {F}_{J,1,3} {\kappa}_{I,J} {\zeta}_{I,0,2}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left({F}_{J,1,3} {\kappa}_{I,J} {\zeta}_{I,2,0} + {F}_{J,2,3} {\kappa}_{I,J} {\zeta}_{I,0,1} - {F}_{J,2,3} {\kappa}_{I,J} {\zeta}_{I,1,0}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(24 {M}_{I,0,0} {\kappa}_{I,J} {\zeta}_{J,0,0} + 24 {M}_{I,0,1} {\kappa}_{I,J} {\zeta}_{J,0,1} + 24 {M}_{I,0,2} {\kappa}_{I,J} {\zeta}_{J,0,2}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(24 {M}_{I,0,3} {\kappa}_{I,J} {\zeta}_{J,0,3} + 24 {M}_{I,1,0} {\kappa}_{I,J} {\zeta}_{J,1,0} + 24 {M}_{I,1,1} {\kappa}_{I,J} {\zeta}_{J,1,1}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(24 {M}_{I,1,2} {\kappa}_{I,J} {\zeta}_{J,1,2} + 24 {M}_{I,1,3} {\kappa}_{I,J} {\zeta}_{J,1,3} + 24 {M}_{I,2,0} {\kappa}_{I,J} {\zeta}_{J,2,0}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(24 {M}_{I,2,1} {\kappa}_{I,J} {\zeta}_{J,2,1} + 24 {M}_{I,2,2} {\kappa}_{I,J} {\zeta}_{J,2,2} + 24 {M}_{I,2,3} {\kappa}_{I,J} {\zeta}_{J,2,3}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(24 {M}_{I,3,0} {\kappa}_{I,J} {\zeta}_{J,3,0} + 24 {M}_{I,3,1} {\kappa}_{I,J} {\zeta}_{J,3,1} + 24 {M}_{I,3,2} {\kappa}_{I,J} {\zeta}_{J,3,2}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(24 {M}_{I,3,3} {\kappa}_{I,J} {\zeta}_{J,3,3} - \frac{12 {M}_{J,0,1} {\kappa}_{I,J} {lam}_{I,2,3}}{g}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{12 {M}_{J,0,2} {\kappa}_{I,J} {lam}_{I,1,3}}{g} - \frac{12 {M}_{J,0,3} {\kappa}_{I,J} {lam}_{I,1,2}}{g}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{12 {M}_{J,1,0} {\kappa}_{I,J} {lam}_{I,2,3}}{g} - \frac{12 {M}_{J,1,2} {\kappa}_{I,J} {lam}_{I,0,3}}{g}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{12 {M}_{J,1,3} {\kappa}_{I,J} {lam}_{I,0,2}}{g} - \frac{12 {M}_{J,2,0} {\kappa}_{I,J} {lam}_{I,1,3}}{g}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{12 {M}_{J,2,1} {\kappa}_{I,J} {lam}_{I,0,3}}{g} - \frac{12 {M}_{J,2,3} {\kappa}_{I,J} {lam}_{I,0,1}}{g}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{12 {M}_{J,3,0} {\kappa}_{I,J} {lam}_{I,1,2}}{g} - \frac{12 {M}_{J,3,1} {\kappa}_{I,J} {lam}_{I,0,2}}{g}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{12 {M}_{J,3,2} {\kappa}_{I,J} {lam}_{I,0,1}}{g}\right)$}\\
+\end{align*}
+\subsection*{split}
+Scalar contraction template: each quadratic product denotes the invariant internal pairing, not a choice of abelian group. F\_0i = dot(A\_i) - (D\_i A\_0).\par
+\allowdisplaybreaks
+\begin{align*}
+L_{template} &= \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{01} F_{23} + B_{01} lam_{23} - B_{02} F_{13} - B_{02} lam_{13} + B_{03} F_{12} + B_{03} lam_{12} + B_{12} F_{03} + B_{12} lam_{03} - B_{13} F_{02} - B_{13} lam_{02}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(B_{23} F_{01} + B_{23} lam_{01} - F_{01} \zeta_{23} + F_{01} \zeta_{32} + F_{02} \zeta_{13} - F_{02} \zeta_{31} - F_{03} \zeta_{12} + F_{03} \zeta_{21}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(F_{12} \zeta_{03} - F_{12} \zeta_{30} - F_{13} \zeta_{02} + F_{13} \zeta_{20} + F_{23} \zeta_{01} - F_{23} \zeta_{10} + 24 M_{00} \zeta_{00} + 24 M_{01} \zeta_{01}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{12 M_{01} lam_{23}}{g} + 24 M_{02} \zeta_{02} + \frac{12 M_{02} lam_{13}}{g} + 24 M_{03} \zeta_{03} - \frac{12 M_{03} lam_{12}}{g} + 24 M_{10} \zeta_{10}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{12 M_{10} lam_{23}}{g} + 24 M_{11} \zeta_{11} + 24 M_{12} \zeta_{12} - \frac{12 M_{12} lam_{03}}{g} + 24 M_{13} \zeta_{13} + \frac{12 M_{13} lam_{02}}{g}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(24 M_{20} \zeta_{20} - \frac{12 M_{20} lam_{13}}{g} + 24 M_{21} \zeta_{21} + \frac{12 M_{21} lam_{03}}{g} + 24 M_{22} \zeta_{22} + 24 M_{23} \zeta_{23}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(- \frac{12 M_{23} lam_{01}}{g} + 24 M_{30} \zeta_{30} + \frac{12 M_{30} lam_{12}}{g} + 24 M_{31} \zeta_{31} - \frac{12 M_{31} lam_{02}}{g} + 24 M_{32} \zeta_{32}\right)$}\\
+&{}+ \resizebox{\ifdim\width>.82\linewidth.82\linewidth\else\width\fi}{!}{$\left(\frac{12 M_{32} lam_{01}}{g} + 24 M_{33} \zeta_{33}\right)$}\\
+\end{align*}
+\subsection*{curvatures}
+Indexed certificate for regular quadratic curvature actions with algebraic auxiliaries. Jacobi and a symmetric, ad-invariant, nondegenerate internal metric are assumed; g != 0 and a fixed background coframe. Local bulk count only; boundary and global modes are outside scope.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{${F}_{\mu \nu }^{I}={\partial }_{\mu }{A}_{\nu }^{I}-{\partial }_{\nu }{A}_{\mu }^{I}+{f}_{JK}^{I}{A}_{\mu }^{J}{A}_{\nu }^{K}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{${G}_{I}={\partial }_{i}{\pi }_{I}^{i}-{f}_{KI}^{J}{A}_{i}^{K}{\pi }_{J}^{i}$}\]
+\subsection*{variation}
+Auxiliary Euler equations are differentiated from the raw scalar contraction template. Solutions reconstruct the original density by a checked completed square.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$F_{23} + lam_{23} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$- F_{13} - lam_{13} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$F_{12} + lam_{12} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$F_{03} + lam_{03} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$- F_{02} - lam_{02} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$F_{01} + lam_{01} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$B_{23} - \frac{12 M_{23}}{g} + \frac{12 M_{32}}{g} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$- B_{13} + \frac{12 M_{13}}{g} - \frac{12 M_{31}}{g} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$B_{12} - \frac{12 M_{12}}{g} + \frac{12 M_{21}}{g} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$B_{03} - \frac{12 M_{03}}{g} + \frac{12 M_{30}}{g} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$- B_{02} + \frac{12 M_{02}}{g} - \frac{12 M_{20}}{g} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$B_{01} - \frac{12 M_{01}}{g} + \frac{12 M_{10}}{g} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$24 \zeta_{00} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$24 \zeta_{01} - \frac{12 lam_{23}}{g} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$24 \zeta_{02} + \frac{12 lam_{13}}{g} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$24 \zeta_{03} - \frac{12 lam_{12}}{g} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$24 \zeta_{10} + \frac{12 lam_{23}}{g} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$24 \zeta_{11} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$24 \zeta_{12} - \frac{12 lam_{03}}{g} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$24 \zeta_{13} + \frac{12 lam_{02}}{g} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$24 \zeta_{20} - \frac{12 lam_{13}}{g} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$24 \zeta_{21} + \frac{12 lam_{03}}{g} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$24 \zeta_{22} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$24 \zeta_{23} - \frac{12 lam_{01}}{g} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$24 \zeta_{30} + \frac{12 lam_{12}}{g} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$24 \zeta_{31} - \frac{12 lam_{02}}{g} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$24 \zeta_{32} + \frac{12 lam_{01}}{g} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$24 \zeta_{33} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$24 M_{00} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$F_{23} + 24 M_{01} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$- F_{13} + 24 M_{02} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$F_{12} + 24 M_{03} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$- F_{23} + 24 M_{10} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$24 M_{11} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$- F_{03} + 24 M_{12} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$F_{02} + 24 M_{13} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$F_{13} + 24 M_{20} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$F_{03} + 24 M_{21} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$24 M_{22} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$- F_{01} + 24 M_{23} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$- F_{12} + 24 M_{30} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$- F_{02} + 24 M_{31} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$F_{01} + 24 M_{32} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$24 M_{33} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$B_{01} = - \frac{F_{23}}{g}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$B_{02} = \frac{F_{13}}{g}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$B_{03} = - \frac{F_{12}}{g}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$B_{12} = \frac{F_{03}}{g}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$B_{13} = - \frac{F_{02}}{g}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$B_{23} = \frac{F_{01}}{g}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$lam_{01} = - F_{01}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$lam_{02} = - F_{02}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$lam_{03} = - F_{03}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$lam_{12} = - F_{12}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$lam_{13} = - F_{13}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$lam_{23} = - F_{23}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$M_{00} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$M_{01} = - \frac{F_{23}}{24}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$M_{02} = \frac{F_{13}}{24}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$M_{03} = - \frac{F_{12}}{24}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$M_{10} = \frac{F_{23}}{24}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$M_{11} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$M_{12} = \frac{F_{03}}{24}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$M_{13} = - \frac{F_{02}}{24}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$M_{20} = - \frac{F_{13}}{24}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$M_{21} = - \frac{F_{03}}{24}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$M_{22} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$M_{23} = \frac{F_{01}}{24}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$M_{30} = \frac{F_{12}}{24}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$M_{31} = \frac{F_{02}}{24}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$M_{32} = - \frac{F_{01}}{24}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$M_{33} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\zeta_{00} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\zeta_{01} = - \frac{F_{23}}{2 g}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\zeta_{02} = \frac{F_{13}}{2 g}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\zeta_{03} = - \frac{F_{12}}{2 g}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\zeta_{10} = \frac{F_{23}}{2 g}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\zeta_{11} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\zeta_{12} = - \frac{F_{03}}{2 g}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\zeta_{13} = \frac{F_{02}}{2 g}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\zeta_{20} = - \frac{F_{13}}{2 g}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\zeta_{21} = \frac{F_{03}}{2 g}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\zeta_{22} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\zeta_{23} = - \frac{F_{01}}{2 g}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\zeta_{30} = \frac{F_{12}}{2 g}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\zeta_{31} = - \frac{F_{02}}{2 g}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\zeta_{32} = \frac{F_{01}}{2 g}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\zeta_{33} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{${\mathcal{L}}_{red}=-\frac{1}{2g}{\kappa }_{IJ}{F}_{\mu \nu }^{I}{F}^{J\mu \nu }$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$completed_{square,residual} = 0$}\]
+\subsection*{momenta}
+Original affine Legendre rows and the electric momentum after second-class elimination are shown in their stated phase spaces.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{${\pi }_{I}^{i}=\frac{2}{g}{\kappa }_{IJ}{F}_{0i}^{J}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{${p}_{\alpha ,I}\approx 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{${\pi }_{I}^{0}\approx 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{${\Phi }_{i,I}={\pi }_{I}^{i}-\frac{\partial \mathcal{L}}{\partial {F}_{0i}^{I}}\approx 0$}\]
+\subsection*{legendre}
+48r primaries; I remains unassigned.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{${p}_{\alpha ,I}\approx 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{${\pi }_{I}^{0}\approx 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{${\Phi }_{i,I}={\pi }_{I}^{i}-\frac{\partial \mathcal{L}}{\partial {F}_{0i}^{I}}\approx 0$}\]
+\subsection*{hamiltonian}
+Hamiltonians refer to the second-class-reduced canonical space. The scalar template records the exact electric Legendre transform.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{${\mathcal{H}}_{c}=\frac{g}{4}{\kappa }^{IJ}{\pi }_{I}^{i}{\pi }_{J}^{i}+\frac{1}{2g}{\kappa }_{IJ}{F}_{ij}^{I}{F}_{ij}^{J}-{A}_{0}^{I}{G}_{I}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{${\mathcal{H}}_{T}={\mathcal{H}}_{c}+{v}^{I}{\pi }_{I}^{0}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$H_{0,template} = \frac{F_{12}^{2}}{g} + \frac{F_{13}^{2}}{g} + \frac{F_{23}^{2}}{g} + \frac{P_{1}^{2} g}{4} + \frac{P_{2}^{2} g}{4} + \frac{P_{3}^{2} g}{4}$}\]
+\subsection*{consistency}
+Temporal momentum gives Gauss; the computed kernel Z projects the auxiliary Euler equations. Invertible second-class blocks fix auxiliary multipliers. No tertiary constraints.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{${\chi }_{a,I}={Z}_{\alpha a}{E}_{\alpha ,I}\approx 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{${G}_{full,I}\approx 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{${G}_{full,I}={G}_{I}+{f}_{IK}^{J}{\sum }_{\alpha }{\phi }_{\alpha }^{K}{p}_{\alpha ,J}$}\]
+\subsection*{brackets}
+Nine formal nonlinear residuals are recomputed and reduced by exact rational Jacobi/metric witnesses. Temporal momentum brackets vanish. SC inverses are checked in both multiplication orders.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{${G(\epsilon ),G(\eta )}=G([\epsilon ,\eta ])$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{${G(\epsilon ),{H}_{0}}=0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$connection_{commutator,remainder} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$momentum_{commutator,remainder} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$curvature_{covariance,remainder} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$gauss_{covariance,remainder} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$quadratic_{hamiltonian,invariance,remainder} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$smeared_{gauss,poisson,closure,remainder} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\mathcal{canoni}_{connection,gradient,remainder} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\mathcal{canoni}_{momentum,gradient,remainder} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$gauss_{integration,by,parts,remainder} = 0$}\]
+\subsection*{classification}
+Indexed certificate for regular quadratic curvature actions with algebraic auxiliaries. Jacobi and a symmetric, ad-invariant, nondegenerate internal metric are assumed; g != 0 and a fixed background coframe. Local bulk count only; boundary and global modes are outside scope.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$F_{count} = 2 r$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$S_{count} = 88 r$}\]
+\subsection*{reducibility}
+H is the 44-slot auxiliary Hessian, K = Z\textasciicircum{}T H Z is its 41-slot restriction. Tensoring with nondegenerate kappa gives the internal ranks. Gauss independence uses its identity leading differential coefficient; nonlinear closure is a separate proof.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$det_{H} = 146811384664566452713597726037899455366168576$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$det_{K} = - \frac{1174491077316531621708781808303195642929348608}{g^{3}}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$rank_{C} = 3$}\]
+\section*{Common Dirac procedure contract}
+\noindent Starting action and declarations: certified\_metric\_lie\_local\_bulk\par
+Original quadratic BF density with every bilinear contracted by kappa\_IJ; repeated I,J are summed. M and zeta retain all 16 ordered components each.\par
+\noindent Time and spatial decomposition: certified\_metric\_lie\_local\_bulk\par
+Scalar contraction template: each quadratic product denotes the invariant internal pairing, not a choice of abelian group. F\_0i = dot(A\_i) - (D\_i A\_0).\par
+\noindent Definitions and index conventions: certified\_metric\_lie\_local\_bulk\par
+Indexed certificate for regular quadratic curvature actions with algebraic auxiliaries. Jacobi and a symmetric, ad-invariant, nondegenerate internal metric are assumed; g != 0 and a fixed background coframe. Local bulk count only; boundary and global modes are outside scope.\par
+\noindent First variation: certified\_metric\_lie\_local\_bulk\par
+Auxiliary Euler equations are differentiated from the raw scalar contraction template. Solutions reconstruct the original density by a checked completed square.\par
+\noindent Derivation of canonical momenta: certified\_metric\_lie\_local\_bulk\par
+Original affine Legendre rows and the electric momentum after second-class elimination are shown in their stated phase spaces.\par
+\noindent Primary constraints: certified\_metric\_lie\_local\_bulk\par
+48r primaries; I remains unassigned.\par
+\noindent Canonical and total Hamiltonian: certified\_metric\_lie\_local\_bulk\par
+Hamiltonians refer to the second-class-reduced canonical space. The scalar template records the exact electric Legendre transform.\par
+\noindent Consistency and later constraint generations: recorded\_constraints\_only\par
+Temporal momentum gives Gauss; the computed kernel Z projects the auxiliary Euler equations. Invertible second-class blocks fix auxiliary multipliers. No tertiary constraints. Stored generations have no full chronological round trace in this adapter; their origins do not certify terminal closure.\par
+\noindent Bianchi and Noether identities: not\_recorded\par
+This backend has not computed or stored this section; no missing derivation is inferred.\par
+\noindent Poisson brackets: certified\_metric\_lie\_local\_bulk\par
+Nine formal nonlinear residuals are recomputed and reduced by exact rational Jacobi/metric witnesses. Temporal momentum brackets vanish. SC inverses are checked in both multiplication orders.\par
+\noindent First- and second-class classification: certified\_metric\_lie\_local\_bulk\par
+Indexed certificate for regular quadratic curvature actions with algebraic auxiliaries. Jacobi and a symmetric, ad-invariant, nondegenerate internal metric are assumed; g != 0 and a fixed background coframe. Local bulk count only; boundary and global modes are outside scope.\par
+\noindent Relations between constraints and regularity: certified\_metric\_lie\_local\_bulk\par
+H is the 44-slot auxiliary Hessian, K = Z\textasciicircum{}T H Z is its 41-slot restriction. Tensoring with nondegenerate kappa gives the internal ranks. Gauss independence uses its identity leading differential coefficient; nonlinear closure is a separate proof.\par
+\noindent Independent counting and physical degrees of freedom: conditional\par
+Indexed certificate for regular quadratic curvature actions with algebraic auxiliaries. Jacobi and a symmetric, ad-invariant, nondegenerate internal metric are assumed; g != 0 and a fixed background coframe. Local bulk count only; boundary and global modes are outside scope. Raw rows and independent counts are distinct; identities are not counted as independent solely by their number.\par
+\noindent Recorded consistency rounds and termination: partial\_record\par
+Indexed action elimination, ordered SC inverses and nonlinear metric-Lie gauge witnesses certify closure. No full chronological component round trace is stored.\par
+\subsection*{Independent counting}
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$N_{phys} = - F + N_{q} - \frac{S}{2}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$N_{q} = 48 r$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$F = 2 r$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$S = 88 r$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$N_{phys} = 2 r$}\]
+\subsection*{Termination}
+certified\_metric\_lie\_local\_bulk; closed on stated chart: True\par
+\subsection*{Generation provenance}
+Generation 1: \{'legendre\_recorded': 48\}\par
+Generation 2: \{'origin\_only': 42\}\par
+No full chronological round trace is recorded; counts do not reconstruct it.\par
+\end{document}

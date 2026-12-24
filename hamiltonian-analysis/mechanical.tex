@@ -1,0 +1,216 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,longtable,array}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{graphicx}
+\allowdisplaybreaks
+\usepackage{graphicx}\begin{document}
+\section*{Hamiltonian Analysis}
+\noindent\textbf{DoF: 0}\par
+conditional\par
+\section*{Symbolic tensor presentation}
+\textit{The component calculations and their proof scopes follow below.}
+A labels the independently declared fields or coordinates; I labels primary constraints. C\_I\textasciicircum{}(n) denotes the exact stored constraint-density table, with I ranging over the displayed multiplicity. M\_A denotes the computed momentum table. These indexed lookup definitions are not covariant identities. Their explicit formulas remain in the component audit. No covariance or antisymmetry is inferred from names such as q1 or omega12.
+\subsection*{Action}
+\noindent (-q2 + v1)**2/2\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle \frac{\left(- q_{2} + v_{1}\right)^{2}}{2}$}\]
+\subsection*{First variation}
+\noindent Finite chain rule: J runs over exactly the spatial jets in the density, including J=empty for q\textasciicircum{}A; time velocities are separate. In a mechanical system J is empty and $\partial $\_0=d/dt.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle \delta \mathcal{L}={\sum }_{J,A}\frac{\partial \mathcal{L}}{\partial ({\partial }_{J}{q}^{A})}\delta ({\partial }_{J}{q}^{A})+{\pi (q)}_{A}\delta ({\partial }_{0}{q}^{A})$}\]
+\subsection*{Canonical momenta}
+\noindent A enumerates the independently declared fields; no spacetime tensor type is assumed\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\pi (q)}_{A}=\frac{\partial \mathcal{L}}{\partial ({\partial }_{0}{q}^{A})}$}\]
+\noindent M\_A is the exact computed Legendre momentum table, inspectable in the component audit\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\pi (q)}_{A}={M}_{A}$}\]
+\subsection*{Primary constraints}
+\noindent Exact component-density lookup family; I=1,...,1\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\Phi }_{I}^{(1)}={C}_{I}^{(1)}\approx 0$}\]
+\subsection*{Later constraint families}
+\noindent Exact component-density lookup family; I=1,...,1\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\Phi }_{I}^{(2)}={C}_{I}^{(2)}\approx 0$}\]
+\subsection*{Hamiltonians}
+\noindent Legendre identity on the recorded primary surface and velocity chart\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {\mathcal{H}}_{c}={{\pi (q)}_{A}{\partial }_{0}{q}^{A}-\mathcal{L}|}_{{P}_{I}=0}$}\]
+\noindent Total Hamiltonian over the recorded independent primary component list\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\displaystyle {H}_{T}={H}_{c}+{u}^{I}{P}_{I}$}\]
+\clearpage\section*{Component calculation and recorded proofs}
+\section*{mechanical}
+Each stage reports its own certified scope. Intermediate row counts are
+not asserted to be independent constraints. A partial checkpoint does not
+certify full Dirac closure or first/second-class classification.
+\subsection*{Analysis}
+Constraints in stored derivation order (zero-based indices):\par
+C0, primary: Legendre map\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$C_{0} = p_{q2}\approx0$}\]
+C1, secondary: consistency of p\_q2\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$C_{1} = - p_{q1}\approx0$}\]
+Canonical variables and Legendre momentum definitions:\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{0} = q_{1}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$p_{q1} = - q_{2} + v_{1}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$q_{1} = q_{2}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$p_{q2} = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$H_C = \frac{p_{q1} \left(p_{q1} + 2 q_{2}\right)}{2}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$H_T = \frac{p_{q1}^{2}}{2} + p_{q1} q_{2} + p_{q2} u_{1}$}\]
+Reported first-class count: 2; second-class count: 0.\par
+Individual classification by generation or a basis of mixed first-class combinations is not inferred from totals. Such data require separate classification certificates.\par
+Nonzero entries of the stored bracket matrix, in the convention of this result:\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\Delta = 0$}\]
+\subsection*{Regularity and poles}
+No explicit chart conditions were recorded by these stages.\par
+\section*{Final result: Analysis}
+\subsection*{Constraint generations}
+\begin{longtable}{lr}
+Quantity & Components\\\hline
+Primary & 1\\
+Secondary & 1\\
+Total stored components & 2\\
+\end{longtable}
+Generation counts describe the stored family; raw counts are not automatically independent counts.\par
+\subsection*{Independent classification}
+\begin{longtable}{lr}
+Quantity & Components\\\hline
+First class $F$ & 2\\
+Second class $S$ & 0\\
+Total independent $F+S$ & 2\\
+\end{longtable}
+\subsection*{Physical degrees of freedom}
+\[N_{\mathrm{phys}}=\frac{2N-2F-S}{2}=N-F-\frac S2.\]
+N is the number of canonical configuration variables before any second-class elimination. F and S are independent class counts, including all generations. Each first-class constraint removes two phase-space dimensions; each second-class constraint removes one.\par
+\[N=2,\quad F=2,\quad S=0,\qquad N_{\mathrm{phys}}=2-2-\frac{0}2=\boxed{0}.\]
+The result has 0 physical configuration degrees of freedom within its recorded scope. For a continuum theory this is a local bulk count, not a boundary or global-mode count.\par
+\newpage
+\section*{Derivation steps and recorded constraint lineage}
+\subsection*{1. Action and declarations}
+The submitted Lagrangian or component density.\par
+\[S[q]=\int_{t_i}^{t_f}dt\,L(q,\dot q,t),\qquad \dot q_i=v_i.\]
+\begin{longtable}{lll}Configuration variable & Velocity & Momentum\\\hline
+$q_{1}$ & $v_{1}$ & $p_{q_{1}}$\\
+$q_{2}$ & $v_{2}$ & $p_{q_{2}}$\\
+\end{longtable}
+The following expression is the full submitted Lagrangian $L$.
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{\left(- q_{2} + v_{1}\right)^{2}}{2}$}\]
+\subsection*{First variation of the starting Lagrangian}
+Exact local chain rule before integration by parts. Delta symbols denote independent variations of fields, velocities and spatial jets.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\delta_{1} = \operatorname{variation}{\left(q_{2} \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\delta_{2} = \operatorname{variation}{\left(v_{1} \right)}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\delta_{L} = \delta_{1} \left(q_{2} - v_{1}\right) + \delta_{2} \left(- q_{2} + v_{1}\right)$}\]
+\subsection*{2. Canonical momenta}
+Each momentum follows from differentiation with respect to the corresponding velocity.\par
+\[p_i:=\frac{\partial L}{\partial v_i}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$p_{q_{1}} = \frac{d}{d v_{1}} L$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$p_{q_{2}} = \frac{d}{d v_{2}} L$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$p_{q_{1}} = - q_{2} + v_{1}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$p_{q_{2}} = 0$}\]
+\subsection*{3. Legendre map and primary constraints}
+Hessian rank: 1\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\left[\begin{matrix}1 & 0\\0 & 0\end{matrix}\right]$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\phi_{1} = p_{q_{2}}$}\]
+\subsection*{4. Canonical and total Hamiltonian}
+The total Hamiltonian adds primary constraints with undetermined multipliers.\par
+\[H_c=\left.\left(\sum_i p_i v_i-L\right)\right|_{\text{solvable velocities}},\qquad H_T=H_c+\sum_{a\in\mathrm{primary}}u_a\phi_a.\]
+Explicit canonical expression, followed by the total expression (density for field modes):\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{p_{q_{1}} \left(p_{q_{1}} + 2 q_{2}\right)}{2}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\frac{p_{q_{1}}^{2}}{2} + p_{q_{1}} q_{2} + p_{q_{2}} u_{1}$}\]
+\subsection*{5. Consistency and later generations}
+Mechanical rows include a replay of raw brackets and reduction on the constraints available at that step. Other modes retain recorded origins; unrecorded terminal consistency is not reconstructed.\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$\phi_{2} = - p_{q_{1}}$}\]
+\[\dot\phi_a=\partial_t\phi_a+\{\phi_a,H_T\}\approx0.\]
+\subsubsection*{Primary constraints: generation 1}
+\noindent $\phi_{1}\approx0$. Origin: Legendre map\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$p_{q_{2}}$}\]
+Its Poisson bracket with $H_T$, before reduction:\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$- p_{q_{1}}$}\]
+After reduction by constraints already available at this step:\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$- p_{q_{1}}$}\]
+Outcome: new\_constraint; children: c2\par
+\subsubsection*{Secondary constraints: generation 2}
+\noindent $\phi_{2}\approx0$. Origin: consistency of p\_q2\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$- p_{q_{1}}$}\]
+Its Poisson bracket with $H_T$, before reduction:\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$0$}\]
+After reduction by constraints already available at this step:\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$0$}\]
+Outcome: preserved; children: none\par
+\subsection*{6. Constraint brackets and classification}
+First class: 2; second class: 0. Counts do not assign an individual class to every displayed constraint.\par
+\subsection*{7. Reducibility and regularity}
+Identities and nonzero chart factors returned by the backend.\par
+\subsection*{8. Physical degrees of freedom}
+N\_phys = 2 - 2 - 0/2 = 0\par
+\subsection*{Recorded parent-child relations}
+Arrows follow exact recorded origins. Missing arrows do not certify closure.\par
+Graph IDs c1, c2, ... refer to the first, second, ... returned constraints (core report indices 0, 1, ...).
+\begin{longtable}{lll}
+Parent & Child & Transition\\\hline
+c1 & c2 & Consistency\\
+\end{longtable}
+\subsection*{Consistency of c1}
+Outcome: new\_constraint\par
+raw\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$- p_{q_{1}}$}\]
+reduced\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$- p_{q_{1}}$}\]
+\subsection*{Consistency of c2}
+Outcome: preserved\par
+raw\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$0$}\]
+reduced\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$0$}\]
+\section*{Common Dirac procedure contract}
+\noindent Starting action and declarations: available\par
+The submitted Lagrangian or component density.\par
+\noindent Time and spatial decomposition: not\_applicable\par
+Finite-dimensional system: no spatial split applies.\par
+\noindent Definitions and index conventions: not\_applicable\par
+No connection or curvature declaration was supplied; no curvature is inferred from field names.\par
+\noindent First variation: available\par
+Exact local chain rule before integration by parts. Delta symbols denote independent variations of fields, velocities and spatial jets.\par
+\noindent Derivation of canonical momenta: available\par
+Each momentum follows from differentiation with respect to the corresponding velocity.\par
+\noindent Primary constraints: available\par
+Hessian rank: 1\par
+\noindent Canonical and total Hamiltonian: available\par
+The total Hamiltonian adds primary constraints with undetermined multipliers.\par
+\noindent Consistency and later constraint generations: recorded\_computation\par
+Mechanical rows include a replay of raw brackets and reduction on the constraints available at that step. Other modes retain recorded origins; unrecorded terminal consistency is not reconstructed. Computed additions and raw brackets are linked in the audit.\par
+\noindent Bianchi and Noether identities: not\_recorded\par
+This backend has not computed or stored this section; no missing derivation is inferred.\par
+\noindent Poisson brackets: computed\par
+Computed Poisson blocks retain the phase space and proof scope specified for each block.\par
+\noindent First- and second-class classification: backend\_scope\par
+First class: 2; second class: 0. Counts do not assign an individual class to every displayed constraint.\par
+\noindent Relations between constraints and regularity: available\par
+Identities and nonzero chart factors returned by the backend.\par
+\noindent Independent counting and physical degrees of freedom: conditional\par
+Finite-dimensional backend: at most quadratic velocities, generic constant-rank sector. Exceptional parameter sectors and general nonlinear independence are not certified. Raw rows and independent counts are distinct; identities are not counted as independent solely by their number.\par
+\noindent Recorded consistency rounds and termination: partial\_record\par
+All returned mechanical constraints replayed on the generic polynomial surface. Independence and exceptional sectors remain conditional.\par
+\subsection*{Independent counting}
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$N_{phys} = - F + N_{q} - \frac{S}{2}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$N_{q} = 2$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$F = 2$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$S = 0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$N_{phys} = 0$}\]
+\subsection*{Termination}
+closed\_generic\_replay; closed on stated chart: True\par
+Recorded computation limits: \{'max\_generations': 8\}\par
+\subsubsection*{Mechanical multiplier branch}
+assignments\par
+residuals\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$0$}\]
+regularity\par
+\subsection*{Generation provenance}
+Generation 1: \{'legendre\_recorded': 1\}\par
+Generation 2: \{'consistency\_replayed': 1\}\par
+\subsection*{Computed preservation of c1}
+new\_constraint; Replay with primaries and previously generated constraints only\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$- p_{q_{1}}$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$- p_{q_{1}}$}\]
+\subsection*{Computed preservation of c2}
+preserved; Replay with primaries and previously generated constraints only\par
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$0$}\]
+\[\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{$0$}\]
+No full chronological round trace is recorded; counts do not reconstruct it.\par
+\end{document}
