@@ -112,3 +112,4 @@ input,select,textarea{max-width:100%}
 .library details{line-height:1.5;margin:1rem 0;overflow-wrap:anywhere}
 .library summary{cursor:pointer;font-weight:600}
 @media(max-width:600px){.reader-tools{flex-wrap:wrap}#reader-count{font-size:.87rem}}
+#covariant-output{white-space:pre-wrap;overflow-wrap:anywhere;max-height:24rem;overflow:auto}#covariant-panel textarea{width:100%;font-family:monospace}

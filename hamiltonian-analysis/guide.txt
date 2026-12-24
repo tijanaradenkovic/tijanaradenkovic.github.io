@@ -7,7 +7,7 @@ Enter your own action on the main page and select Run Dirac procedure.
 The initial 1+1 dimensional example B*(vAx - D(At,x)) is editable. It has
 three fields, two independent first-class and two second-class constraints.
 Change the field names, parameters, spatial coordinates and density together.
-For BF-type systems supply the component density after the time-space split.
+Choose Covariant TeX to sum indices before the split, or enter components.
 The field solver accepts densities affine in velocities. Use the graded JSON
 editor for odd variables. Use mechanics for finite-dimensional Lagrangians.
 Input files and examples opens the JSON loader. Save input JSON before a
@@ -137,8 +137,8 @@ saved calculation does not reverify a proof. Large expressions may appear
 as wrapped TeX source to preserve every term. Keep the scope with any quoted
 number. Cite the revision and the action, including regularity assumptions.
 
-TeX formula input
------------------
+Component TeX input
+-------------------
 Declare fields, velocities (in matching order), parameters and spatial
 coordinates as usual. In the initial BF form paste this density and run it
 directly, or use Convert TeX to expression to inspect the calculation input.
@@ -160,4 +160,50 @@ A_x resolves to A_x if declared, otherwise Ax. \partial_t and \partial_0
 use the declared velocity. \partial_x acts on a single declared field.
 Use grouped fractions \frac{a}{b} and explicit component indices.
 Full TeX documents, custom macros, integrals, exterior products and implicit
-summation over indices are outside this input language.
+summation over indices are outside component mode. Use Covariant TeX for sums.
+
+Covariant TeX and Einstein summation
+-----------------------------------
+Select a field theory, then Covariant TeX. Paste a single density or load a
+.tex formula. The declarations in this tab are independent of Fields and JSON.
+The initial 2D BF example is ready to run. Load 4D BF sets the following pair.
+
+S=\int d^4x \frac{1}{4}\epsilon^{\mu\nu\rho\sigma} B_{\mu\nu} F_{\rho\sigma}
+{"spatial":["x","y","z"],"fields":{"A":1,"B":2},"curls":{"F":"A"}}
+
+Expand indices previews the actual component input. Run calculates directly.
+Fields or JSON copies the expansion into that editor. Back without applying
+keeps the previous components. Input JSON and reports use the expanded action.
+Save the original formula and declarations separately for editing later.
+
+Time has index 0. Spatial indices follow the declared coordinates in order.
+Greek TeX indices run over all spacetime components, from 2D to 6D. Each
+index occurs once up and once down in each distributed term. The default
+metric is diag(-1,1,...,1). Override it with "metric":[1,-1,-1,-1] in 4D.
+The contravariant epsilon symbol is +1 on 01... in each space. Lowering
+uses the metric, also for epsilon. Use \eta for the diagonal metric and
+\delta for the mixed identity. A field declared with an integer is a form
+of that degree, with independent increasing lower indices. F in curls
+stands only for the Abelian curl of A. Write any extra terms explicitly.
+E.g. replace F_{\rho\sigma} above by
+(\partial_\rho A_\sigma-\partial_\sigma A_\rho).
+
+Use signed slots for general tensors. Slot order follows the index groups
+as written. A letter identifies an index space and + denotes upper variance.
+For example, P^a_\mu \partial^\mu q_a takes
+{"spatial":["x"],"internal":{"abc":[1,1]},
+ "fields":{"P":{"slots":["+a","-mu"]},"q":{"slots":["-a"]}}}
+Here a,b,c range over a two-dimensional Euclidean space. For an adjoint
+two-form use {"slots":["+a","-mu","-nu"],"antisymmetric":[[1,2]]}.
+Symmetric groups use "symmetric". Groups must be disjoint, with zero-based
+slots of like variance and type. Graded input accepts "parity":1 alongside
+"form" or "slots". Factor order is preserved. Declare constants using
+"parameters":["g"]. Separate adjacent names with spaces. Use integer
+fractions, positive scalar powers up to 8, and first derivatives of fields.
+
+The compiler checks contractions, not invariance or field equations.
+Write connection terms explicitly. Automatic raising uses fixed diagonal
+signs only. There is no implicit curved metric, wedge algebra, macro
+expansion or integration by parts. Large expansions have work limits
+including 256 components and 2048 output terms. The solver still requires
+velocity-affine densities. Expansion alone never certifies a count.

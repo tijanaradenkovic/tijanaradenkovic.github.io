@@ -98,7 +98,7 @@
   $('mode').value = 'affine';
   samples.affine = {name:'Abelian BF in 1+1 dimensions',fields:['At','Ax','B'],
     velocities:['vAt','vAx','vB'],spatial_coordinates:['x'],parameters:[],density:'B*(vAx - D(At,x))'};
-  scopes.affine = 'Use a density at most linear in velocities. Declare each component separately.';
+  scopes.affine = 'Use a density at most linear in velocities. Choose Covariant TeX for Einstein summation or declare components directly.';
   updateMode();
   syncEditor();
 })();

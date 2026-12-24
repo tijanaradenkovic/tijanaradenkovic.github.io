@@ -127,6 +127,11 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
     clearCurrentResult();
     $('error').textContent='';
     try {
+      if(covariantMode){
+        $('covariant-density').value=source;
+        $('covariant-preview').click();
+        return;
+      }
       const spec=rawSpec();
       const key=$('mode').value==='mechanical'?'lagrangian':'density';
       const value=parseTexFormula(source ?? spec[key],spec);
