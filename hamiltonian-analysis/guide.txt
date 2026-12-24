@@ -136,3 +136,28 @@ Use the report tab for TeX, PDF when available, and result JSON. Opening a
 saved calculation does not reverify a proof. Large expressions may appear
 as wrapped TeX source to preserve every term. Keep the scope with any quoted
 number. Cite the revision and the action, including regularity assumptions.
+
+TeX formula input
+-----------------
+Declare fields, velocities (in matching order), parameters and spatial
+coordinates as usual. In the initial BF form paste this density and run it
+directly, or use Convert TeX to expression to inspect the calculation input.
+
+\mathcal{L}=B\left(\dot{A}_x-\partial_x A_t\right)-\frac{7}{2}B^2
+
+Load TeX formula reads one UTF-8 .tex formula and converts it in place.
+It preserves the declarations. For mechanics try L=(\dot{q}_1-q_2)^2/2
+with q1,q2 and v1,v2. For graded models load a formula such as
+bar\dot{\theta} with the odd canonical pair. Inside JSON strings use
+double backslashes, e.g. "density":"bar\\dot{\\theta}".
+The form sends and saves the converted expression. Direct API clients
+should supply the ordinary calculator expression.
+
+Use $...$, \[...\] or a bare expression. Conversion is automatic for TeX
+commands, braces, ^, $ or an equation label. For plain juxtaposition use
+Convert TeX to expression. Separate adjacent names with spaces or \cdot.
+A_x resolves to A_x if declared, otherwise Ax. \partial_t and \partial_0
+use the declared velocity. \partial_x acts on a single declared field.
+Use grouped fractions \frac{a}{b} and explicit component indices.
+Full TeX documents, custom macros, integrals, exterior products and implicit
+summation over indices are outside this input language.
