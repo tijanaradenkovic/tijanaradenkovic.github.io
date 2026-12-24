@@ -6,7 +6,10 @@ relicensed by this project.
 
 No incorporated external program code was identified in the source review.
 The earlier BSD notice for this project's own code was replaced by the author’s
-GPL selection in commit 6e707cc. Dependencies are installed separately.
+GPL selection in commit 6e707cc. The browser worker loads Pyodide 0.27.7, mpmath 1.3.0 and cloudpickle
+3.0.0 from jsDelivr and SymPy 1.14.0 from PyPI. These distributions keep
+their own licenses. They are fetched separately from this project's engine.zip.
+The installed calculator uses Python package dependencies.
 
 ## Embedded material
 
@@ -25,6 +28,9 @@ documents unchanged. The other saved data are calculator inputs and outputs.
 
 | Component | Use | Upstream license | Upstream |
 | --- | --- | --- | --- |
+| Pyodide | Browser runtime | MPL-2.0 and upstream component licenses | https://github.com/pyodide/pyodide |
+| CPython | Python interpreter | PSF-2.0 and component licenses | https://docs.python.org/3/license.html |
+| mpmath | Numerical arithmetic | BSD-3-Clause | https://github.com/mpmath/mpmath |
 | SymPy | Symbolic mathematics | BSD-3-Clause (with any file-specific notices retained upstream) | https://github.com/sympy/sympy |
 | cloudpickle | Saved calculation serialization | BSD-3-Clause | https://github.com/cloudpipe/cloudpickle |
 | python-flint | Optional exact-arithmetic acceleration | MIT | https://github.com/flintlib/python-flint |

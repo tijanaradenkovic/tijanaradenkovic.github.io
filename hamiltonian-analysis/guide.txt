@@ -1,13 +1,39 @@
 Hamiltonian Analysis | Guide for the academic edition
 =====================================================
 
+Run the Dirac procedure in your browser
+--------------------------------------
+Enter your own action on the main page and select Run Dirac procedure.
+The initial 1+1 dimensional example B*(vAx - D(At,x)) is editable. It has
+three fields, two independent first-class and two second-class constraints.
+Change the field names, parameters, spatial coordinates and density together.
+For BF-type systems supply the component density after the time-space split.
+The field solver accepts densities affine in velocities. Use the graded JSON
+editor for odd variables. Use mechanics for finite-dimensional Lagrangians.
+Input files and examples opens the JSON loader. Save input JSON before a
+long run. The same custom declarations work in the installed application.
+
+On first use the page fetches Python and dependencies from jsDelivr and
+PyPI. No action is sent to a solver server. Keep the tab open. Pause waits
+for a stage boundary. Resume continues in memory. Closing the tab or
+cancelling loses the unfinished calculation. For large actions use the
+installed version below. Browser memory, algebraic support and the search
+budget limit which inputs can be fully classified.
+
+Export provides a searchable PDF calculation log, a separate TeX report
+for typesetting, and JSON. The PDF uses plain symbolic expressions.
+Eq(a,b) denotes equality and ~= denotes weak equality. Derivative powers
+in bracket blocks follow the order of the spatial coordinates. Keep the
+displayed conditions with each count. The local TeX installation is only
+needed for a typeset PDF. Archived PDFs are available under Saved examples.
+
 Read a saved result
 -------------------
 Open Saved calculations. Start with Canonical field pair. Each page gives
 the count and proof scope first. Read PDF opens the typeset record. Expand
 individual derivation sections for exact expressions and scroll wide blocks
 sideways. Use Calculation JSON for evidence and Run input for a new job.
-The public pages serve files only. No account or computation is required.
+Reading a saved example requires no account or new computation.
 
 Run the calculator on your computer
 -----------------------------------
@@ -74,8 +100,8 @@ factors. For example, try the following even density.
   "density": "bar*vtheta"
 }
 
-Pause and continue
-------------------
+Pause and continue in the installed application
+------------------------------------------------
 For durable field jobs choose Pause and save calculation. Wait for the pause
 to finish, then choose Resume saved calculation. Use the same browser origin,
 working directory, source and Python environment after a restart. The browser

@@ -1,0 +1,38 @@
+.site-links{display:flex;gap:.8rem 1.4rem;flex-wrap:wrap;padding:16px 5%;font-size:14px;background:white;border-bottom:1px solid var(--border)}
+.site-links a:first-child{margin-right:auto}
+a{color:var(--accent);text-underline-offset:3px}
+header{padding-block:21px}
+header p{margin:0;max-width:85ch}
+header h1{margin:4px 0 8px}
+main{grid-template-columns:minmax(360px,39%) minmax(0,1fr)}
+.workspace{min-height:0}
+#empty{max-width:72ch;line-height:1.72}
+#empty h3{font-size:22px}
+.recipe{border-left:4px solid var(--accent2);padding:16px 22px;background:var(--soft-teal);border-radius:0 12px 12px 0}
+.recipe small{color:#205857;font-weight:700;letter-spacing:.08em}
+.recipe p:first-of-type{font:1.6rem Georgia,serif;margin:14px 0}
+.recipe p:last-child{margin:0}
+#structured{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+#structured>*{min-width:0;grid-column:span 2}
+#fields-label,#fields{grid-column:1}
+#fields-label+input+label,#velocities{grid-column:2}
+#fields-label,#fields-label+input+label{grid-row:3}
+#fields,#velocities{grid-row:4}
+#structured #spatial-editor{grid-column:1;grid-row:5/7}
+#structured label[for=parameters],#structured #parameters{grid-column:2}
+#structured label{margin-top:5px}
+#structured input{margin-bottom:3px}
+#structured textarea{min-height:88px}
+#run{width:100%;margin-top:12px}
+#progress{font-weight:600;color:#205857;overflow-wrap:anywhere}
+#results,#empty,#error,.panel{overflow-wrap:anywhere}
+#editor .secondary,#save-input{font-size:13px;margin:6px 0}
+[hidden]{display:none!important}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.site-links{gap:.65rem}.site-links a:first-child{width:100%}header p{font-size:14px}}
+main details summary{cursor:pointer;color:var(--accent);font-weight:600}
+.run-controls{margin-bottom:14px}
+.run-controls button{margin:4px 2px}
+#progress{margin:.5rem 0}
+#run{margin-inline:0}
+#editor .muted{margin:.25rem 0}
+#form select{max-width:100%}
