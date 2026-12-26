@@ -25,6 +25,18 @@
     "name":"Blog | Tijana Radenković",
     "description":"Research ideas and personal reflections on physics, philosophy, books and life.",
     "inLanguage":"en",
+    "blogPost":{
+      "@type":"BlogPosting",
+      "@id":"https://tijanaradenkovic.github.io/blog.html#hamiltonian-analysis",
+      "url":"https://tijanaradenkovic.github.io/blog.html#hamiltonian-analysis",
+      "headline":"All that algebra for a zero",
+      "description":"Why I wrote a Hamiltonian analysis calculator for 3BF theory, and how we counted the local degrees of freedom.",
+      "author":{"@type":"Person","@id":"https://tijanaradenkovic.github.io/#person","name":"Tijana Radenković"},
+      "datePublished":"2026-12-24",
+      "dateModified":"2026-12-26",
+      "articleSection":"Research & Ideas",
+      "inLanguage":"en"
+    },
     "author":{"@id":"https://tijanaradenkovic.github.io/#person"},
     "isPartOf":{"@id":"https://tijanaradenkovic.github.io/#website"}
   }
@@ -87,6 +99,24 @@
     .planner-button:hover{background:#5F3155}
     .planner-button:focus-visible{outline:3px solid var(--accent2);outline-offset:4px}
     @media(max-width:760px){.planner-card{flex-direction:column;align-items:flex-start;gap:1.2rem;padding:1.5rem}}
+
+    .blog-post{max-width:45rem;margin:auto;padding:clamp(2rem,5vw,4rem) 1.4rem 0;scroll-margin-top:4.7rem}
+    .blog-post header{padding-bottom:1.35rem;margin-bottom:1.7rem;border-bottom:1px solid var(--line)}
+    .blog-post .eyebrow{color:#266866;text-decoration:none}
+    .blog-post .eyebrow:hover{text-decoration:underline}
+    .blog-post h2{margin:.65rem 0 .85rem;font-size:clamp(2.2rem,5vw,3.55rem);letter-spacing:-.035em;text-wrap:balance}
+    .blog-post .byline{font:500 .92rem/1.6 system-ui,sans-serif;color:#535d70;margin:0}
+    .blog-post p{font:clamp(1.09rem,2vw,1.22rem)/1.7 Georgia,"Times New Roman",serif;margin:1.15em 0}
+    .blog-post h3{margin:2.5rem 0 .85rem;font-size:clamp(1.6rem,3.2vw,2rem);letter-spacing:-.02em;text-wrap:balance}
+    .blog-post a:not(.planner-button):hover{color:#205d5b}
+    .blog-post .count{font-size:clamp(1.35rem,5vw,1.85rem);text-align:center;line-height:1.4;color:var(--accent);font-variant-numeric:lining-nums}
+    .blog-post .arithmetic{white-space:nowrap}
+    .blog-post .caution{border-left:3px solid var(--accent2);padding:1rem 1.25rem;background:var(--soft-teal);margin:2rem 0}
+    .blog-post .caution p{margin:0;font:1rem/1.7 system-ui,sans-serif}
+    .blog-post .signature{font-style:italic;color:var(--accent);margin-top:0}
+    .post-links{border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;padding:.25rem 0 2.5rem}
+    .blog-category{scroll-margin-top:6rem}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
     footer{border-top:1px solid var(--line);padding:1.5rem;text-align:center;color:var(--muted);font-size:.9rem}
 
@@ -158,6 +188,63 @@
 </header>
 
 <main>
+  <article class="blog-post" id="hamiltonian-analysis" aria-labelledby="post-title">
+    <header>
+      <a class="eyebrow" href="#research-ideas">Research &amp; Ideas</a>
+      <h2 id="post-title">All that algebra for a zero</h2>
+      <p class="byline">By Tijana Radenković · <time datetime="2026-12-24">24 December 2026</time></p>
+    </header>
+
+    <p>Hi everyone!</p>
+
+    <p>For my first blog post, I wanted to share something I’ve been working on lately. It’s a Hamiltonian analysis calculator, and I’ve wanted to write it since my second paper as a PhD student.</p>
+
+    <p>Back then, Marko Vojinović and I were working out the Hamiltonian analysis of the topological 3BF theory for the <a href="https://doi.org/10.3390/sym12040620">3-group associated with scalar electrodynamics</a>. Somewhere between one Poisson bracket and the next, I decided, <em>Next time, I’m writing a program to do this for me.</em></p>
+
+    <p>And then, of course, we did the whole calculation again, this time for <a href="https://doi.org/10.1088/1361-6382/ac6b78">an arbitrary semistrict Lie 3-group</a>. The program had to wait, haha.</p>
+
+    <p>I later discovered that quite a few such programs already existed. What I wanted, though, was one specifically for 3BF theory, with the axioms of differential crossed modules and 2-crossed modules built in. For a concrete finite-dimensional 2-crossed module, the code now checks the defining identities, including those involving the Peiffer lifting.</p>
+
+    <h3>What are we counting?</h3>
+
+    <p>In that second paper, we started with 120 field components at each point in space. How many independent physical degrees of freedom did they describe?</p>
+
+    <p>To find out, we use Dirac’s procedure. We start from the action, separate time from space and calculate the momentum conjugate to each field. If the Lagrangian doesn’t depend on a particular velocity, the corresponding momentum vanishes. That’s an example of a <em>primary constraint</em>.</p>
+
+    <p>If that momentum vanishes today, it had better still vanish tomorrow. Requiring the constraints to hold as the system evolves can give us secondary constraints, then tertiary ones, and so on. Their Poisson brackets tell us which combinations of constraints are first class and which are second class.</p>
+
+    <p>Each field component and its momentum form a pair. Each independent first-class constraint removes two phase-space dimensions, and each independent second-class constraint removes one. To count the physical degrees of freedom, we count how many pairs are left.</p>
+
+    <p>Now here’s the funny bit. We had 100 first-class constraint components and 70 second-class ones. Plug those numbers straight in and you get <span class="arithmetic">120 − 100 − 70/2</span>. That’s <em>minus fifteen</em> degrees of freedom.</p>
+
+    <p>The key word is <em>independent</em>. The Bianchi identities give us 15 relations among those 100 first-class components. That leaves 85, and we finally get <a href="https://arxiv.org/pdf/2004.06901#page=15">equation (60) of our paper</a>.</p>
+
+    <p class="count"><var>n</var> = 120 − 85 − 70/2 = <strong>0</strong></p>
+
+    <p>All that algebra, and zero was exactly the answer we were hoping for. The topological 3BF theory has no local propagating degrees of freedom.</p>
+
+    <h3>So where does the Standard Model come in?</h3>
+
+    <p>In <a href="https://doi.org/10.1007/JHEP10(2019)222"><cite>Higher gauge theories based on 3-groups</cite></a>, Marko and I added simplicity constraints to the topological action to describe matter coupled to Einstein–Cartan gravity. These models gave us the building blocks for a 3BF formulation of the Standard Model coupled to gravity.</p>
+
+    <p>At the <a href="https://arxiv.org/pdf/2101.04049#page=22">end of our paper on the general topological theory</a>, we suggested doing the Hamiltonian analysis for each of those constrained models. It took us one sentence to suggest that.</p>
+
+    <p>I’ve now run the program on all four constrained 3BF matter actions from <a href="https://arxiv.org/pdf/1904.07566#page=13">Section 3 of our 2019 paper</a>. You can follow the calculations for the <a href="hamiltonian-analysis/constrained_scalar_gravity_3bf.html">real Klein–Gordon field</a> and the <a href="hamiltonian-analysis/dirac_gravity_3bf.html">Dirac</a>, <a href="hamiltonian-analysis/weyl_3bf.html">Weyl</a> and <a href="hamiltonian-analysis/majorana_3bf.html">Majorana</a> fields. I treated each field separately, coupled to gravity in the regular sector with a nondegenerate tetrad. These calculations don’t yet give a count for the full interacting Standard Model.</p>
+
+    <p>Take the scalar field. This time we start with 193 field components. The program solves for the auxiliary fields and uses Noether identities to track the gauge freedom. It finds 20 independent first-class constraints and 340 second-class ones. That gives us <strong class="arithmetic">193 − 20 − 340/2 = 3</strong> local degrees of freedom. Two for gravity and one for the scalar. So much work to count to three!</p>
+
+    <aside class="caution" aria-label="Before you use the calculator">
+      <p><strong>This is very much a work in progress.</strong> I’m still optimising the code, and it’s a long way from a finished product. <strong>Every calculation needs to be checked analytically</strong>, including the ones I’ve shared here.</p>
+    </aside>
+
+    <p>If you’d like to try the calculator, you can enter your own action or start with <a href="hamiltonian-analysis/scalar.html">the example from my second paper</a>. And if you spot a mistake, especially a missing minus sign, <a href="index.html#contact">please let me know</a>!</p>
+    <p class="signature">Tijana</p>
+    <div class="post-links">
+      <a class="planner-button" href="hamiltonian-analysis/">Open calculator →</a>
+      <a href="hamiltonian-analysis/examples.html">Browse saved calculations</a>
+    </div>
+  </article>
+
   <section class="wrap" aria-labelledby="categories-heading">
     <div class="eyebrow">Explore the blog</div>
     <h2 id="categories-heading">Two sides of curiosity</h2>
@@ -167,13 +254,11 @@
         <h3 id="research-heading">Research &amp; Ideas</h3>
         <p>Thoughts on theoretical physics, mathematics, quantum gravity, higher gauge theory and academic life.</p>
         <div class="tags"><span class="tag">Quantum gravity</span><span class="tag">Higher gauge theory</span><span class="tag">Mathematics</span><span class="tag">TQFT</span></div>
-        <article class="posts" id="hamiltonian-analysis">
-          <h4 style="font-size:1.3rem;margin-bottom:.5rem"><a href="hamiltonian-analysis/">Dirac procedure</a></h4>
-          <p>Enter your own action and run a symbolic Hamiltonian analysis in your browser. The calculator specializes in BF-type theories and supports bosonic fields, Grassmann variables and mechanical systems.</p>
-          <p>Inspect the constraints and Poisson brackets, check the conditions behind the degree-of-freedom count and download your report as PDF, TeX or JSON.</p>
-          <a class="planner-button" href="hamiltonian-analysis/">Open calculator →</a>
-          <p><a href="hamiltonian-analysis/examples.html">Saved examples</a></p>
-        </article>
+        <div class="posts">
+          <h4 style="font-size:1.15rem;margin-bottom:.5rem"><a href="#hamiltonian-analysis">All that algebra for a zero</a></h4>
+          <p>How 120 field components and a long list of Poisson brackets convinced me to write a Hamiltonian analysis calculator.</p>
+          <a href="#hamiltonian-analysis">Read the post ↑</a>
+        </div>
       </section>
       <section class="blog-category" id="personal-reflections" aria-labelledby="personal-heading">
         <div class="eyebrow">Beyond research</div>
