@@ -106,7 +106,10 @@
     .blog-post .eyebrow:hover{text-decoration:underline}
     .blog-post h2{margin:.65rem 0 .85rem;font-size:clamp(2.2rem,5vw,3.55rem);letter-spacing:-.035em;text-wrap:balance}
     .blog-post .byline{font:500 .92rem/1.6 system-ui,sans-serif;color:#535d70;margin:0}
-    .blog-post p{font:clamp(1.09rem,2vw,1.22rem)/1.7 Georgia,"Times New Roman",serif;margin:1.15em 0}
+    .blog-post .spinfoam-steps{padding-inline-start:1.55em}
+    .blog-post .spinfoam-steps li{padding-inline-start:.26em;margin:.75em 0}
+    .blog-post .spinfoam-steps li::marker{font-weight:700;color:var(--accent)}
+    .blog-post p,.blog-post .spinfoam-steps{font:clamp(1.09rem,2vw,1.22rem)/1.7 Georgia,"Times New Roman",serif;margin:1.15em 0}
     .blog-post h3{margin:2.5rem 0 .85rem;font-size:clamp(1.6rem,3.2vw,2rem);letter-spacing:-.02em;text-wrap:balance}
     .blog-post a:not(.planner-button):hover{color:#205d5b}
     .blog-post .count{font-size:clamp(1.35rem,5vw,1.85rem);text-align:center;line-height:1.4;color:var(--accent);font-variant-numeric:lining-nums}
@@ -214,13 +217,15 @@
 
     <p>And then, of course, we did the whole calculation again, this time for <a href="https://doi.org/10.1088/1361-6382/ac6b78">an arbitrary semistrict Lie 3-group</a>. The program had to wait, haha.</p>
 
-    <p>I later discovered that quite a few such programs already existed. What I wanted, though, was one specifically for 3BF theory, with the axioms of differential crossed modules and 2-crossed modules built in. For a concrete finite-dimensional 2-crossed module, the code now checks the defining identities, including those involving the Peiffer lifting.</p>
+    <p>I later discovered that quite a few such programs already existed. What I wanted, though, was one that understood the algebra behind 2BF and 3BF theory. We use crossed modules to describe the underlying 2-groups and 2-crossed modules to describe the 3-groups.</p>
+
+    <p>For the Hamiltonian calculation, we work with the corresponding Lie algebras. Given explicit finite-dimensional data, the code checks the axioms of a <a href="https://arxiv.org/pdf/2004.06901#page=21">differential 2-crossed module</a>, including the identities involving the Peiffer lifting.</p>
 
     <h3>Which action did we actually analyse?</h3>
 
     <p>The title of our paper mentions scalar electrodynamics. So what’s that zero doing in the title of my post? Light alone has two polarisations!</p>
 
-    <p>We chose the 3-group appropriate for a charged scalar field coupled to electromagnetism and Einstein–Cartan gravity. With that choice, the <a href="https://arxiv.org/pdf/2004.06901#page=5">topological 3BF action</a> takes the form</p>
+    <p>We chose the 3-group underlying the 3BF formulation of scalar electrodynamics coupled to Einstein–Cartan gravity. The complex scalar field carries <a href="https://arxiv.org/pdf/2004.06901#page=3">electric charge <var>q</var></a>. With this choice of 3-group, the <a href="https://arxiv.org/pdf/2004.06901#page=5">topological 3BF action</a> takes the form</p>
 
     <div class="equation">
       <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi></mrow></msub><mo>=</mo><msub><mo>∫</mo><msub><mi>ℳ</mi><mn>4</mn></msub></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msup><mi>B</mi><mrow><mi>a</mi><mi>b</mi></mrow></msup><mo>∧</mo><msub><mi>R</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>+</mo><mi>B</mi><mo>∧</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">S_{\mathrm{top}}=\int_{\mathcal M_4}\bigl(B^{ab}\wedge R_{ab}+B\wedge F</annotation></semantics></math>
@@ -251,7 +256,13 @@
 
     <p>Now vary <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> again. The new term <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>∧</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">\lambda\wedge B</annotation></semantics></math> changes the equation to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>+</mo><mi>λ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">F+\lambda=0</annotation></semantics></math>. The field strength can be nonzero. Once we eliminate the auxiliary fields, we recover Maxwell’s equations with a source and the covariant Klein–Gordon equation for the charged scalar.</p>
 
-    <p>Why split the action up like this? It gives us a starting point for <a href="https://arxiv.org/pdf/1904.07566#page=2">spinfoam quantisation</a>. The idea is to use the 3-group to construct a state sum for the topological sector that is independent of how we triangulate spacetime. The next step in that programme is to impose the simplicity constraints on the state sum to recover the physical dynamics.</p>
+    <p>Why split the action up like this? We’ve just taken the first of three steps in our approach to <a href="https://arxiv.org/pdf/1904.07566#page=2">spinfoam quantisation</a>.</p>
+
+    <ol class="spinfoam-steps">
+      <li><strong>Rewrite the classical action.</strong> In our example, we write it as the sum of the topological 3BF action, the simplicity constraint terms and the scalar mass term.</li>
+      <li><strong>Quantise the topological sector.</strong> We use the underlying 3-group to construct a state sum whose value is independent of the triangulation of spacetime.</li>
+      <li><strong>Impose the simplicity constraints on the state sum.</strong> The aim is to turn the topological state sum into a path integral for the full physical theory, in our case scalar electrodynamics coupled to gravity.</li>
+    </ol>
 
     <h3>Where do the primary constraints come from?</h3>
 
