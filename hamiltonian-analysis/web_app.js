@@ -15,14 +15,83 @@ function getSpec(){
   return normalizeFormula(rawSpec())}
 function rawSpec(){if(jsonMode)return JSON.parse($('spec').value);const spec={name:$('name').value,velocities:names('velocities'),parameters:names('parameters')};if($('mode').value==='mechanical'){spec.coordinates=names('fields');spec.lagrangian=$('density').value}else{spec.fields=names('fields');spec.spatial_coordinates=names('spatial');spec.density=$('density').value;if(declaredTensorFields!==null)spec.tensor_fields=declaredTensorFields;for(const [key,id] of [['background_fields','background-fields'],['constant_tensors','constant-tensors']]){const values=JSON.parse($(id).value||'[]');if(!Array.isArray(values))throw new Error(key+' must be a JSON list');if(values.length)spec[key]=values}}return spec}
 function fillSpec(spec){if(typeof resetCovariant==='function')resetCovariant();declaredTensorFields=spec.tensor_fields?JSON.parse(JSON.stringify(spec.tensor_fields)):null;$('background-fields').value=JSON.stringify(spec.background_fields||[],null,2);$('constant-tensors').value=JSON.stringify(spec.constant_tensors||[],null,2);$('name').value=spec.name||'Action';$('fields').value=(spec.fields||spec.coordinates||[]).join(', ');$('velocities').value=(spec.velocities||[]).join(', ');$('spatial').value=(spec.spatial_coordinates||['x']).join(', ');$('parameters').value=(spec.parameters||[]).join(', ');$('density').value=spec.density??spec.lagrangian??'';$('spec').value=JSON.stringify(spec,null,2)}
-function updateMode(sample=true){if(typeof resetCovariant==='function')resetCovariant();clearCurrentResult();const mode=$('mode').value;$('scope').textContent=scopes[mode];$('open-verified-ym').hidden=mode!=='yang_mills_bf_su2';$('editor').hidden=!samples[mode];$('three-bf-editor').hidden=mode!=='three_bf_validated';$('gravity-editor').hidden=mode!=='gravity_2bf';$('spatial-editor').hidden=mode==='mechanical';$('prescribed-editor').hidden=mode!=='affine';$('fields-label').textContent=mode==='mechanical'?'Coordinates':'Dynamical fields';$('expression-label').textContent=mode==='mechanical'?'Lagrangian · expression or TeX':'Lagrangian density · expression or TeX';if(sample&&samples[mode])fillSpec(samples[mode]);if(mode==='graded_affine'){jsonMode=true;$('structured').hidden=true;$('json-editor').hidden=false;$('json-mode').classList.add('selected');$('form-mode').classList.remove('selected')}$('form-mode').disabled=mode==='graded_affine';$('chain-sample').hidden=mode==='graded_affine'}
+const correctedFermionActions = {
+  majorana_3bf: 'Majorana mass term −m vol M, where M is the sum of the two chiral mass bilinears. The stored transposed Pauli basis has torsion coefficient +2πℓₚ².',
+  weyl_3bf: 'Massless Weyl action. The stored transposed Pauli basis has torsion coefficient +2πℓₚ².',
+  dirac_gravity_3bf: 'Dirac action with ε₀₁₂₃ = +1, ε⁰¹²³ = −1 and Γ₅ = −Γ₀Γ₁Γ₂Γ₃. The spin connection uses −[Γₐ,Γᵦ]/4 for independent pairs.'
+};
+let fermionReportRequest;
+function fermionAssetBase(mode) {
+  return (document.body.dataset.browserSolver ? '' : '/gallery/') + mode;
+}
+async function matchFermionDeclaration(file, data) {
+  const key = (file.name || "").replace(/\.action\.json$/, '');
+  if (!Object.hasOwn(correctedFermionActions, key) || !Array.isArray(data.density)) return null;
+  const response = await fetch(fermionAssetBase(key) + '.action.json');
+  if (!response.ok) throw new Error('Unable to verify the component action.');
+  const original = await response.json();
+  const ordered = (_, v) => v && typeof v === 'object' && !Array.isArray(v)
+    ? Object.fromEntries(Object.keys(v).sort().map(k => [k, v[k]])) : v;
+  if (JSON.stringify(data, ordered) !== JSON.stringify(original, ordered))
+    throw new Error('This large component action was edited. Run the modified declaration in the local form solver.');
+  return key;
+}
+async function showFermionResult(mode) {
+  const panel = $('fermion-result');
+  if (!panel || !document.body) return;
+  fermionReportRequest?.abort();
+  panel.hidden = !Object.hasOwn(correctedFermionActions, mode);
+  if (panel.hidden) return;
+  const base = fermionAssetBase(mode);
+  const request = new AbortController();
+  fermionReportRequest = request;
+  $('fermion-action').textContent = correctedFermionActions[mode];
+  $('fermion-input').href = base + '.action.json';
+  $('fermion-article').href = base + '.html';
+  $('fermion-pdf').href = base + '.pdf';
+  $('fermion-data').href = base + '.json';
+  $('fermion-counts').textContent = 'Loading the completed Hamiltonian analysis…';
+  try {
+    const response = await fetch(base + '.json', {signal: request.signal});
+    if (!response.ok) throw new Error('Report unavailable');
+    const report = await response.json();
+    if (request.signal.aborted) return;
+    const odd = report.flow.odd;
+    if (report.status !== 'conditional' || odd.beta_graph.length !== 0)
+      throw new Error('Unexpected report revision');
+    const table = document.createElement('table');
+    table.setAttribute('aria-label', 'Regular-chart Hamiltonian classification');
+    const header = table.createTHead().insertRow();
+    for (const title of ['Parity','Pairs','First class','Second class','Local DoF']) {
+      const cell = document.createElement('th');
+      cell.scope = 'col'; cell.textContent = title; header.append(cell);
+    }
+    const body = table.createTBody();
+    for (const parity of ['even','odd']) {
+      const counts = report.counts[parity];
+      const pairs = report.identities.conditional_frame.linearization[parity].primary;
+      const row = body.insertRow();
+      for (const value of [parity,pairs,counts.first_class,counts.second_class,counts.local_dof])
+        row.insertCell().textContent = value;
+    }
+    const detail = document.createElement('p');
+    const stages = report.identities.conditional_frame.linearization.odd;
+    detail.textContent = 'Odd constraints by generation: ' + [stages.primary, ...stages.later_generations].join(' → ')
+      + '. The auxiliary equations give βᵃ = 0. Odd DoF is half the reduced odd phase dimension before reality conditions.';
+    $('fermion-counts').replaceChildren(table, detail);
+  } catch (error) {
+    if (!request.signal.aborted)
+      $('fermion-counts').textContent = 'The verified result could not be loaded. Open the calculation record to inspect the derivation.';
+  }
+}
+function updateMode(sample=true){if(typeof resetCovariant==='function')resetCovariant();clearCurrentResult();const mode=$('mode').value;showFermionResult(mode);$('scope').textContent=scopes[mode];$('open-verified-ym').hidden=mode!=='yang_mills_bf_su2';$('editor').hidden=!samples[mode];$('three-bf-editor').hidden=mode!=='three_bf_validated';$('gravity-editor').hidden=mode!=='gravity_2bf';$('spatial-editor').hidden=mode==='mechanical';$('prescribed-editor').hidden=mode!=='affine';$('fields-label').textContent=mode==='mechanical'?'Coordinates':'Dynamical fields';$('expression-label').textContent=mode==='mechanical'?'Lagrangian · expression or TeX':'Lagrangian density · expression or TeX';if(sample&&samples[mode])fillSpec(samples[mode]);if(mode==='graded_affine'){jsonMode=true;$('structured').hidden=true;$('json-editor').hidden=false;$('json-mode').classList.add('selected');$('form-mode').classList.remove('selected')}$('form-mode').disabled=mode==='graded_affine';$('chain-sample').hidden=mode==='graded_affine'}
 $('mode').onchange=()=>updateMode();$('sample').onclick=()=>{clearCurrentResult();fillSpec(samples[$('mode').value])};$('chain-sample').onclick=()=>{$('mode').value='mechanical';updateMode(false);fillSpec({name:'Four-generation constraint chain',coordinates:['q1','q2'],velocities:['v1','v2'],parameters:[],lagrangian:'v1**2/2+q1*q2'})};
 $('json-mode').onclick=()=>{try{$('spec').value=JSON.stringify(getSpec(),null,2);jsonMode=true;$('structured').hidden=true;$('json-editor').hidden=false;$('json-mode').classList.add('selected');$('form-mode').classList.remove('selected')}catch(e){$('error').textContent=e.message}};
 $('form-mode').onclick=()=>{if($('mode').value==='graded_affine')return;try{fillSpec(getSpec());jsonMode=false;$('structured').hidden=false;$('json-editor').hidden=true;$('form-mode').classList.add('selected');$('json-mode').classList.remove('selected')}catch(e){$('error').textContent=e.message}};
 function requestInput(){const input={mode:$('mode').value,include_pdf:true};if(samples[input.mode])input.specification=getSpec();if(input.mode==='three_bf_validated')input.preset=$('three-bf-preset').value;if(input.mode==='gravity_2bf')input.covector=names('gravity-covector');return input}
 function download(content,name,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 $('save-input').onclick=()=>{try{download(JSON.stringify(requestInput(),null,2),'hamiltonian-input.json','application/json')}catch(e){$('error').textContent=e.message}};
-$('file').onchange=async()=>{try{const file=$('file').files[0];if(!file)return;if(file.size>1048576)throw new Error('Input file exceeds 1 MB');const data=JSON.parse(await file.text());const mode=data.mode||(data.parities?'graded_affine':data.coordinates?'mechanical':'affine');if(!Object.hasOwn(scopes,mode))throw new Error('Unsupported mode in input file');$('mode').value=mode;updateMode(false);if(samples[mode]){fillSpec(data.specification||data);jsonMode=true;$('json-mode').onclick()}if(mode==='three_bf_validated')$('three-bf-preset').value=data.preset||'Abelian';if(mode==='gravity_2bf')$('gravity-covector').value=(data.covector||['1','2','3']).join(', ');$('error').textContent=''}catch(e){$('error').textContent=e.message}};
+$('file').onchange=async()=>{try{const file=$('file').files[0];if(!file)return;if(file.size>1048576)throw new Error('Input file exceeds 1 MB');const data=JSON.parse(await file.text());const mode=data.mode||await matchFermionDeclaration(file,data)||(data.parities?'graded_affine':data.coordinates?'mechanical':'affine');if(!Object.hasOwn(scopes,mode))throw new Error('Unsupported mode in input file');$('mode').value=mode;updateMode(false);if(samples[mode]){fillSpec(data.specification||data);jsonMode=true;$('json-mode').onclick()}if(mode==='three_bf_validated')$('three-bf-preset').value=data.preset||'Abelian';if(mode==='gravity_2bf')$('gravity-covector').value=(data.covector||['1','2','3']).join(', ');$('error').textContent=''}catch(e){$('error').textContent=e.message}};
 // Construct only known presentation MathML elements; imported nodes never enter the page directly.
 const mathTags=new Set(['mrow','mi','mn','mo','mtext','msub','msup','msubsup','mfrac','msqrt','mroot','mfenced','mtable','mtr','mtd','mover','munder','munderover']);
 const greekNames={alpha:'α',beta:'β',gamma:'γ',delta:'δ',epsilon:'ε',zeta:'ζ',eta:'η',theta:'θ',iota:'ι',kappa:'κ',lambda:'λ',mu:'μ',nu:'ν',xi:'ξ',omicron:'ο',pi:'π',rho:'ρ',sigma:'σ',tau:'τ',upsilon:'υ',phi:'φ',chi:'χ',psi:'ψ',omega:'ω',Gamma:'Γ',Delta:'Δ',Theta:'Θ',Lambda:'Λ',Xi:'Ξ',Pi:'Π',Sigma:'Σ',Upsilon:'Υ',Phi:'Φ',Psi:'Ψ',Omega:'Ω',partial:'∂'};

@@ -113,3 +113,7 @@ input,select,textarea{max-width:100%}
 .library summary{cursor:pointer;font-weight:600}
 @media(max-width:600px){.reader-tools{flex-wrap:wrap}#reader-count{font-size:.87rem}}
 #covariant-output{white-space:pre-wrap;overflow-wrap:anywhere;max-height:24rem;overflow:auto}#covariant-panel textarea{width:100%;font-family:monospace}
+
+#fermion-result table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.86rem;font-variant-numeric:tabular-nums}
+#fermion-result th,#fermion-result td{padding:4px;text-align:right;border-bottom:1px solid var(--border);white-space:normal}
+#fermion-result th:first-child,#fermion-result td:first-child{text-align:left}

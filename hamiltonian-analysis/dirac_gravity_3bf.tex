@@ -68,7 +68,7 @@ Here $\nabla v^a=\dd v^a+\omega^a{}_b v^b$. Define $h_U$ and $\Sigma_U$
 for each ordered representative $a<b$ (no sum on $a,b$) by
 \begin{equation}
  h_U=2\eta_{aa}\eta_{bb},\qquad
- \Sigma_U=\frac{[abcd]}{16\pi\ell_p^2}\,e_c e_d .
+ \Sigma_U=-\frac{[abcd]}{16\pi\ell_p^2}\,e_c e_d .
 \end{equation}
 Here $B_U$ and $\lambda_U$ denote the stored upper-pair components. The metric and the multiplicity of the two orderings are both included in $h_U$.
 With the pair sum understood the gravitational four-form reads
@@ -88,7 +88,7 @@ $\gamma,\bar\gamma$ and one-forms $\ell,\bar\ell$. We keep both
 spinor families independent in the variation. The exchange of forms of
 degrees $p,q$ and Grassmann parities $s,t$ gives $(-1)^{pq+st}$.
 Let $\{\Gamma_a,\Gamma_b\}_+=-2\eta_{ab}$,
-$\Gamma_5=\ii\Gamma_0\Gamma_1\Gamma_2\Gamma_3$.
+$\Gamma_5=-\Gamma_0\Gamma_1\Gamma_2\Gamma_3$.
 For each independent pair the connection acts by
 $t_{ab}=-[\Gamma_a,\Gamma_b]/4$ on a column and $-t_{ab}^t$
 on its dual. This sign is tied to the indicated Clifford convention.
@@ -303,9 +303,12 @@ The torsion and connection sources in the preceding equations are obtained
 from $Z=[\partial_\beta A]$ and $J=[G^t\partial_\omega Q]$, respectively.
 Using the same dualizations as in the two Euler rows gives
 $\tau=Zb,\ j=Jb$. In particular $\beta=Db$ with
-$M_\beta D=L_\omega Z-J$. Vary both $D$ and $b$ when pulling back
-the coframe equation. Setting the odd sector to zero at this stage
-would lose the torsion correction.
+$M_\beta D=L_\omega Z-J$. For the corrected actions $L_\omega Z-J=0$, hence $\beta^a=0$ on the regular graph.
+The Cartan equations retain a nonzero spin torsion. With $\kappa=8\pi\ell_p^2$,
+the contact contribution to the reduced Hamiltonian is
+$+3\kappa e\,J_aJ^a/8$ in the displayed normalization.
+Here $J^a=\ii\bar\psi\Gamma_5\Gamma^a\psi$ for Dirac and
+$J^a=\bar\psi^t\bar s^a\psi$ for a two-component spinor.
 
 \paragraph{Preservation of torsion.}
 Let $w=(\omega^{ab}_i)$ and $h=(e^a_i)$. Pull back the action along
@@ -478,5 +481,5 @@ notation follow T.~Radenkovi\'c and M.~Vojinovi\'c,
 \href{https://arxiv.org/abs/2101.04049}{arXiv:2101.04049}, Sec.~III A--C.
 The constraints here are derived for the indicated constrained action.
 The topological degree count of the reference is not assumed.
-\par\smallskip\noindent{\footnotesize Input SHA-256\quad\texttt{fadd9212eef8f808831e87eab5e29c483255ed13028ca54e742f4c8059b3ae48}}
+\par\smallskip\noindent{\footnotesize Input SHA-256\quad\texttt{33515937a4ffd294d57c23efa25e0d74119d33951ed99d62efe267e9238e7c57}}
 \end{document}
